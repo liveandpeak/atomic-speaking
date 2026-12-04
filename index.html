@@ -737,10 +737,12 @@ function countUp(root){root.querySelectorAll("[data-count]").forEach(el=>{const 
   const t0=performance.now(),d=900;const f=n=>{const k=Math.min(1,(n-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{el.textContent=to},d+150)})}
 /* press feedback on pointer-down for every tappable thing that has no :active style of its own */
 const PRESS=".flash,.listenBtn,.iconBtn,.addBtn,.pillBtn,.reacts button,.linkBtn,.del,.calHd button,.colors button,.toast button,.fcAdded button,.plist .who.tap,.cal button,.mk";
-let pressedEl=null;const unpress=()=>{if(pressedEl){pressedEl.classList.remove("pressed");pressedEl=null}};
-document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(PRESS);unpress();if(!el||el.disabled)return;pressedEl=el;el.classList.add("pressed")},true);
+let pressedEl=null,pressT=0,px=0,py=0;const unpress=()=>{clearTimeout(pressT);if(pressedEl){pressedEl.classList.remove("pressed");pressedEl=null}};
+/* the flashcard waits a beat before shrinking, so a swipe never looks like a tap; moving past 8px cancels any press */
+document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(PRESS);unpress();if(!el||el.disabled)return;pressedEl=el;px=e.clientX;py=e.clientY;
+  if(el.classList.contains("flash"))pressT=setTimeout(()=>{if(pressedEl===el)el.classList.add("pressed")},90);else el.classList.add("pressed")},true);
 document.addEventListener("pointerup",unpress,true);document.addEventListener("pointercancel",unpress,true);
-document.addEventListener("pointermove",e=>{if(pressedEl&&!pressedEl.contains(document.elementFromPoint(e.clientX,e.clientY)))unpress()},{passive:true});
+document.addEventListener("pointermove",e=>{if(pressedEl&&(Math.hypot(e.clientX-px,e.clientY-py)>8||!pressedEl.contains(document.elementFromPoint(e.clientX,e.clientY))))unpress()},{passive:true});
 document.addEventListener("touchstart",()=>{},{passive:true});/* lets iPhone Safari show :active on the other buttons too */
 /* gesture physics (apple-design): velocity from the last 100ms, flick projection, rubber-band, critically damped spring */
 const vel=s=>{const n=s.length;if(n<2)return 0;const a=s[0],b=s[n-1];return b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0};
