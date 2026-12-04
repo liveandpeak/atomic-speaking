@@ -171,17 +171,28 @@ audio{width:100%;margin-top:12px}
 .deck .acts button{width:76px;border:0;border-radius:14px;color:#fff;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .deck .acts svg{width:20px;height:20px}
 .actE{background:var(--tBlue);color:var(--blue)!important}.actD{background:var(--tRed);color:var(--red)!important}
-.chips[hidden]{display:none}
+.chips[hidden]{display:none}.dictForm[hidden]{display:none}
+#vCards.fromStudy>:not(#addForm){display:none}
 .rowHint{font-size:13px;margin:12px 0 0}
 .deck .fg>div{flex:1}.deck small{display:block;color:var(--muted);font-size:13px;font-weight:600}
 .deck .when{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}.deck .when.now{color:var(--red)}
 .prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--blue)}
-.flash{perspective:1400px;width:100%;border:0;background:none;padding:0;display:block;text-align:center}
-.flash .inner{position:relative;min-height:320px;transition:transform .5s;transform-style:preserve-3d}
+/* iPhone: no grey tap box over buttons (it showed as a grey flash on the flashcards) */
+*{-webkit-tap-highlight-color:transparent}
+/* buttons, tabs and the bottom bar are controls, not text: no selecting, copying or long-press menu */
+button,.nav,.top,[role=tab],[role=button],.seg,.chip,.chips,.tabs,.badge,.segDot,.legend,.rk,.av,.pts,.lgLadder,.lgCard,label.fld>span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.flash{perspective:1400px;width:100%;border:0;background:none;padding:0;display:block;text-align:center;border-radius:22px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.flash .inner{position:relative;min-height:320px;transition:transform .5s cubic-bezier(.45,0,.55,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
 .flash.flipped .inner{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px}
-.face.front{background:var(--card)}
-.face.back{background:var(--blueBg);color:#fff;transform:rotateY(180deg)}
+.face.front{background:var(--card);transform:rotateY(0deg) translateZ(1px)}
+/* no flicker: each face is switched off exactly when the card is edge-on (half of a symmetric .5s turn) */
+.face{transition:visibility 0s .25s}
+.flash .face.back,.flash.flipped .face.front{visibility:hidden}
+.flash.flipped .face.back{visibility:visible}
+.rate:not([hidden]){animation:rateIn .25s .2s both}
+@keyframes rateIn{from{opacity:0;transform:translateY(6px)}}
+.face.back{background:var(--blueBg);color:#fff;transform:rotateY(180deg) translateZ(1px)}
 .face>*{max-width:100%}.face .fbig{align-self:stretch;font-family:Anton,Impact,sans-serif;font-size:clamp(26px,7vw,34px);line-height:1.1;text-wrap:balance}
 .face .q{font-weight:600;color:var(--muted);font-size:15px}.face.back .q{color:rgba(255,255,255,.85)}
 .face .tap{position:absolute;bottom:14px;font-size:13px;font-weight:600;color:var(--muted)}
@@ -242,7 +253,15 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .listenBtn svg{width:18px;height:18px;color:var(--blue)}.listenBtn[hidden]{display:none}
 .listenRow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
 .item .listenBtn{min-height:36px;margin-left:8px;vertical-align:middle;padding:0 10px}
-.wd{cursor:pointer;border-radius:3px}.wd:hover{background:var(--tYel)}
+.keepRow{display:flex;gap:12px;align-items:center;margin-top:10px}.keepRow .note{margin:0;font-size:13px;line-height:1.4}.keepRow .listenBtn{flex:none;text-decoration:none;color:inherit}
+.mk{cursor:pointer;border-radius:4px}.mk:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.transcript .u{background:var(--tOr);border-bottom:2px dotted var(--orange);border-radius:3px;padding:0 2px}
+.lu:before{background:var(--orange)}
+.fx .tag{margin-bottom:10px}.fx .lab{display:block;margin-top:14px}
+.fxSaid{font-size:17px;color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.fxFix{font-family:Anton,Impact,sans-serif;font-size:30px;line-height:1.15;color:var(--green);margin-top:2px}
+.fxIpa{font-size:17px;color:var(--muted);margin-top:4px}.fxWhy{margin:4px 0 0;font-size:16px;line-height:1.5}
+.fx .listenRow{margin-top:10px}
 .linkBtn{border:0;background:none;color:var(--blue);font-weight:700;font-size:14px;min-height:40px;padding:0;text-decoration:underline;display:inline-flex;align-items:center;gap:6px}
 .linkBtn svg{width:16px;height:16px}
 .sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}
@@ -278,6 +297,59 @@ html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
 .fc-x .face.front{background:var(--tRed)}.fc-p .face.front{background:var(--tBlue)}.fc-u .face.front{background:var(--tGreen)}
 .fc-x .face.back{background:#BC1823}.fc-u .face.back{background:#2D6A4F}
 #nCards[aria-current=page]{color:var(--orange);background:var(--tOr)}#nProg[aria-current=page]{color:var(--green);background:var(--tGreen)}#nSet[aria-current=page]{color:var(--gold);background:var(--tYel)}
+#nFriends[aria-current=page]{color:var(--red);background:var(--tRed)}
+.nav{gap:4px}.nav button{font-size:12px}
+/* friends */
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--c,#2D4FC4);color:#fff;display:grid;place-content:center;font-family:Anton,Impact,sans-serif;font-size:20px}
+.av.lg{width:64px;height:64px;font-size:30px}.av.sm{width:36px;height:36px;font-size:16px}
+.me{display:flex;gap:14px;align-items:center}.me .who{flex:1;min-width:0}.me .who b{display:block;font-size:19px}.me .who small{color:var(--muted);font-weight:600}
+.miniStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.miniStats div{background:var(--bg);border-radius:12px;padding:8px;text-align:center}.miniStats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px}.miniStats span{font-size:12px;color:var(--muted);font-weight:600}
+.codeRow{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}.codeRow .code{font-family:Anton,Impact,sans-serif;font-size:20px;letter-spacing:.04em;flex:1}
+.pillBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;color:var(--ink)}
+.pillBtn.blue{background:var(--blue);border-color:var(--blue);color:#fff}.pillBtn.soft{background:var(--tRed);border-color:transparent;color:var(--red)}
+.pillBtn:disabled{opacity:.5;cursor:default}
+.plist{list-style:none;margin:8px 0 0;padding:0}
+.plist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.plist li:last-child{border-bottom:0}
+.plist .who{flex:1;min-width:0}.plist .who b{display:block}.plist .who small{display:block;color:var(--muted);font-weight:600;font-size:13px}
+.plist .who.tap{cursor:pointer}
+.rk{width:22px;text-align:center;font-family:Anton,Impact,sans-serif;font-size:18px;color:var(--muted)}
+.lb li.isMe,.lgList li.isMe{background:var(--tBlue);border-radius:14px;padding:10px;margin:2px -10px;border-bottom:0}
+.dots{display:flex;gap:3px;margin-top:4px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--green)}
+.fire{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--orange)}
+.feed li{align-items:flex-start}.feed p{margin:0}.feed .when{color:var(--muted);font-size:12px;font-weight:600}
+.reacts{display:flex;gap:6px;margin-top:6px}
+.reacts button{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:700;color:var(--ink)}
+.reacts button[aria-pressed=true]{background:var(--tBlue);border-color:var(--blue);color:var(--blue)}
+.cheerIn{background:var(--tYel);border-radius:14px;padding:10px 12px;margin-top:8px;display:flex;gap:10px;align-items:center}
+.cheerIn p{margin:0;flex:1}.cheerIn small{display:block;color:var(--muted);font-weight:600}
+.tpl{display:grid;gap:8px;margin-top:8px}
+.tpl button{text-align:left;min-height:52px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:16px;font-weight:600;color:var(--ink)}
+.tpl button:active{transform:scale(.98)}
+.grpL{display:block;margin-top:16px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.colors{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.colors button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;background:var(--c)}.colors button[aria-pressed=true]{border-color:var(--ink)}
+.profTop{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;margin-top:6px}.profTop small{color:var(--muted);font-weight:600}
+.dangerRow{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.addRow{display:flex;justify-content:flex-end;margin-top:14px}
+.lgCard{display:flex;gap:16px;align-items:center;background:var(--lc);color:#fff}
+.lgCard svg path:first-child{fill:#fff;opacity:.18}
+.lgInfo{display:flex;flex-direction:column;gap:2px}.lgInfo b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:28px;line-height:1.1}.lgInfo small{font-weight:600;opacity:.92}.lgLeft{display:inline-block;margin-top:6px;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 10px;align-self:flex-start}
+.lgLadder{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 6px 2px}
+.lgLadder span{display:flex}.lgLadder span.cur{filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
+.boardSeg{display:flex;width:100%;margin-top:14px;background:var(--card)}.boardSeg button{flex:1;min-height:44px;font-size:15px}
+.boardSeg button[aria-selected=true]{background:var(--red);color:#fff}
+.segDot{font-style:normal;display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;margin-left:4px}
+.boardSeg button[aria-selected=true] .segDot{background:#fff;color:var(--red)}
+.rankHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rankHead .linkBtn{min-height:36px}
+.lgList{counter-reset:none}
+.lgList .who b{font-weight:700}.frTag{display:inline-block;font-size:11px;font-weight:700;color:var(--blue);background:var(--tBlue);border-radius:999px;padding:1px 7px;vertical-align:2px;margin-left:4px}
+.pts{font-weight:700;font-size:15px;white-space:nowrap}
+.rk.m1{color:#C99A00}.rk.m2{color:#8d96a3}.rk.m3{color:#B5651D}
+.lgList li.inUp .pts{color:var(--green)}.lgList li.inDn .pts{color:var(--red)}
+.lgList li.zone{border:0;padding:6px 0;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.lgList li.zone span{display:flex;align-items:center;gap:8px;width:100%}.lgList li.zone span:before,.lgList li.zone span:after{content:"";flex:1;height:2px;border-radius:1px;background:currentColor;opacity:.35}
+.lgList li.zone.up{color:var(--green)}.lgList li.zone.down{color:var(--red)}
+.ptsRules{margin:10px 0 0;padding-left:20px;font-size:16px;line-height:1.5}.ptsRules li{margin:6px 0}
 .fcAdded{background:var(--tYel)}
 .err{background:light-dark(#fbe3e4,#3a1d22);color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:15px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -359,6 +431,9 @@ html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
     <!-- FLASHCARDS -->
     <section id="vCards" hidden></section>
 
+    <!-- FRIENDS -->
+    <section id="vFriends" hidden></section>
+
     <!-- SETTINGS -->
     <section id="vSet" hidden>
       <h2 data-i="setT"></h2>
@@ -369,6 +444,10 @@ html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
       <div class="card setRow">
         <div><h3 class="lab2" data-i="setNew"></h3><p class="note" data-i="setNewD"></p></div>
         <div class="seg" role="group" id="newSeg"><button data-n="5">5</button><button data-n="10">10</button><button data-n="20">20</button></div>
+      </div>
+      <div class="card setRow">
+        <div><h3 class="lab2" data-i="setPriv"></h3><p class="note" data-i="setPrivD"></p></div>
+        <div class="seg" role="group" id="privSeg"><button data-v="1" data-i="on"></button><button data-v="0" data-i="off"></button></div>
       </div>
       <div class="card">
         <h3 class="lab2" data-i="setReset"></h3><p class="note" data-i="setResetD"></p>
@@ -382,11 +461,15 @@ html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
     <div class="panelHead"><h2 class="sm" id="dictT" data-i="dict"></h2><button class="del" id="dictClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <form class="dictForm" id="dictForm"><input id="dictQ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="addBtn" type="submit" data-i="dictGo"></button></form>
     <div id="dictBody" aria-live="polite"></div></div></div>
+  <div class="sheet" id="soc" hidden role="dialog" aria-modal="true" aria-labelledby="socT"><div class="sheetBg" id="socBg"></div><div class="panel">
+    <div class="panelHead"><h2 class="sm" id="socT"></h2><button class="del" id="socClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="socBody"></div></div></div>
   <div class="toast" id="toast" role="status" hidden><span id="toastTxt"></span><button id="toastBtn"></button></div>
   <nav class="nav">
     <button id="nToday" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span data-i="navToday"></span></button>
     <button id="nCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="14" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg><span data-i="navCards"></span><i class="badge" id="cardBadge" hidden></i></button>
     <button id="nProg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg><span data-i="navProg"></span></button>
+    <button id="nFriends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4m-4 3h8m-6-3h4"/></svg><span data-i="navFriends"></span><i class="badge" id="socBadge" hidden></i></button>
     <button id="nSet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span data-i="navSet"></span></button>
   </nav>
 </div>
@@ -405,7 +488,18 @@ fcT:"Tus tarjetas",fcSub:"Hechas con tus errores y palabras nuevas. Repasa un po
 fcEmpty:"Aún no tienes tarjetas. Haz tu primer reto: tus errores y palabras nuevas se convierten en tarjetas.",fcAll:"Todas",fcX:"Errores",fcP:"Pronunciación",fcU:"Expresiones",
 fcQX:"¿Cómo lo dirías de forma natural?",fcQP:"¿Cómo se pronuncia?",fcQU:"¿Cómo suena más natural?",fcTap:"Toca para girar",
 fcR:["Otra vez","Difícil","Bien","Fácil"],fcDone:"¡Repaso terminado!",fcDoneD:"{n} tarjetas repasadas. Las difíciles volverán antes, las fáciles más tarde.",fcBack:"Volver a mis tarjetas",
-fcNow:"hoy",fcNewL:"nueva",fcIn:"en {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} tarjetas nuevas para repasar",fcGo:"Repasar",fcSample:"Tarjetas de ejemplo para el prototipo.",dict:"Diccionario",dictPh:"Busca una palabra en inglés",dictGo:"Buscar",dictAdd:"Añadir como tarjeta",dictHave:"Ya está en tus tarjetas",dictAdded:"Añadida a tus tarjetas",dictNF:"No encontré \u201c{w}\u201d en el diccionario.",dictOff:"El diccionario no funciona aquí (claude.ai lo bloquea). Ábrelo desde tu enlace del iPhone.",dictLoad:"Buscando...",dictVoice:"Voz",listen:"Escuchar",close:"Cerrar",tapWord:"Toca cualquier palabra para buscarla.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",fcAdd:"Añadir tarjeta",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
+fcNow:"hoy",fcNewL:"nueva",fcIn:"en {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} tarjetas nuevas para repasar",fcGo:"Repasar",fcSample:"Tarjetas de ejemplo para el prototipo.",dict:"Diccionario",dictPh:"Busca una palabra en inglés",dictGo:"Buscar",dictAdd:"Añadir como tarjeta",dictHave:"Ya está en tus tarjetas",dictAdded:"Añadida a tus tarjetas",dictNF:"No encontré \u201c{w}\u201d en el diccionario.",dictOff:"El diccionario no funciona aquí (claude.ai lo bloquea). Ábrelo desde tu enlace del iPhone.",dictLoad:"Buscando...",dictVoice:"Voz",listen:"Escuchar",close:"Cerrar",navFriends:"Liga",boardT:"Clasificación",segLeague:"Liga",segFriends:"Amigos",leagueN:"Liga {x}",upTo:"Los 5 primeros suben a la liga {x}",topLeague:"Estás en la liga más alta: ¡defiende tu puesto!",daysLeft:"Quedan {n} días",dayLeft:"Queda 1 día",endsToday:"Termina hoy",promoZ:"Zona de ascenso",demoZ:"Zona de descenso",ptsN:"{n} pts",yourRank:"Vas {r}.º con {p} pts",friendTag:"Amigo/a",howPts:"Cómo se ganan puntos",ptsT:"Puntos",ptsRules:["Completa el reto del día: 20 pts","Bonus por tu nota: +1 pt por cada 5 puntos (una nota de 80 = +16)","Cada tarjeta repasada: 1 pt","Solo cuenta tu mejor intento de cada día"],ptsNote:"Las ligas se reinician cada lunes.",addFriend:"Añadir amigo/a",leagues:"Ligas",yesterday:"ayer",todayW:"hoy",frT:"Amigos",frAdd:"Añadir",you:"Tú",editProf:"Editar perfil",yourCode:"Tu código de amigo",copy:"Copiar",share:"Compartir",copied:"Código copiado",
+frReqT:"Solicitudes de amistad",frWants:"quiere ser tu amigo/a",accept:"Aceptar",decline:"Rechazar",accepted:"Ahora sois amigos",
+cheersT:"Ánimos para ti",cheerBack:"Devolver ánimo",lbT:"Esta semana",lbD:"Días practicados entre tus amigos.",daysN:"{n}/{m} días",
+actT:"Actividad",didToday:"terminó el reto de hoy",didTodayS:"terminó el reto de hoy con {s}",onStreak:"lleva una racha de {n} días",notYet:"Aún no ha hecho el reto de hoy",doneTodayS:"Hecho hoy · {s}",doneToday:"Hecho hoy",
+cheer:"Ánimo",cheerT:"Envía un ánimo a {n}",cheerNote:"Los ánimos van en inglés: también es práctica.",cheerOnce:"Ya animaste a {n} hoy. Mañana puedes volver a hacerlo.",cheerSent:"Ánimo enviado a {n}",
+celebrate:"Celebra",nudge:"Dale un empujón",general:"Para cualquier día",
+pending:"Pendientes",pendingD:"Esperando respuesta",addT:"Añadir un amigo",addPh:"Código o usuario, p. ej. CARM-2207",sendReq:"Enviar solicitud",reqSent:"Solicitud enviada a {n}",
+notFound:"No hay ningún estudiante con ese código o usuario.",already:"{n} ya está en tu lista.",suggT:"De tu grupo de The Fluency Reset",add:"Añadir",sent:"Enviada",
+streakL:"Racha",weekL:"Esta semana",bestL:"Mejor nota",hidden:"Oculta",removeF:"Quitar amigo/a",block:"Bloquear",removed:"{n} ya no es tu amigo/a",blocked:"{n} bloqueado/a: no podrá enviarte ánimos",
+profT:"Tu perfil",nameL:"Nombre",userL:"Usuario",colorL:"Color",save:"Guardar",saved:"Perfil guardado",nameReq:"Escribe tu nombre y un usuario.",
+setPriv:"Mostrar mis notas a mis amigos",setPrivD:"Tus amigos siempre ven tu racha y tus días practicados. Las notas, solo si lo activas.",on:"Sí",off:"No",
+frSample:"Amigos de ejemplo (prototipo). En la app real serán tus compañeros.",lvlA:"Nivel B1",lvlB:"Nivel B2",lvlC:"Nivel C1",tapWord:"Toca una palabra o frase marcada para ver la corrección.",download:"Descargar",dlFormat:"Este formato no se puede descargar aquí. Prueba desde tu enlace del iPhone.",dlNo:"No se pudo descargar aquí. Prueba desde tu enlace del iPhone.",attemptFile:"intento",keepRule:"Guardamos tu mejor intento de cada día durante 7 días. Los demás intentos se borran al día siguiente.",why:"Por qué",fixT:"La corrección",noSound:"¿No suena? Quita el modo silencio del iPhone y sube el volumen.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",fcAdd:"Añadir tarjeta",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
 score:"Atomic Score",lv:["En construcción","Buen ritmo","Fluido","Natural"],yourAudio:"Tu audio",
 st:["Duración","Palabras/min","Muletillas","Pausas largas"],dimsT:"Tus 5 áreas",
 dims:{flu:"Fluidez",gra:"Gramática",pro:"Pronunciación",nat:"Naturalidad",con:"Confianza"},
@@ -428,7 +522,18 @@ fcT:"Your cards",fcSub:"Made from your mistakes and new words. Review a little e
 fcEmpty:"No cards yet. Do your first challenge: your mistakes and new words turn into cards.",fcAll:"All",fcX:"Mistakes",fcP:"Pronunciation",fcU:"Expressions",
 fcQX:"How would you say it naturally?",fcQP:"How do you pronounce it?",fcQU:"What sounds more natural?",fcTap:"Tap to flip",
 fcR:["Again","Hard","Good","Easy"],fcDone:"Review done!",fcDoneD:"{n} cards reviewed. Hard ones come back sooner, easy ones later.",fcBack:"Back to my cards",
-fcNow:"today",fcNewL:"new",fcIn:"in {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} new cards to review",fcGo:"Review",fcSample:"Sample cards for the prototype.",dict:"Dictionary",dictPh:"Look up an English word",dictGo:"Search",dictAdd:"Add as Word card",dictHave:"Already in your cards",dictAdded:"Added to your cards",dictNF:"No dictionary entry for \u201c{w}\u201d.",dictOff:"The dictionary doesn't work here (claude.ai blocks it). Open the app from your iPhone link.",dictLoad:"Looking up...",dictVoice:"Voice",listen:"Listen",close:"Close",tapWord:"Tap any word to look it up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",fcAdd:"Add card",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
+fcNow:"today",fcNewL:"new",fcIn:"in {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} new cards to review",fcGo:"Review",fcSample:"Sample cards for the prototype.",dict:"Dictionary",dictPh:"Look up an English word",dictGo:"Search",dictAdd:"Add as Word card",dictHave:"Already in your cards",dictAdded:"Added to your cards",dictNF:"No dictionary entry for \u201c{w}\u201d.",dictOff:"The dictionary doesn't work here (claude.ai blocks it). Open the app from your iPhone link.",dictLoad:"Looking up...",dictVoice:"Voice",listen:"Listen",close:"Close",navFriends:"League",boardT:"Leaderboard",segLeague:"League",segFriends:"Friends",leagueN:"{x} League",upTo:"Top 5 move up to the {x} League",topLeague:"You're in the top league: defend your spot!",daysLeft:"{n} days left",dayLeft:"1 day left",endsToday:"Ends today",promoZ:"Promotion zone",demoZ:"Demotion zone",ptsN:"{n} pts",yourRank:"You're #{r} with {p} pts",friendTag:"Friend",howPts:"How points work",ptsT:"Points",ptsRules:["Finish the daily challenge: 20 pts","Score bonus: +1 pt for every 5 points (a score of 80 = +16)","Every flashcard you review: 1 pt","Only your best attempt of each day counts"],ptsNote:"Leagues restart every Monday.",addFriend:"Add friend",leagues:"Leagues",yesterday:"yesterday",todayW:"today",frT:"Friends",frAdd:"Add",you:"You",editProf:"Edit profile",yourCode:"Your friend code",copy:"Copy",share:"Share",copied:"Code copied",
+frReqT:"Friend requests",frWants:"wants to be your friend",accept:"Accept",decline:"Decline",accepted:"You're friends now",
+cheersT:"Cheers for you",cheerBack:"Cheer back",lbT:"This week",lbD:"Days practised among your friends.",daysN:"{n}/{m} days",
+actT:"Activity",didToday:"finished today's challenge",didTodayS:"finished today's challenge with {s}",onStreak:"is on a {n}-day streak",notYet:"Hasn't done today's challenge yet",doneTodayS:"Done today · {s}",doneToday:"Done today",
+cheer:"Cheer",cheerT:"Send {n} a cheer",cheerNote:"Pick one and it's sent. One cheer per friend a day.",cheerOnce:"You already cheered {n} today. You can send another tomorrow.",cheerSent:"Cheer sent to {n}",
+celebrate:"Celebrate",nudge:"Give a nudge",general:"Any day",
+pending:"Pending",pendingD:"Waiting for an answer",addT:"Add a friend",addPh:"Code or username, e.g. CARM-2207",sendReq:"Send request",reqSent:"Request sent to {n}",
+notFound:"No student with that code or username.",already:"{n} is already on your list.",suggT:"From your Fluency Reset group",add:"Add",sent:"Sent",
+streakL:"Streak",weekL:"This week",bestL:"Best score",hidden:"Hidden",removeF:"Remove friend",block:"Block",removed:"{n} is no longer your friend",blocked:"{n} is blocked and can't send you cheers",
+profT:"Your profile",nameL:"Name",userL:"Username",colorL:"Colour",save:"Save",saved:"Profile saved",nameReq:"Add your name and a username.",
+setPriv:"Show my scores to friends",setPrivD:"Friends always see your streak and days practised. Scores only if this is on.",on:"On",off:"Off",
+frSample:"Sample friends (prototype). In the real app these will be your classmates.",lvlA:"Level B1",lvlB:"Level B2",lvlC:"Level C1",tapWord:"Tap a highlighted word or phrase to see the fix.",download:"Download",dlFormat:"This format can't be downloaded here. Try your iPhone link.",dlNo:"Couldn't download here. Try your iPhone link.",attemptFile:"attempt",keepRule:"We keep your best attempt of each day for 7 days. Your other attempts are deleted after 1 day.",why:"Why",fixT:"The fix",noSound:"No sound? Turn off silent mode on your iPhone and turn the volume up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",fcAdd:"Add card",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
 score:"Atomic Score",lv:["Building up","Good rhythm","Fluent","Natural"],yourAudio:"Your audio",
 st:["Duration","Words/min","Fillers","Long pauses"],dimsT:"Your 5 areas",
 dims:{flu:"Fluency",gra:"Grammar",pro:"Pronunciation",nat:"Naturalness",con:"Confidence"},
@@ -570,14 +675,15 @@ function applyLang(){
   if(view==="prog")renderProg();
   if(view==="ana")renderSteps(anaStep);
   if(view==="cards")renderCards();
+  if(view==="friends")renderFriends();
   $("weekToday").setAttribute("aria-label",t("thisWeek"));
   document.querySelectorAll("#newSeg button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.n===newPerDay));
-  updBadge();
+  updBadge();syncPriv();updSocBadge();
 }
-function show(v){view=v;document.body.classList.toggle("onToday",v==="today");for(const[id,k]of[["vToday","today"],["vRec","rec"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vSet","set"]])$(id).hidden=k!==v;
-  const tabOf={prog:"nProg",cards:"nCards",set:"nSet"},cur=tabOf[v]||"nToday";
-  for(const n of["nToday","nCards","nProg","nSet"])$(n).setAttribute("aria-current",n===cur?"page":"false");
-  if(v==="prog")renderProg();if(v==="cards")renderCards();window.scrollTo(0,0)}
+function show(v){view=v;document.body.classList.toggle("onToday",v==="today"||v==="friends");for(const[id,k]of[["vToday","today"],["vRec","rec"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"]])$(id).hidden=k!==v;
+  const tabOf={prog:"nProg",cards:"nCards",friends:"nFriends",set:"nSet"},cur=tabOf[v]||"nToday";
+  for(const n of["nToday","nCards","nProg","nFriends","nSet"])$(n).setAttribute("aria-current",n===cur?"page":"false");
+  if(v==="prog")renderProg();if(v==="cards")renderCards();if(v==="friends")renderFriends();window.scrollTo(0,0)}
 const MAX=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=()=>MAX-((todayItem()||{}).n||0);
 const leftTxt=n=>n===1?t("left1"):t("leftN").replace("{n}",n);
 const band=s=>s>=75?"var(--green)":s>=60?"var(--blue)":"var(--orange)";
@@ -624,7 +730,7 @@ async function startRec(){
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){err(t("noMic"));return}
   chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   rec.onstop=()=>{const dur=(performance.now()-t0)/1000;cleanup();if(rec._cancel)return;
-    const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});setAudio(URL.createObjectURL(blob));analyse(dur)};
+    const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});setAudio(URL.createObjectURL(blob),false,extOf(blob.type));analyse(dur)};
   try{actx=new(window.AudioContext||window.webkitAudioContext)();const src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=64;src.connect(an)}catch(e){an=null}
   rec.start();rec._min=false;document.querySelector(".ring").classList.remove("ok");t0=performance.now();$("stopBtn").disabled=true;show("rec");loop();
 }
@@ -653,10 +759,16 @@ $("fileIn").onchange=e=>{
   a.onloadedmetadata=()=>{let d=a.duration;if(!isFinite(d)){d=90}
     if(d<58){err(t("tooShort").replace("{d}",fmt(d)));return}
     if(d>185){err(t("tooLong").replace("{d}",fmt(d)));return}
-    setAudio(url);analyse(d)};
+    setAudio(url,false,(/\.([a-z0-9]{2,4})$/i.exec(f.name)||[,extOf(f.type)])[1].toLowerCase());analyse(d)};
   a.onerror=()=>err(t("badFile"));a.src=url;
 };
-function setAudio(u,fromVid){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=u;audioFromVideo=!!fromVid}
+let audioExt="webm";
+function setAudio(u,fromVid,ext){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=u;audioFromVideo=!!fromVid;audioExt=ext||(fromVid?"wav":"webm")}
+/* Download: a normal link on the iPhone site; inside claude.ai the viewer blocks links, so save through its downloads capability */
+let dlNs=null;try{if(window.claude&&claude.use)claude.use("downloads").then(n=>{dlNs=n}).catch(()=>{})}catch(e){}
+document.addEventListener("click",e=>{const a=e.target.closest(".keepRow a[download]");if(!a||!dlNs)return;e.preventDefault();
+  fetch(a.href).then(r=>r.blob()).then(b=>dlNs.save({filename:a.getAttribute("download"),data:b})).catch(x=>{const c=x&&x.code;if(c==="declined"||c==="rate_limited")return;toast(t(c==="rejected_extension"?"dlFormat":"dlNo"))})});
+const extOf=m=>/mp4|aac|m4a/i.test(m)?"m4a":/ogg/i.test(m)?"ogg":/wav/i.test(m)?"wav":/mpeg|mp3/i.test(m)?"mp3":"webm";
 
 /* ---------- video upload: extract the audio track in the browser ---------- */
 let audioFromVideo=false;
@@ -722,12 +834,13 @@ function build(dur,ti=topicIdx){
 /* ---------- result ---------- */
 let tab=0;
 function transcriptHTML(S){
-  return esc(S.text).replace(/\[\[([xpo])(\d):(.+?)\]\]/g,(m,k,i,w)=>`<span class="${k==="o"?"ok":k}" title="${k==="x"?esc(t("natural")+": "+S.x[i][1]):k==="p"?esc(S.p[i][2]):""}">${w}</span>`)
+  let tx=S.text;(S.u||[]).forEach((r,i)=>{const j=tx.indexOf(r[0]);if(j<0||tx.lastIndexOf("[[",j)>tx.lastIndexOf("]]",j))return;tx=tx.slice(0,j)+`[[u${i}:${r[0]}]]`+tx.slice(j+r[0].length)});
+  return esc(tx).replace(/\[\[([xpou])(\d+):(.+?)\]\]/g,(m,k,i,w)=>`<span class="${k==="o"?"ok":k} mk" data-k="${k}" data-i="${i}" role="button" tabindex="0">${w}</span>`)
     .replace(/~(.+?)~/g,'<span class="f">$1</span>');
 }
 function tabBody(S){
   const L=lang==="es"?0:1;
-  if(tab===0)return`<div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span></div><p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p>`;
+  if(tab===0)return`<div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span>${(S.u||[]).length?`<span class="lu">${esc(t("tabs")[4])}</span>`:""}</div><p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p>`;
   if(tab===1)return S.x.map(r=>`<div class="item"><span class="tag tx">X</span><span class="lab">${esc(t("said"))}</span><div class="said">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("");
   if(tab===2)return S.p.map(r=>`<div class="item"><span class="tag tp">P</span><span class="fix">${esc(r[0])}</span><button class="listenBtn" data-say="${esc(r[0])}" aria-label="${esc(t("listen"))}: ${esc(r[0])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div style="margin-top:6px"><span class="lab">${esc(t("sounds"))}:</span> <b>${esc(r[1])}</b> · <span class="ipa">${esc(r[2])}</span></div><p class="why">${esc(r[3+L])}</p></div>`).join("");
   if(tab===3)return S.o.map(r=>`<div class="item"><span class="tag to">OK</span><span class="fix">${esc(r[0])}</span><p class="why">${esc(r[1+L])}</p></div>`).join("");
@@ -741,7 +854,8 @@ function renderResult(R){
     <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${band(R.score)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" class="arc" data-to="${326.7*(1-R.score/100)}"/></svg><b data-count="${R.score}">0</b><small>/ 100</small></div>
     <div><div class="note" style="margin:0;font-weight:700">${esc(t("score"))}</div><div class="lvl">${esc(lv)}</div>${R.pb?`<span class="pb">${esc(t("pb"))}</span>`:""}<div class="note" style="margin:2px 0 0;font-weight:600">${esc(t("attempt").replace("{n}",R.attempt||1))}${todayItem()?` · ${esc(t("bestToday"))}: ${todayItem().s}`:""}</div><div class="serif" style="margin-top:4px">${esc(TOPICS[R.ti!=null?R.ti:topicIdx][1])}</div></div>
   </div>
-  ${audioUrl?`<audio controls src="${audioUrl}" aria-label="${esc(t("yourAudio"))}"></audio>${audioFromVideo?`<p class="note" style="margin-top:4px">${esc(t("fromVideo"))} · WAV 16 kHz</p>`:""}`:""}
+  ${audioUrl?`<audio controls src="${audioUrl}" aria-label="${esc(t("yourAudio"))}"></audio>${audioFromVideo?`<p class="note" style="margin-top:4px">${esc(t("fromVideo"))} · WAV 16 kHz</p>`:""}
+  <div class="keepRow"><a class="listenBtn" href="${audioUrl}" download="atomic-speaking-${todayKey}-${esc(t("attemptFile"))}-${R.attempt||1}.${audioExt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>${esc(t("download"))}</a><p class="note">${esc(t("keepRule"))}</p></div>`:""}
   <div class="stats stag">
     <div class="stat"><b>${fmt(R.dur)}</b><span>${esc(t("st")[0])}</span></div>
     <div class="stat"><b data-count="${S.wpm}">0</b><span>${esc(t("st")[1])}</span></div>
@@ -756,8 +870,10 @@ function renderResult(R){
   ${R.added?`<div class="fcAdded"><span>${esc(t("fcAdded").replace("{n}",R.added))}</span><button id="goCards">${esc(t("fcGo"))}</button></div>`:""}
   <div class="next"><h2 class="sm">${esc(t("nextT"))}</h2><p>${esc(S.next[L])}</p></div>
   <div class="actions">${leftToday()>0?`<button class="btn primary" id="againBtn">${esc(t("againN").replace("{n}",leftToday()))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("noLeft"))}</p>`}<button class="btn ghost" id="backBtn">${esc(t("back"))}</button></div>`;
-  $("vRes").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;$("vRes").querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));const tb=$("tabBody");tb.innerHTML=tabBody(S);tb.classList.remove("stag");void tb.offsetWidth;tb.classList.add("stag");wrapWords(tb.querySelector(".transcript"))});
-  wrapWords($("tabBody").querySelector(".transcript"));$("tabBody").onclick=e=>{const w=e.target.closest(".wd");if(w){openDict(w.textContent);return}const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)};
+  $("vRes").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;$("vRes").querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));const tb=$("tabBody");tb.innerHTML=tabBody(S);tb.classList.remove("stag");void tb.offsetWidth;tb.classList.add("stag");prefetchSounds(S)});
+  prefetchSounds(S);
+  $("tabBody").onclick=e=>{const m=e.target.closest(".mk");if(m){openFix(S,m.dataset.k,+m.dataset.i);return}const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)};
+  $("tabBody").onkeydown=e=>{const m=e.target.closest(".mk");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openFix(S,m.dataset.k,+m.dataset.i)}};
   countUp($("vRes"));setTimeout(()=>{const a=$("vRes").querySelector(".arc");if(a)a.style.strokeDashoffset=a.dataset.to},40);
   const ab=$("againBtn");if(ab)ab.onclick=()=>{show("today");startRec()};
   $("backBtn").onclick=()=>show("today");
@@ -786,7 +902,7 @@ function restartDemo(){
   hist={sample:false,items:[]};saveHist();
   spinSt={d:todayKey,n:0,seen:[topicFor(dayNum)],pos:0};try{localStorage.removeItem("asc.spin")}catch(e){}
   topicIdx=spinSt.seen[0];topic=TOPICS[topicIdx];lastResult=null;setAudio(null);tab=0;
-  deck=[];saveDeck();store.set("asc.decksample",false);fcDay={d:todayKey,n:0};store.set("asc.fcday",fcDay);study=null;
+  deck=[];saveDeck();store.set("asc.decksample",false);soc=freshSoc();saveSoc();closeSoc();revLog={};store.set("asc.revlog",revLog);boardTab="league";fcDay={d:todayKey,n:0};store.set("asc.fcday",fcDay);study=null;
   $("todayErr").innerHTML="";applyLang();show("today");
 }
 /* ---------- flashcards: SM-2 style spaced repetition ---------- */
@@ -820,16 +936,16 @@ function schedule(c,q){
 const ivLabel=x=>x.iv===0?t("fcMin"):t("fcD").replace("{n}",x.iv);
 function faces(c){
   const L=lang==="es"?0:1,r=c.r;
-  if(c.k==="x")return{tag:'<span class="tag tx">X</span>',f:`<span class="q">${esc(t("said"))}</span><div class="fbig">\u00ab${esc(r[0])}\u00bb</div><span class="q">${esc(t("fcQX"))}</span>`,
+  if(c.k==="x")return{tag:'<span class="tag tx">X</span>',f:`<span class="q">${esc(t("said"))}</span><div class="fbig">\u201c${esc(r[0])}\u201d</div><span class="q">${esc(t("fcQX"))}</span>`,
     b:`<span class="q">${esc(t("natural"))}</span><div class="fbig">${esc(r[1])}</div><p style="margin:6px 0 0">${esc(r[2+L])}</p>`};
   if(c.k==="p")return{tag:'<span class="tag tp">P</span>',f:`<div class="fbig">${esc(r[0])}</div><span class="q">${esc(t("fcQP"))}</span>`,
     b:`<span class="q">${esc(t("sounds"))}</span><div class="fbig">${esc(r[1])}</div><div class="ipa">${esc(r[2])}</div><p style="margin:6px 0 0">${esc(r[3+L])}</p>`};
   if(c.k==="w")return{tag:'<span class="tag tw">W</span>',f:`<div class="fbig">${esc(r[0])}</div>${r[3]?`<div class="ipa">${esc(r[3])}</div>`:""}<span class="q">${esc(t("fcQW"))}</span>`,
     b:`<span class="q">${esc(t("meaning"))}</span><div class="fbig">${esc(r[1])}</div>${r[2]?`<p style="margin:6px 0 0;font-style:italic">${esc(r[2])}</p>`:""}`};
-  return{tag:'<span class="tag to">+</span>',f:`<span class="q">${esc(t("said"))}</span><div class="fbig">\u00ab${esc(r[0])}\u00bb</div><span class="q">${esc(t("fcQU"))}</span>`,
+  return{tag:'<span class="tag to">+</span>',f:`<span class="q">${esc(t("said"))}</span><div class="fbig">\u201c${esc(r[0])}\u201d</div><span class="q">${esc(t("fcQU"))}</span>`,
     b:`<span class="q">${esc(t("natural"))}</span><div class="fbig">${esc(r[1])}</div><p style="margin:6px 0 0">${esc(r[2+L])}</p>`};
 }
-let addOpen=false,addType="w",draft=[],autoVals={},toastTimer=0,editId=null;
+let addOpen=false,addType="w",draft=[],autoVals={},toastTimer=0,editId=null,pausedStudy=null;
 function toast(msg,undo){
   const el=$("toast");$("toastTxt").textContent=msg;const b=$("toastBtn");
   b.hidden=!undo;b.textContent=t("fcUndo");b.onclick=()=>{el.hidden=true;undo()};
@@ -847,10 +963,16 @@ function saveCustom(){
     if(addType==="x"||addType==="u"){if(v[2]===(o[2+L]||""))rr=[v[0],v[1],o[2],o[3]]}
     if(addType==="p"){if(v[3]===(o[3+L]||""))rr=[v[0],v[1],v[2],o[3],o[4]]}
     if(addType==="w")rr[3]=o[3]||"";
-    c.id=id;c.r=rr;saveDeck();updBadge();addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcUpdated"));return;
+    const old=c.id;c.id=id;c.r=rr;saveDeck();updBadge();if(resumeStudy(old,id)){toast(t("fcUpdated"));return}addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcUpdated"));return;
   }
   deck.push({id,k:addType,r:rr,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,custom:true});saveDeck();updBadge();
   addOpen=false;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcSaved"));
+}
+/* editing from review: put the review back where it was, with the card's new id */
+function resumeStudy(oldId,newId){
+  if(!pausedStudy)return false;study=pausedStudy;pausedStudy=null;
+  if(newId)study.q=study.q.map(x=>x===oldId?newId:x);
+  addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true});return true;
 }
 function editCard(id){
   const c=deck.find(x=>x.id===id);if(!c)return;const r=c.r,L=lang==="es"?0:1;
@@ -881,11 +1003,20 @@ function delCard(id){
   toast(t("fcDel"),()=>{deck.splice(Math.min(i,deck.length),0,gone);saveDeck();updBadge();renderCards({quiet:true})});
 }
 /* ---------- voice (built into the phone, works everywhere) ---------- */
+let soundHint=0;
 function say(text){
-  try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+  try{if(!("speechSynthesis" in window)){toast(t("noSound"));return}const ss=speechSynthesis;if(ss.speaking||ss.pending)ss.cancel();const u=new SpeechSynthesisUtterance(text);
+    let ok=false;u.onstart=()=>{ok=true};clearTimeout(soundHint);soundHint=setTimeout(()=>{if(!ok)toast(t("noSound"))},2500);
     const v=speechSynthesis.getVoices().filter(x=>/^en[-_](US|GB)/i.test(x.lang));if(v.length)u.voice=v.find(x=>/en[-_]US/i.test(x.lang))||v[0];
-    u.lang=u.voice?u.voice.lang:"en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}
+    u.lang=u.voice?u.voice.lang:"en-US";u.rate=.9;ss.speak(u)}catch(e){}
 }
+/* one word with a real recording (fetched in advance, so play() still counts as the tap) -> play it; anything else -> the voice */
+function speak(text){
+  const w=String(text).trim().toLowerCase(),d=dictCache.get(w),a=d&&!d.err&&d.audio&&(d.audio.find(x=>x.acc==="US")||d.audio[0]);
+  if(a){try{const au=new Audio(a.url);au.play().catch(()=>say(text));return}catch(e){}}
+  say(text);
+}
+function prefetchSounds(S){(S.p||[]).forEach(r=>{if(/^[a-z'-]+$/i.test(r[0]))lookup(r[0]).catch(()=>{})})}
 /* ---------- dictionary: Free Dictionary API (dictionaryapi.dev), no key ---------- */
 const dictCache=new Map();
 async function lookup(word){
@@ -907,9 +1038,24 @@ async function lookup(word){
 }
 let dictLast=null;
 function openDict(word){
-  const sh=$("dict");sh.hidden=false;document.body.style.overflow="hidden";$("dictQ").placeholder=t("dictPh");$("dictClose").setAttribute("aria-label",t("close"));
+  const sh=$("dict");sh.hidden=false;$("dictForm").hidden=false;$("dictT").textContent=t("dict");document.body.style.overflow="hidden";$("dictQ").placeholder=t("dictPh");$("dictClose").setAttribute("aria-label",t("close"));
   const q=$("dictQ");q.value=word||"";
   if(word)runDict(word);else{$("dictBody").innerHTML="";setTimeout(()=>q.focus(),60)}
+}
+/* tap a marked word or phrase in the transcript: the fix, the reason, and how it sounds */
+function openFix(S,k,i){
+  const L=lang==="es"?0:1,r=(S[k]||[])[i];if(!r)return;
+  const lis=w=>`<div class="listenRow" style="justify-content:flex-start"><button class="listenBtn" data-say="${esc(w)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("listen"))}</button></div>`;
+  const why=w=>w?`<span class="lab">${esc(t("why"))}</span><p class="fxWhy">${esc(w)}</p>`:"";
+  let h="",tag="";
+  if(k==="x"||k==="u"){tag=k==="x"?`<span class="tag tx">X</span>`:`<span class="tag to">+</span>`;
+    h=`<span class="lab">${esc(t("said"))}</span><div class="fxSaid">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fxFix">${esc(r[1])}</div>${lis(r[1])}${why(r[2+L])}`}
+  else if(k==="p"){tag=`<span class="tag tp">P</span>`;
+    h=`<div class="fxFix">${esc(r[0])}</div><div class="fxIpa">${esc(r[2])}</div>${lis(r[0])}<span class="lab">${esc(t("sounds"))}</span><p class="fxWhy"><b>${esc(r[1])}</b></p>${why(r[3+L])}`}
+  else{tag=`<span class="tag to">OK</span>`;h=`<div class="fxFix">${esc(r[0])}</div>${lis(r[0])}${why(r[1+L])}`}
+  $("dictT").textContent=k==="x"?t("lgX"):k==="p"?t("lgP"):k==="o"?t("lgO"):t("tabs")[4];
+  $("dictForm").hidden=true;$("dictBody").innerHTML=`<div class="fx">${tag}${h}</div>`;
+  $("dict").hidden=false;document.body.style.overflow="hidden";$("dictClose").setAttribute("aria-label",t("close"));setTimeout(()=>$("dictClose").focus(),60);
 }
 function closeDict(){$("dict").hidden=true;document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}}
 async function runDict(word){
@@ -928,7 +1074,7 @@ async function runDict(word){
   };
 }
 $("dictBody").onclick=e=>{const a=e.target.closest("[data-audio]");if(a&&dictLast&&dictLast.audio){try{new Audio(dictLast.audio[+a.dataset.audio].url).play().catch(()=>say(dictLast.w))}catch(x){say(dictLast.w)}return}
-  const v=e.target.closest("[data-say]");if(v)say(v.dataset.say)};
+  const v=e.target.closest("[data-say]");if(v)speak(v.dataset.say)};
 $("dictForm").onsubmit=e=>{e.preventDefault();const w=$("dictQ").value.trim();if(w)runDict(w)};
 $("dictClose").onclick=closeDict;$("dictBg").onclick=closeDict;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dict").hidden)closeDict()},true);
@@ -940,12 +1086,12 @@ function wrapWords(root){
 }
 function startStudy(){const q=queue();if(!q.length)return;study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
 function renderCards(o={}){
-  const V=$("vCards"),stg=o.quiet?"":" stag";
+  const V=$("vCards"),stg=o.quiet?"":" stag";V.classList.toggle("fromStudy",!!pausedStudy);
   if(study){
     if(study.i>=study.q.length){V.innerHTML=`<h2>${esc(t("fcDone"))}</h2><p class="note" style="font-size:16px">${esc(t("fcDoneD").replace("{n}",study.done))}</p><div class="actions"><button class="btn secondary" id="fcBackBtn">${esc(t("fcBack"))}</button></div>`;
       $("fcBackBtn").onclick=()=>{study=null;renderCards()};updBadge();return}
     const c=deck.find(x=>x.id===study.q[study.i]),F=faces(c),pct=Math.round(study.i/study.q.length*100);
-    V.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn ghost" id="fcQuit" style="min-height:40px;font-size:14px">${esc(t("fcBack"))}</button><span class="note" style="margin:0;font-weight:700">${study.i+1} / ${study.q.length}</span></div>
+    V.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><button class="btn ghost" id="fcQuit" style="min-height:40px;font-size:14px">${esc(t("fcBack"))}</button><div style="display:flex;align-items:center;gap:10px"><span class="note" style="margin:0;font-weight:700">${study.i+1} / ${study.q.length}</span><button class="iconBtn" id="fcEditBtn" aria-label="${esc(t("fcEditT"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg></button></div></div>
     <div class="prog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
     <button class="flash in fc-${c.k}${study.flipped?" flipped":""}" id="flash" aria-label="${esc(t("fcTap"))}"><div class="inner">
       <div class="face front">${F.tag}${F.f}<span class="tap">${esc(t("fcTap"))}</span></div>
@@ -953,8 +1099,9 @@ function renderCards(o={}){
     <div class="rate" id="rateBox"${study.flipped?"":" hidden"}>${t("fcR").map((n,q)=>`<button class="r${q}" data-q="${q}">${esc(n)}<small>${esc(ivLabel(schedule(c,q)))}</small></button>`).join("")}</div>
     <div class="listenRow"><button class="listenBtn" id="listenBtn"${c.k!=="w"&&!study.flipped?" hidden":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("listen"))}</button></div>
     <p class="swipeHint">${esc(t("fcSwipe"))}</p>`;
-    $("listenBtn").onclick=()=>say(c.k==="x"||c.k==="u"?c.r[1]:c.r[0]);
+    $("listenBtn").onclick=()=>speak(c.k==="x"||c.k==="u"?c.r[1]:c.r[0]);
     $("fcQuit").onclick=()=>{study=null;renderCards()};
+    $("fcEditBtn").onclick=()=>{pausedStudy=study;study=null;editCard(c.id)};
     swipe($("flash"));
     V.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>rate(+b.dataset.q));
     return;
@@ -962,7 +1109,7 @@ function renderCards(o={}){
   const due=deck.filter(isDue).length,nw=Math.min(newLeft(),deck.filter(c=>!c.seen).length),known=deck.filter(c=>c.seen&&c.due>Date.now()).length,q=due+nw;
   const rows=()=>deck.filter(c=>fcFilter==="all"||c.k===fcFilter).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).map(c=>`<li data-id="${esc(c.id)}"><div class="acts"><button class="actE" data-edit="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" data-del="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div><div class="fg" tabindex="0">${faces(c).tag}<div><strong>${esc(front(c))}</strong><small>${esc(sub(c))}</small></div>${when(c)}</div></li>`).join("");
   const when=c=>!c.seen?`<span class="when">${esc(t("fcNewL"))}</span>`:c.due<=Date.now()?`<span class="when now">${esc(t("fcNow"))}</span>`:`<span class="when">${esc(t("fcIn").replace("{n}",Math.max(1,Math.round((c.due-Date.now())/DAY))))}</span>`;
-  const front=c=>c.k==="p"||c.k==="w"?c.r[0]:"\u00ab"+c.r[0]+"\u00bb";
+  const front=c=>c.k==="p"||c.k==="w"?c.r[0]:"\u201c"+c.r[0]+"\u201d";
   const sub=c=>c.k==="p"?(c.r[2]||c.r[1]):c.r[1];
   const labels={x:"lx",p:"lp",u:"lu",w:"lw"}[addType];
   const form=addOpen?`<form class="card addForm" id="addForm" novalidate><h3 class="lab2">${esc(t(editId?"fcEditT":"fcAddT"))}</h3>
@@ -986,7 +1133,7 @@ function renderCards(o={}){
     fm.oninput=e=>{const m=/^af(\d)$/.exec(e.target.id);if(!m)return;const i=+m[1];draft[i]=e.target.value;delete autoVals[i];
       if(i===0)for(const k in autoVals){const el=$("af"+k);if(el&&el.value===autoVals[k]){el.value="";draft[k]=""}delete autoVals[k]}};
     fm.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{addType=b.dataset.t;renderCards({quiet:true})});
-    $("addCancel").onclick=()=>{addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true})};
+    $("addCancel").onclick=()=>{if(resumeStudy())return;addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true})};
     fm.onsubmit=e=>{e.preventDefault();saveCustom()};
     const df=$("dictFill");if(df)df.onclick=async()=>{const w=$("af0").value.trim(),er=$("formErr");if(!w){er.textContent=t("fillNone");return}
       er.textContent=t("dictLoad");const d=await lookup(w);if(d.err){er.textContent=d.err==="nf"?t("dictNF").replace("{w}",w):t("dictOff");return}
@@ -998,13 +1145,13 @@ function renderCards(o={}){
 }
 function flipCard(){const fl=$("flash");if(!fl||study.busy)return;study.flipped=!study.flipped;fl.classList.toggle("flipped",study.flipped);$("rateBox").hidden=!study.flipped;
   const c=deck.find(x=>x.id===study.q[study.i]),lb=$("listenBtn");if(c&&lb&&c.k!=="w")lb.hidden=!study.flipped}
-/* drag the card: right = Bien, left = Otra vez (only once it is flipped); a tap flips */
+/* drag the card: right = Bien, left = Otra vez (flipped or not, like Quizlet); a tap flips */
 function swipe(el){
   let x0=null,dx=0,moved=false;
   el.onpointerdown=e=>{if(study.busy)return;x0=e.clientX;dx=0;moved=false;el.setPointerCapture(e.pointerId)};
-  el.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)>8)moved=true;if(moved&&study.flipped&&!calm){el.classList.add("dragging");el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`}};
+  el.onpointermove=e=>{if(x0==null)return;dx=e.clientX-x0;if(Math.abs(dx)>8)moved=true;if(moved&&!calm){el.classList.add("dragging");el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`}};
   el.onpointerup=el.onpointercancel=()=>{if(x0==null)return;x0=null;el.classList.remove("dragging");
-    if(moved&&study.flipped&&Math.abs(dx)>90){rate(dx>0?2:0);return}
+    if(moved&&Math.abs(dx)>70){rate(dx>0?2:0);return}
     el.style.transform="";if(!moved)flipCard()};
   el.onclick=e=>{if(e.detail===0)flipCard()};/* keyboard activation */
 }
@@ -1016,6 +1163,7 @@ function rate(q){
 function doRate(q){
   const id=study.q[study.i],i=deck.findIndex(x=>x.id===id),c=deck[i];
   if(!c.seen)fcDay.n++;
+  revLog[todayKey]=(revLog[todayKey]||0)+1;store.set("asc.revlog",revLog);
   deck[i]=Object.assign(schedule(c,q),{seen:true});saveDeck();store.set("asc.fcday",fcDay);
   if(q===0)study.q.push(id);else study.done++;
   study.i++;study.flipped=false;renderCards();updBadge();
@@ -1026,6 +1174,161 @@ document.addEventListener("keydown",e=>{
   if(e.key===" "||e.key==="Enter"){if(e.target.closest&&e.target.closest(".rate,#flash"))return;e.preventDefault();flipCard()}
   else if(study.flipped&&"1234".includes(e.key))rate(+e.key-1);
 });
+/* ---------- friends (simulated: sample classmates, stored on this phone) ---------- */
+const AVC=["#2D4FC4","#BC1823","#2D6A4F","#C2410C","#8a6a00","#5b3fa8"];
+const PEOPLE={
+ laura:{n:"Laura",u:"laura.speaks",c:"#2D6A4F",code:"LAUR-1904",lv:"lvlB",act:.85,st:12,share:1},
+ marco:{n:"Marco",u:"marco_en",c:"#C2410C",code:"MARC-5531",lv:"lvlA",act:.6,st:4,share:1},
+ sofia:{n:"Sofía",u:"sofi.talks",c:"#5b3fa8",code:"SOFI-7712",lv:"lvlC",act:.9,st:23,share:0},
+ daniel:{n:"Daniel",u:"dani.fluent",c:"#2D4FC4",code:"DANI-3048",lv:"lvlA",act:.45,st:1,share:1},
+ paula:{n:"Paula",u:"paula.go",c:"#8a6a00",code:"PAUL-6620",lv:"lvlB",act:.7,st:7,share:1},
+ lucia:{n:"Lucía",u:"lu.english",c:"#BC1823",code:"LUCI-4410",lv:"lvlB",act:.75,st:9,share:1},
+ alvaro:{n:"Álvaro",u:"alvaro.b2",c:"#2D6A4F",code:"ALVA-8815",lv:"lvlB",act:.55,st:3,share:1},
+ carmen:{n:"Carmen",u:"carmen.speaks",c:"#C2410C",code:"CARM-2207",lv:"lvlC",act:.8,st:15,share:1},
+ javi:{n:"Javi",u:"javi_talks",c:"#2D4FC4",code:"JAVI-9031",lv:"lvlA",act:.5,st:2,share:1}};
+const CHEERS={
+ celebrate:["Loved your answer today! 👏","That score! You're flying 🚀","You're on fire this week 🔥"],
+ nudge:["Don't break your streak! 🔥","Your challenge is waiting for you ⏰","Two minutes. You've got this 💪"],
+ general:["Speak first, perfect later ✨","Your English is getting better every day 🌱","See you on tomorrow's challenge 👋"]};
+function freshSoc(){return{me:{n:"Alex",u:"alex.speaks",c:"#2D4FC4"},share:true,friends:["laura","marco","sofia","daniel","paula"],req:["lucia"],out:[],blocked:[],cheered:{},
+  reacts:{},inbox:[{f:"marco",m:"Don't break your streak! 🔥",d:0},{f:"laura",m:"Loved your answer today! 👏",d:1}],seen:false}}
+let soc=store.get("asc.social",null)||freshSoc();
+const saveSoc=()=>store.set("asc.social",soc);
+const rnd=n=>{let x=Math.sin(n*9301+49297)*233280;return x-Math.floor(x)};
+const hsh=s=>[...s].reduce((a,c)=>a*31+c.charCodeAt(0)|0,7);
+const weekStart=addDays(today,-((today.getDay()+6)%7)),daysSoFar=Math.round((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-Date.UTC(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()))/864e5)+1;
+/* a sample friend's week, stable for the day */
+function fstat(id){const p=PEOPLE[id],h=hsh(id),days=[];
+  for(let i=0;i<daysSoFar;i++)days.push(rnd(h+dayNum-(daysSoFar-1-i))<p.act);
+  const done=days[days.length-1],sc=55+Math.floor(rnd(h*3+dayNum)*38),best=Math.max(sc,70+Math.floor(rnd(h)*22));
+  /* streak = unbroken run of days up to today (or yesterday); a run back to Monday continues into earlier weeks */
+  let k=days.length-1;if(!done)k--;let run=0;while(k>=0&&days[k]){run++;k--}
+  return{days,done,score:sc,best,streak:k<0&&run?run+p.st:run}}
+function myStat(){const set=new Set(hist.items.map(x=>x.d)),days=[];for(let i=0;i<daysSoFar;i++)days.push(set.has(ymd(addDays(weekStart,i))));
+  const ti=todayItem();return{days,done:!!ti,score:ti?ti.s:null,best:hist.items.length?Math.max(...hist.items.map(x=>x.s)):0,streak:streak()}}
+const avHTML=(n,c,cls="")=>`<span class="av${cls?" "+cls:""}" style="--c:${c}" aria-hidden="true">${esc((n||"?").trim().charAt(0).toUpperCase())}</span>`;
+const fireHTML=n=>`<span class="fire" aria-label="${esc(t("streakL"))}: ${n}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5Z"/></svg>${n}</span>`;
+const dotsHTML=d=>`<div class="dots" aria-hidden="true">${d.map(x=>`<i class="${x?"on":""}"></i>`).join("")}</div>`;
+const myCode=()=>(soc.me.n||"YOU").normalize("NFD").replace(/[^A-Za-z]/g,"").toUpperCase().padEnd(4,"X").slice(0,4)+"-"+String(1000+Math.abs(hsh(soc.me.u||"me"))%9000);
+function updSocBadge(){const n=soc.req.length+(soc.seen?0:soc.inbox.length),b=$("socBadge");if(!b)return;b.hidden=!n;b.textContent=n}
+/* ---------- leaderboard: weekly leagues (own names, Duolingo-style mechanics) ---------- */
+const LEAGUES=[["Starter","#C2410C"],["Speaker","#2D4FC4"],["Storyteller","#2D6A4F"],["Presenter","#5b3fa8"],["Orator","#BC1823"],["Fluent","#8a6a00"]];
+let revLog=store.get("asc.revlog",{}),boardTab="league";
+["Irene","Pablo","Nerea","Hugo","Martina","Diego","Elena","Raúl","Inés","Adrián","Clara","Iker","Noa","Sergio"].forEach((n,i)=>{
+  const id="lg"+i,u=n.normalize("NFD").replace(/[^A-Za-z]/g,"").toLowerCase();
+  PEOPLE[id]={n,u:u+["_en",".talks",".speaks","_fluent"][i%4],c:AVC[i%AVC.length],code:u.slice(0,4).toUpperCase().padEnd(4,"X")+"-"+(2000+i*373),lv:["lvlA","lvlB","lvlC"][i%3],act:.35+rnd(i+11)*.6,st:Math.floor(rnd(i+5)*20),share:i%5?1:0,lg:1}});
+/* points: a done day = 20 + score/5 + cards reviewed */
+function dayPts(id,i){const h=hsh(id),d=dayNum-(daysSoFar-1-i),sc=55+Math.floor(rnd(h*3+d)*38);return 20+Math.round(sc/5)+Math.floor(rnd(h*7+d)*15)}
+function ptsOf(id){if(id==="me"){let p=0;for(let i=0;i<daysSoFar;i++){const k=ymd(addDays(weekStart,i)),it=hist.items.find(x=>x.d===k);if(it)p+=20+Math.round(it.s/5);p+=revLog[k]||0}return p}
+  return fstat(id).days.reduce((a,on,i)=>a+(on?dayPts(id,i):0),0)}
+function leagueRows(){const ids=["me",...soc.friends.filter(id=>!soc.blocked.includes(id)),...Object.keys(PEOPLE).filter(id=>PEOPLE[id].lg&&!soc.blocked.includes(id)&&!soc.friends.includes(id))].slice(0,20);
+  return ids.map(id=>({id,p:ptsOf(id)})).sort((a,b)=>b.p-a.p||(a.id==="me"?-1:1))}
+const badgeSVG=(c,sz=56)=>`<svg viewBox="0 0 48 56" width="${sz}" height="${sz*56/48}" aria-hidden="true"><path d="M24 2 44 9v17c0 14-9 23-20 28C13 49 4 40 4 26V9Z" fill="${c}"/><path d="M24 9 38 14v12c0 10-6 17-14 21-8-4-14-11-14-21V14Z" fill="#fff" opacity=".22"/><path d="m24 17 3.4 7 7.6 1-5.5 5.3 1.3 7.6L24 34.3l-6.8 3.6 1.3-7.6L13 25l7.6-1Z" fill="#fff"/></svg>`;
+function renderFriends(){
+  const V=$("vFriends"),lg=Math.min(soc.league==null?1:soc.league,LEAGUES.length-1),L=LEAGUES[lg],nxt=LEAGUES[lg+1],left=7-daysSoFar;
+  const rows=leagueRows(),myR=rows.findIndex(x=>x.id==="me")+1,myP=(rows[myR-1]||{}).p||0,n=rows.length,soN=soc.req.length+(soc.seen?0:soc.inbox.length);
+  V.innerHTML=`<h2>${esc(t("boardT"))}</h2>
+  <div class="card lgCard" style="--lc:${L[1]}">${badgeSVG(L[1])}<div class="lgInfo"><b>${esc(t("leagueN").replace("{x}",L[0]))}</b><small>${esc(nxt?t("upTo").replace("{x}",nxt[0]):t("topLeague"))}</small><small class="lgLeft">${esc(left===0?t("endsToday"):left===1?t("dayLeft"):t("daysLeft").replace("{n}",left))}</small></div></div>
+  <div class="lgLadder" aria-label="${esc(t("leagues"))}">${LEAGUES.map((x,i)=>`<span class="${i===lg?"cur":i<lg?"past":""}" style="--lc:${x[1]}" title="${esc(x[0])}">${badgeSVG(i<=lg?x[1]:"var(--line)",i===lg?30:22)}</span>`).join("")}</div>
+  <div class="seg boardSeg" role="tablist"><button role="tab" data-bt="league" aria-selected="${boardTab==="league"}">${esc(t("segLeague"))}</button><button role="tab" data-bt="friends" aria-selected="${boardTab==="friends"}">${esc(t("segFriends"))}${soN?` <i class="segDot">${soN}</i>`:""}</button></div>
+  <div id="boardBody"></div>`;
+  V.querySelectorAll("[data-bt]").forEach(b=>b.onclick=()=>{if(boardTab===b.dataset.bt)return;boardTab=b.dataset.bt;renderFriends()});
+  const B=$("boardBody");
+  if(boardTab==="friends"){renderFriendsBody(B);return}
+  const promo=nxt?5:0,demo=lg>0?4:0;
+  B.innerHTML=`<div class="stag"><div class="card"><div class="rankHead"><b>${esc(t("yourRank").replace("{r}",myR).replace("{p}",myP))}</b><button class="linkBtn" id="ptsBtn">${esc(t("howPts"))}</button></div>
+    <ol class="plist lgList">${rows.map((x,i)=>{const me=x.id==="me",p=me?null:PEOPLE[x.id],fr=!me&&soc.friends.includes(x.id),rk=i+1;
+      const zoneUp=promo&&rk===promo+1?`<li class="zone up" aria-hidden="true"><span>▲ ${esc(t("promoZ"))}</span></li>`:"",zoneDn=demo&&rk===n-demo+1?`<li class="zone down" aria-hidden="true"><span>▼ ${esc(t("demoZ"))}</span></li>`:"";
+      return zoneUp+zoneDn+`<li class="${me?"isMe":""}${promo&&rk<=promo?" inUp":""}${demo&&rk>n-demo?" inDn":""}"><span class="rk${rk<=3?" m"+rk:""}">${rk}</span>${avHTML(me?soc.me.n:p.n,me?soc.me.c:p.c)}
+        <div class="who${me?"":" tap"}"${me?"":` data-prof="${x.id}" role="button" tabindex="0"`}><b>${esc(me?t("you"):p.n)}${fr?` <span class="frTag">${esc(t("friendTag"))}</span>`:""}</b></div><span class="pts">${esc(t("ptsN").replace("{n}",x.p))}</span></li>`}).join("")}</ol></div></div>`;
+  $("ptsBtn").onclick=()=>openSoc(t("ptsT"),`<ul class="ptsRules">${t("ptsRules").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="note">${esc(t("ptsNote"))}</p>`);
+  B.onclick=e=>{const b=e.target.closest("[data-prof]");if(b)openFriend(b.dataset.prof)};
+  B.onkeydown=e=>{const b=e.target.closest("[data-prof]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openFriend(b.dataset.prof)}};
+}
+function renderFriendsBody(V){
+  const me=myStat(),m=soc.me;soc.seen=true;saveSoc();updSocBadge();
+  const rows=[{id:"me",n:t("you"),c:m.c,...me},...soc.friends.map(id=>({id,n:PEOPLE[id].n,c:PEOPLE[id].c,...fstat(id)}))]
+    .sort((a,b)=>b.days.filter(Boolean).length-a.days.filter(Boolean).length||b.streak-a.streak);
+  const feed=[];soc.friends.forEach(id=>{const f=fstat(id),p=PEOPLE[id];
+    if(f.done)feed.push({k:id+":d",id,txt:p.share?t("didTodayS").replace("{s}",f.score):t("didToday"),w:Math.floor(rnd(hsh(id)+dayNum)*9)+1});
+    if(f.streak>=7&&f.streak%1===0&&rnd(hsh(id)*7+dayNum)>.4)feed.push({k:id+":s",id,txt:t("onStreak").replace("{n}",f.streak),w:12+Math.floor(rnd(hsh(id))*9)})});
+  feed.sort((a,b)=>a.w-b.w);
+  const EM=["👏","🔥","💪"];
+  V.innerHTML=`<div class="addRow"><button class="addBtn" id="frAddBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${esc(t("frAdd"))}</button></div>
+  <div class="stag">
+  <div class="card"><div class="me">${avHTML(m.n,m.c,"lg")}<div class="who"><b>${esc(m.n)}</b><small>@${esc(m.u)}</small></div><button class="pillBtn" id="editProfBtn">${esc(t("editProf"))}</button></div>
+    <div class="miniStats"><div><b>${me.streak}</b><span>${esc(t("streakL"))}</span></div><div><b>${me.days.filter(Boolean).length}/${daysSoFar}</b><span>${esc(t("weekL"))}</span></div><div><b>${me.best||"-"}</b><span>${esc(t("bestL"))}</span></div></div>
+    <div class="codeRow"><div><span class="note" style="margin:0;font-size:13px;font-weight:600">${esc(t("yourCode"))}</span><div class="code">${esc(myCode())}</div></div><button class="pillBtn" id="copyCode">${esc(t("copy"))}</button>${navigator.share?`<button class="pillBtn" id="shareCode">${esc(t("share"))}</button>`:""}</div></div>
+  ${soc.req.length?`<div class="card"><h3 class="lab2">${esc(t("frReqT"))}</h3><ul class="plist">${soc.req.map(id=>`<li>${avHTML(PEOPLE[id].n,PEOPLE[id].c)}<div class="who"><b>${esc(PEOPLE[id].n)}</b><small>${esc(t("frWants"))}</small></div><button class="pillBtn blue" data-acc="${id}">${esc(t("accept"))}</button><button class="pillBtn" data-dec="${id}" aria-label="${esc(t("decline"))}: ${esc(PEOPLE[id].n)}">${esc(t("decline"))}</button></li>`).join("")}</ul></div>`:""}
+  ${soc.inbox.length?`<div class="card"><h3 class="lab2">${esc(t("cheersT"))}</h3>${soc.inbox.slice(0,3).map(c=>`<div class="cheerIn">${avHTML(PEOPLE[c.f].n,PEOPLE[c.f].c,"sm")}<p>${esc(c.m)}<small>${esc(PEOPLE[c.f].n)} · ${esc(c.d?t("yesterday"):t("todayW"))}</small></p>${soc.friends.includes(c.f)?`<button class="pillBtn" data-cheer="${c.f}">${esc(t("cheerBack"))}</button>`:""}</div>`).join("")}</div>`:""}
+  <div class="card"><h3 class="lab2">${esc(t("lbT"))}</h3><p class="note" style="margin:2px 0 0">${esc(t("lbD"))}</p>
+    <ul class="plist lb">${rows.map((x,i)=>`<li class="${x.id==="me"?"isMe":""}"><span class="rk">${i+1}</span>${avHTML(x.id==="me"?m.n:x.n,x.c)}<div class="who${x.id==="me"?"":" tap"}"${x.id==="me"?"":` data-prof="${x.id}" role="button" tabindex="0"`}><b>${esc(x.n)}</b><small>${esc(x.done?(x.id==="me"||PEOPLE[x.id].share?t("doneTodayS").replace("{s}",x.score):t("doneToday")):t("notYet"))}</small>${dotsHTML(x.days)}</div>${fireHTML(x.streak)}${x.id==="me"?"":`<button class="pillBtn" data-cheer="${x.id}" aria-label="${esc(t("cheer"))}: ${esc(x.n)}"${soc.cheered[x.id]===todayKey?" disabled":""}>${soc.cheered[x.id]===todayKey?"✓":esc(t("cheer"))}</button>`}</li>`).join("")}</ul></div>
+  ${feed.length?`<div class="card"><h3 class="lab2">${esc(t("actT"))}</h3><ul class="plist feed">${feed.map(f=>{const p=PEOPLE[f.id],mine=soc.reacts[f.k+":"+todayKey];return`<li>${avHTML(p.n,p.c,"sm")}<div class="who"><p><b>${esc(p.n)}</b> ${esc(f.txt)}</p><span class="when">${f.w} h</span>
+    <div class="reacts">${EM.map((e,i)=>{const base=Math.floor(rnd(hsh(f.k)+i)*4);return`<button data-react="${f.k}" data-e="${i}" aria-pressed="${mine===i}">${e} ${base+(mine===i?1:0)}</button>`}).join("")}</div></div></li>`}).join("")}</ul></div>`:""}
+  ${soc.out.length?`<div class="card"><h3 class="lab2">${esc(t("pending"))}</h3><ul class="plist">${soc.out.map(id=>`<li>${avHTML(PEOPLE[id].n,PEOPLE[id].c,"sm")}<div class="who"><b>${esc(PEOPLE[id].n)}</b><small>${esc(t("pendingD"))}</small></div></li>`).join("")}</ul></div>`:""}
+  <p class="note">${esc(t("frSample"))}</p></div>`;
+  $("frAddBtn").onclick=openAdd;$("editProfBtn").onclick=openProfile;
+  $("copyCode").onclick=()=>{try{navigator.clipboard.writeText(myCode()).then(()=>toast(t("copied")),()=>toast(myCode()))}catch(e){toast(myCode())}};
+  const sh=$("shareCode");if(sh)sh.onclick=()=>navigator.share({title:"Atomic Speaking",text:"Add me on Atomic Speaking: "+myCode()}).catch(()=>{});
+  V.onclick=e=>{const g=x=>e.target.closest(x);let b;
+    if(b=g("[data-acc]")){const id=b.dataset.acc;soc.req=soc.req.filter(x=>x!==id);soc.friends.push(id);saveSoc();renderFriends();toast(t("accepted")+": "+PEOPLE[id].n);return}
+    if(b=g("[data-dec]")){soc.req=soc.req.filter(x=>x!==b.dataset.dec);saveSoc();renderFriends();return}
+    if(b=g("[data-cheer]")){openCheer(b.dataset.cheer);return}
+    if(b=g("[data-react]")){const k=b.dataset.react+":"+todayKey,i=+b.dataset.e;soc.reacts[k]=soc.reacts[k]===i?undefined:i;saveSoc();
+      b.parentNode.querySelectorAll("button").forEach((x,j)=>{const base=Math.floor(rnd(hsh(b.dataset.react)+j)*4),on=soc.reacts[k]===j;x.setAttribute("aria-pressed",on);x.lastChild.textContent=" "+(base+(on?1:0))});return}
+    if(b=g("[data-prof]"))openFriend(b.dataset.prof)};
+  V.onkeydown=e=>{const b=e.target.closest("[data-prof]");if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openFriend(b.dataset.prof)}};
+}
+/* one sheet for every friends dialog */
+let socRet=null;
+function openSoc(title,html){$("socT").textContent=title;$("socBody").innerHTML=html;$("soc").hidden=false;document.body.style.overflow="hidden";$("socClose").setAttribute("aria-label",t("close"));socRet=document.activeElement;setTimeout(()=>$("socClose").focus(),60)}
+function closeSoc(){if($("soc").hidden)return;$("soc").hidden=true;document.body.style.overflow="";if(socRet&&socRet.isConnected)socRet.focus()}
+$("socClose").onclick=closeSoc;$("socBg").onclick=closeSoc;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("soc").hidden)closeSoc()},true);
+function openCheer(id){
+  const p=PEOPLE[id];if(!p)return;const n=p.n;
+  if(soc.cheered[id]===todayKey){openSoc(t("cheerT").replace("{n}",n),`<p class="fxWhy">${esc(t("cheerOnce").replace("{n}",n))}</p>`);return}
+  const f=fstat(id),groups=[[f.done?"celebrate":"nudge"],["general"]].map(g=>g[0]);
+  openSoc(t("cheerT").replace("{n}",n),`<p class="note" style="margin:4px 0 0">${esc(t("cheerNote"))}</p>${groups.map(g=>`<span class="grpL">${esc(t(g))}</span><div class="tpl">${CHEERS[g].map(m=>`<button data-msg="${esc(m)}">${esc(m)}</button>`).join("")}</div>`).join("")}`);
+  $("socBody").onclick=e=>{const b=e.target.closest("[data-msg]");if(!b)return;soc.cheered[id]=todayKey;saveSoc();closeSoc();toast(t("cheerSent").replace("{n}",n));if(view==="friends")renderFriends()};
+}
+function openFriend(id){
+  const p=PEOPLE[id],f=fstat(id);
+  openSoc(p.n,`<div class="profTop">${avHTML(p.n,p.c,"lg")}<b style="font-size:20px">${esc(p.n)}</b><small>@${esc(p.u)} · ${esc(t(p.lv))}</small></div>
+    <div class="miniStats"><div><b>${f.streak}</b><span>${esc(t("streakL"))}</span></div><div><b>${f.days.filter(Boolean).length}/${daysSoFar}</b><span>${esc(t("weekL"))}</span></div><div><b>${p.share?f.best:"-"}</b><span>${esc(p.share?t("bestL"):t("bestL")+" · "+t("hidden"))}</span></div></div>
+    <div class="miniStats" style="grid-template-columns:1fr"><div><b>${ptsOf(id)}</b><span>${esc(t("ptsT"))} · ${esc(t("weekL"))}</span></div></div>
+    ${soc.friends.includes(id)?`<div class="actions" style="margin-top:16px"><button class="btn primary" data-c="cheer"${soc.cheered[id]===todayKey?" disabled":""}>${esc(soc.cheered[id]===todayKey?t("cheerOnce").replace("{n}",p.n):t("cheer"))}</button></div>
+    <div class="dangerRow"><button class="pillBtn" data-c="remove">${esc(t("removeF"))}</button><button class="pillBtn soft" data-c="block">${esc(t("block"))}</button></div>`
+    :`<div class="actions" style="margin-top:16px"><button class="btn primary" style="background:var(--blue)" data-c="add"${soc.out.includes(id)?" disabled":""}>${esc(soc.out.includes(id)?t("sent"):t("addFriend"))}</button></div>
+    <div class="dangerRow"><button class="pillBtn soft" data-c="block">${esc(t("block"))}</button></div>`}`);
+  $("socBody").onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c;
+    if(c==="cheer"){openCheer(id);return}
+    if(c==="add"){soc.out.push(id);saveSoc();b.disabled=true;b.textContent=t("sent");toast(t("reqSent").replace("{n}",p.n));renderFriends();return}
+    const before=JSON.stringify(soc);soc.friends=soc.friends.filter(x=>x!==id);if(c==="block"){soc.blocked.push(id);soc.inbox=soc.inbox.filter(x=>x.f!==id)}saveSoc();closeSoc();renderFriends();
+    toast(t(c==="block"?"blocked":"removed").replace("{n}",p.n),()=>{soc=JSON.parse(before);saveSoc();renderFriends()})};
+}
+function openAdd(){
+  const sugg=Object.keys(PEOPLE).filter(id=>!PEOPLE[id].lg&&!soc.friends.includes(id)&&!soc.blocked.includes(id)&&!soc.req.includes(id)&&id!=="lucia");
+  openSoc(t("addT"),`<form class="dictForm" id="addFr" novalidate><input id="frQ" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("addPh"))}" aria-label="${esc(t("addPh"))}"><button class="addBtn" type="submit">${esc(t("sendReq"))}</button></form><p class="err" id="frErr" role="alert" style="margin:8px 0 0"></p>
+    <span class="grpL">${esc(t("suggT"))}</span><ul class="plist">${sugg.map(id=>`<li>${avHTML(PEOPLE[id].n,PEOPLE[id].c,"sm")}<div class="who"><b>${esc(PEOPLE[id].n)}</b><small>@${esc(PEOPLE[id].u)} · ${esc(t(PEOPLE[id].lv))}</small></div><button class="pillBtn blue" data-add="${id}"${soc.out.includes(id)?" disabled":""}>${esc(soc.out.includes(id)?t("sent"):t("add"))}</button></li>`).join("")}</ul>`);
+  const send=id=>{const n=PEOPLE[id].n;if(soc.friends.includes(id)||soc.out.includes(id)){$("frErr").textContent=t("already").replace("{n}",n);return false}
+    if(soc.req.includes(id)){soc.req=soc.req.filter(x=>x!==id);soc.friends.push(id)}else soc.out.push(id);saveSoc();toast(t("reqSent").replace("{n}",n));renderFriends();return true};
+  $("addFr").onsubmit=e=>{e.preventDefault();const q=$("frQ").value.trim().replace(/^@/,"").toLowerCase();$("frErr").textContent="";if(!q)return;
+    const id=Object.keys(PEOPLE).find(k=>PEOPLE[k].code.toLowerCase()===q||PEOPLE[k].u===q);
+    if(!id||soc.blocked.includes(id)){$("frErr").textContent=t("notFound");return}if(send(id))closeSoc()};
+  $("socBody").onclick=e=>{const b=e.target.closest("[data-add]");if(b&&send(b.dataset.add)){b.disabled=true;b.textContent=t("sent")}};
+}
+function openProfile(){
+  const m=soc.me;let col=m.c;
+  openSoc(t("profT"),`<form id="profF" novalidate><label class="fld"><span>${esc(t("nameL"))}</span><input id="pfN" value="${esc(m.n)}" maxlength="24" autocomplete="given-name"></label>
+    <label class="fld"><span>${esc(t("userL"))}</span><input id="pfU" value="${esc(m.u)}" maxlength="20" autocapitalize="off" spellcheck="false"></label>
+    <span class="fld"><span>${esc(t("colorL"))}</span></span><div class="colors" role="group" aria-label="${esc(t("colorL"))}">${AVC.map(c=>`<button type="button" style="--c:${c}" data-col="${c}" aria-pressed="${c===col}" aria-label="${c}"></button>`).join("")}</div>
+    <p class="err" id="pfErr" role="alert"></p><div class="actions" style="margin-top:12px"><button class="btn primary" type="submit" style="background:var(--blue)">${esc(t("save"))}</button></div></form>`);
+  $("socBody").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;col=b.dataset.col;$("socBody").querySelectorAll("[data-col]").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+  $("profF").onsubmit=e=>{e.preventDefault();const n=$("pfN").value.trim(),u=$("pfU").value.trim().replace(/^@/,"").toLowerCase().replace(/[^a-z0-9._]/g,"");
+    if(!n||!u){$("pfErr").textContent=t("nameReq");return}soc.me={n,u,c:col};saveSoc();closeSoc();renderFriends();toast(t("saved"))};
+}
+function syncPriv(){document.querySelectorAll("#privSeg button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="1")===!!soc.share))}
 /* ---------- wire up ---------- */
 $("spinBtn").onclick=()=>{
   if(spinSt.pos<spinSt.seen.length-1){goTopic(1);return}
@@ -1046,6 +1349,8 @@ $("nToday").onclick=()=>{if(view!=="rec"&&view!=="ana")show("today")};
 $("nProg").onclick=()=>{if(view!=="rec"&&view!=="ana")show("prog")};
 $("nCards").onclick=()=>{if(view!=="rec"&&view!=="ana")show("cards")};
 $("nSet").onclick=()=>{if(view!=="rec"&&view!=="ana")show("set")};
+$("nFriends").onclick=()=>{if(view!=="rec"&&view!=="ana")show("friends")};
+document.querySelectorAll("#privSeg button").forEach(b=>b.onclick=()=>{soc.share=b.dataset.v==="1";saveSoc();syncPriv()});
 $("restartBtn").onclick=restartDemo;
 document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{newPerDay=+b.dataset.n;store.set("asc.newper",newPerDay);applyLang()});
 applyLang();
