@@ -201,6 +201,7 @@ audio{width:100%;margin-top:12px}
 .ring3.s3 .rb{stroke:var(--sc)}
 .s0{--sc:light-dark(#a59c93,#6f6a64)}.s1{--sc:var(--orange)}.s2{--sc:var(--blue)}.s3{--sc:var(--green)}
 .upLine{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--tGreen);color:var(--green);border-radius:999px;padding:6px 14px;font-weight:700;font-size:0.9375rem}
+.listCard{padding-top:12px;padding-bottom:6px}.listCard .listHd{margin-top:0}.listCard .deck .fg{background:var(--card)}.listCard .deck li:last-child{border-bottom:0}
 .listHd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.listHd .rowHint{margin:0;flex:1}
 .listHd .linkBtn{flex:none;min-height:36px}.listHd .tools{display:flex;gap:14px;flex:none}
 .ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:none;place-content:center;color:#fff;transition:background-color .15s,border-color .15s}
@@ -217,6 +218,7 @@ audio{width:100%;margin-top:12px}
 .selBar button:disabled{opacity:.4;cursor:default}
 .selBar .sR{background:var(--tBlue);color:var(--blue)}.selBar .sD{background:var(--tRed);color:var(--red)}
 #vCards.selecting{padding-bottom:72px}
+#edBody .addForm{background:none;padding:0;margin:4px 0 0;border-radius:0}#edBody .addForm>h3{display:none}.panel:focus{outline:none}
 .chips[hidden]{display:none}.dictForm[hidden]{display:none}
 #vCards.fromStudy>:not(#addForm){display:none}
 .rowHint{font-size:0.8125rem;margin:12px 0 0}
@@ -325,7 +327,7 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .dDef{margin:8px 0 0}.dDef i{display:block;color:var(--muted);margin-top:2px}
 .dMsg{margin-top:18px;font-weight:600}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
-/* challenge page only: beige ground, white cards (swapped) */
+/* every screen: beige ground, white cards (swapped) */
 body{transition:background-color .3s ease}
 body.onToday{--bg:light-dark(#F5EEE9,#1b1e27);--card:light-dark(#ffffff,#0f1117)}
 html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
@@ -480,7 +482,7 @@ body.locked .nav button{opacity:.4}
     <!-- ANALYSING -->
     <section id="vAna" hidden>
       <h2 data-i="analysing"></h2>
-      <ul class="steps" id="steps"></ul>
+      <div class="card"><ul class="steps" id="steps" style="margin:0"></ul></div>
     </section>
 
     <!-- RESULT -->
@@ -522,6 +524,9 @@ body.locked .nav button{opacity:.4}
     <div class="panelHead"><h2 class="sm" id="dictT" data-i="dict"></h2><button class="del" id="dictClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <form class="dictForm" id="dictForm"><input id="dictQ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="addBtn" type="submit" data-i="dictGo"></button></form>
     <div id="dictBody" aria-live="polite"></div></div></div>
+  <div class="sheet" id="edSh" hidden role="dialog" aria-modal="true" aria-labelledby="edT"><div class="sheetBg" id="edBg"></div><div class="panel" tabindex="-1">
+    <div class="panelHead"><h2 class="sm" id="edT"></h2><button class="del" id="edClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="edBody"></div></div></div>
   <div class="sheet" id="soc" hidden role="dialog" aria-modal="true" aria-labelledby="socT"><div class="sheetBg" id="socBg"></div><div class="panel">
     <div class="panelHead"><h2 class="sm" id="socT"></h2><button class="del" id="socClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div id="socBody"></div></div></div>
@@ -744,7 +749,7 @@ function applyLang(){
 function selBarOut(){const b=$("selBar");if(!b||b._out)return;b._out=true;b.id="";const p=b.firstElementChild;
   if(calm||!p||!p.animate){b.remove();return}p.style.animation="none";p.animate([{transform:"none",opacity:1},{transform:"translateY(24px)",opacity:0}],{duration:200,easing:"cubic-bezier(.3,.6,.4,1)",fill:"forwards"}).onfinish=()=>b.remove();setTimeout(()=>b.remove(),320)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selMode&&view==="cards"){const d=$("selDone");d&&d.click()}});
-function show(v){view=v;if(v!=="cards")selBarOut();document.body.classList.toggle("onToday",v==="today"||v==="friends");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vRec","rec"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"]])$(id).hidden=k!==v;
+function show(v){view=v;if(v!=="cards")selBarOut();document.body.classList.add("onToday");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vRec","rec"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"]])$(id).hidden=k!==v;
   const tabOf={prog:"nProg",cards:"nCards",friends:"nFriends",set:"nSet"},cur=tabOf[v]||"nToday";
   for(const n of["nToday","nCards","nProg","nFriends","nSet"])$(n).setAttribute("aria-current",n===cur?"page":"false");
   if(v==="prog"){calOff=0;calSel=null;renderProg()}if(v==="cards")renderCards();if(v==="friends")renderFriends();window.scrollTo(0,0)}
@@ -767,7 +772,7 @@ function renderDone(){
 /* ---------- motion helpers ---------- */
 const calmQ=matchMedia("(prefers-reduced-motion: reduce)");let calm=calmQ.matches;try{calmQ.addEventListener("change",e=>{calm=e.matches})}catch(e){}
 function countUp(root){root.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count;if(calm){el.textContent=to;return}
-  const t0=performance.now(),d=900;const f=n=>{const k=Math.min(1,(n-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{el.textContent=to},d+150)})}
+  const t0=performance.now(),d=900;const f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/d));el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{el.textContent=to},d+150)})}
 /* press feedback on pointer-down for every tappable thing that has no :active style of its own */
 const PRESS=".flash,.listenBtn,.iconBtn,.addBtn,.pillBtn,.reacts button,.linkBtn,.del,.calHd button,.colors button,.toast button,.fcAdded button,.plist .who.tap,.cal button,.mk,.deck.sel .fg,.selBar button,.stg button";
 let pressedEl=null,pressT=0,px=0,py=0;const unpress=()=>{clearTimeout(pressT);if(pressedEl){pressedEl.classList.remove("pressed");pressedEl=null}};
@@ -945,7 +950,7 @@ function transcriptHTML(S){
 }
 function tabBody(S){
   const L=lang==="es"?0:1;
-  if(tab===0)return`<div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span>${(S.u||[]).length?`<span class="lu">${esc(t("tabs")[4])}</span>`:""}</div><p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p>`;
+  if(tab===0)return`<div class="card" style="margin-top:0"><div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span>${(S.u||[]).length?`<span class="lu">${esc(t("tabs")[4])}</span>`:""}</div><p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p></div>`;
   if(tab===1)return S.x.map(r=>`<div class="item"><span class="tag tx">X</span><span class="lab">${esc(t("said"))}</span><div class="said">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("");
   if(tab===2)return S.p.map(r=>`<div class="item"><span class="tag tp">P</span><span class="fix">${esc(r[0])}</span><button class="listenBtn" data-say="${esc(r[0])}" aria-label="${esc(t("listen"))}: ${esc(r[0])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div style="margin-top:6px"><span class="lab">${esc(t("sounds"))}:</span> <b>${esc(r[1])}</b> · <span class="ipa">${esc(r[2])}</span></div><p class="why">${esc(r[3+L])}</p></div>`).join("");
   if(tab===3)return S.o.map(r=>`<div class="item"><span class="tag to">OK</span><span class="fix">${esc(r[0])}</span><p class="why">${esc(r[1+L])}</p></div>`).join("");
@@ -1091,10 +1096,32 @@ function saveCustom(){
     if(addType==="x"||addType==="u"){if(v[2]===(o[2+L]||""))rr=[v[0],v[1],o[2],o[3]]}
     if(addType==="p"){if(v[3]===(o[3+L]||""))rr=[v[0],v[1],v[2],o[3],o[4]]}
     if(addType==="w")rr[3]=o[3]||"";
-    const old=c.id;c.id=id;c.r=rr;saveDeck();updBadge();if(resumeStudy(old,id)){toast(t("fcUpdated"));return}addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcUpdated"));return;
+    const old=c.id;c.id=id;c.r=rr;saveDeck();updBadge();if(study)study.q=study.q.map(x=>x===old?id:x);closeEdit();renderCards({quiet:true});toast(t("fcUpdated"));return;
   }
   deck.push({id,k:addType,r:rr,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,custom:true});saveDeck();updBadge();
   addOpen=false;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcSaved"));
+}
+function formHTML(){
+  const labels={x:"lx",p:"lp",u:"lu",w:"lw"}[addType];
+  return `<form class="card addForm" id="addForm" novalidate><h3 class="lab2">${esc(t(editId?"fcEditT":"fcAddT"))}</h3>
+    <div class="chips"${editId?" hidden":""}>${["w","x","p","u"].map(k=>`<button type="button" data-t="${k}" aria-pressed="${addType===k}">${esc(t("fcTypes")[{x:0,p:1,u:2,w:3}[k]])}</button>`).join("")}</div>
+    ${t(labels).map((l,i)=>`<label class="fld"><span>${esc(l)}</span><input id="af${i}" autocomplete="off" value="${esc(draft[i]||"")}"></label>`+(i===0&&(addType==="w"||addType==="p")?`<button type="button" class="linkBtn" id="dictFill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>${esc(t("fill"))}</button>`:"")).join("")}
+    <p class="formErr" id="formErr" role="alert"></p>
+    <div class="actions"><button class="btn primary" type="submit" style="background:var(--blue)">${esc(t(editId?"fcSaveEdit":"fcSave"))}</button><button class="btn ghost" type="button" id="addCancel">${esc(t("fcCancel"))}</button></div></form>`;
+}
+function wireForm(){
+  const fm=$("addForm");
+  if(fm){
+    fm.oninput=e=>{const m=/^af(\d)$/.exec(e.target.id);if(!m)return;const i=+m[1];draft[i]=e.target.value;delete autoVals[i];
+      if(i===0)for(const k in autoVals){const el=$("af"+k);if(el&&el.value===autoVals[k]){el.value="";draft[k]=""}delete autoVals[k]}};
+    fm.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{addType=b.dataset.t;renderCards({quiet:true})});
+    $("addCancel").onclick=()=>{if(editId){closeEdit();return}addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true})};
+    fm.onsubmit=e=>{e.preventDefault();saveCustom()};
+    const df=$("dictFill");if(df)df.onclick=async()=>{const w=$("af0").value.trim(),er=$("formErr");if(!w){er.textContent=t("fillNone");return}
+      er.textContent=t("dictLoad");const d=await lookup(w);if(d.err){er.textContent=d.err==="nf"?t("dictNF").replace("{w}",w):t("dictOff");return}
+      er.textContent="";const put=(i,v)=>{const el=$("af"+i);if(!el)return;const mine=el.value.trim()&&el.value!==autoVals[i];if(mine)return;el.value=v||"";draft[i]=v||"";if(v)autoVals[i]=v;else delete autoVals[i]};
+      if(addType==="w"){put(1,d.defs[0]&&d.defs[0].d);put(2,(d.defs.find(x=>x.ex)||{}).ex)}else{put(2,d.ipa)}};
+  }
 }
 /* editing from review: put the review back where it was, with the card's new id */
 function resumeStudy(oldId,newId){
@@ -1104,17 +1131,24 @@ function resumeStudy(oldId,newId){
 }
 function editCard(id){
   const c=deck.find(x=>x.id===id);if(!c)return;const r=c.r,L=lang==="es"?0:1;
-  editId=id;addType=c.k;addOpen=true;
+  if(addOpen){addOpen=false;renderCards({quiet:true})}/* one form at a time */
+  editId=id;addType=c.k;autoVals={};
   draft=c.k==="p"?[r[0],r[1],r[2],r[3+L]||""]:c.k==="w"?[r[0],r[1],r[2]||""]:[r[0],r[1],r[2+L]||""];
-  renderCards({quiet:true});window.scrollTo({top:0,behavior:calm?"auto":"smooth"});setTimeout(()=>{const i=$("af0");i&&i.focus({preventScroll:true})},60);
+  /* the editor rises as a sheet over the list (or the card being reviewed): the page stays where it is */
+  edRet=document.activeElement;$("edT").textContent=t("fcEditT");$("edBody").innerHTML=formHTML();wireForm();
+  sheetShow($("edSh"));document.body.style.overflow="hidden";$("edClose").setAttribute("aria-label",t("close"));
+  setTimeout(()=>$("edSh").querySelector(".panel").focus({preventScroll:true}),60);
 }
+let edRet=null;
+function closeEdit(v){const sh=$("edSh");editId=null;draft=[];autoVals={};if(sh.hidden||sh._out)return;document.body.style.overflow="";sheetOut(sh,typeof v==="number"?v:0);
+  if(edRet&&edRet.isConnected)edRet.focus({preventScroll:true})}
 /* swipe a row left to reveal Edit and Delete (works with touch, mouse and keyboard focus) */
 function rowSwipe(ul){
   const W=170;let row=null,fg=null,x0=0,y0=0,base=0,dx=0,mode=null,s=[];
   const closeAll=except=>ul.querySelectorAll("li.open").forEach(li=>{if(li!==except)li.classList.remove("open")});
-  ul.onpointerdown=e=>{if(selMode)return;const f=e.target.closest(".fg");if(!f)return;fg=f;row=f.parentNode;x0=e.clientX;y0=e.clientY;dx=0;mode=null;s=[[e.timeStamp,e.clientX]];base=row.classList.contains("open")?-W:0};
+  ul.onpointerdown=e=>{ul._ptr=Date.now();if(selMode)return;const f=e.target.closest(".fg");if(!f)return;fg=f;row=f.parentNode;x0=e.clientX;y0=e.clientY;dx=0;mode=null;s=[[e.timeStamp,e.clientX]];base=row.classList.contains("open")?-W:0};
   ul.onpointermove=e=>{if(!fg)return;const mx=e.clientX-x0,my=e.clientY-y0;
-    if(!mode){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)){mode="h";fg.setPointerCapture(e.pointerId);fg.classList.add("drag");closeAll(row)}else if(Math.abs(my)>8){mode="v"}}
+    if(!mode){if(Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)*1.5){mode="h";fg.setPointerCapture(e.pointerId);fg.classList.add("drag");closeAll(row)}else if(Math.abs(my)>8){mode="v"}}
     if(mode==="h"){dx=mx;s.push([e.timeStamp,e.clientX]);if(s.length>8)s.shift();const p=base+dx,x=p>0?rubber(p,W):p<-W?-W-rubber(-W-p,W):p;fg.style.transform=`translateX(${x}px)`}};
   ul.onpointerup=ul.onpointercancel=e=>{if(!fg)return;const f=fg,li=row;fg=null;
     if(mode==="h"){const v=vel(s.filter(p=>e.timeStamp-p[0]<100));f.classList.remove("drag");f.style.transform="";li.classList.toggle("open",base+dx+project(v)<-W/2)}
@@ -1124,7 +1158,8 @@ function rowSwipe(ul){
   /* keyboard: focusing a row opens it and makes its two actions reachable */
   if(ul.dataset.kb)return;ul.dataset.kb=1;
   ul.addEventListener("keydown",e=>{if(!selMode||(e.key!==" "&&e.key!=="Enter"))return;const li=e.target.closest("li");if(li&&ul._toggle){e.preventDefault();ul._toggle(li)}});
-  ul.addEventListener("focusin",e=>{if(selMode)return;const li=e.target.closest("li");if(!li)return;closeAll(li);li.classList.add("open");li.querySelectorAll(".acts button").forEach(b=>b.tabIndex=0)});
+  /* only keyboard focus opens a row: a tap also focuses it, and must not */
+  ul.addEventListener("focusin",e=>{if(selMode||Date.now()-(ul._ptr||0)<800)return;try{if(!e.target.matches(":focus-visible"))return}catch(x){}const li=e.target.closest("li");if(!li)return;closeAll(li);li.classList.add("open");li.querySelectorAll(".acts button").forEach(b=>b.tabIndex=0)});
   ul.addEventListener("focusout",e=>{const li=e.target.closest("li");if(li&&!li.contains(e.relatedTarget)){li.classList.remove("open");li.querySelectorAll(".acts button").forEach(b=>b.tabIndex=-1)}});
 }
 function delCard(id){
@@ -1234,7 +1269,7 @@ function renderCards(o={}){
     <p class="swipeHint">${esc(t("fcSwipe"))}</p>`;
     $("listenBtn").onclick=()=>speak(c.k==="x"||c.k==="u"?c.r[1]:c.r[0]);
     $("fcQuit").onclick=()=>{study=null;renderCards()};
-    $("fcEditBtn").onclick=()=>{pausedStudy=study;study=null;editCard(c.id)};
+    $("fcEditBtn").onclick=()=>editCard(c.id);
     swipe($("flash"));
     V.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>rate(+b.dataset.q));
     return;
@@ -1252,36 +1287,20 @@ function renderCards(o={}){
   const meter=c=>{const g=stageOf(c);return`<span role="img" aria-label="${esc(t("stages")[g])}" title="${esc(t("stages")[g])}">${ring(g)}</span>`};
   const front=c=>c.k==="p"||c.k==="w"?c.r[0]:"\u201c"+c.r[0]+"\u201d";
   const sub=c=>c.k==="p"?(c.r[2]||c.r[1]):c.r[1];
-  const labels={x:"lx",p:"lp",u:"lu",w:"lw"}[addType];
-  const form=addOpen?`<form class="card addForm" id="addForm" novalidate><h3 class="lab2">${esc(t(editId?"fcEditT":"fcAddT"))}</h3>
-    <div class="chips"${editId?" hidden":""}>${["w","x","p","u"].map(k=>`<button type="button" data-t="${k}" aria-pressed="${addType===k}">${esc(t("fcTypes")[{x:0,p:1,u:2,w:3}[k]])}</button>`).join("")}</div>
-    ${t(labels).map((l,i)=>`<label class="fld"><span>${esc(l)}</span><input id="af${i}" autocomplete="off" value="${esc(draft[i]||"")}"></label>`+(i===0&&(addType==="w"||addType==="p")?`<button type="button" class="linkBtn" id="dictFill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>${esc(t("fill"))}</button>`:"")).join("")}
-    <p class="formErr" id="formErr" role="alert"></p>
-    <div class="actions"><button class="btn primary" type="submit" style="background:var(--blue)">${esc(t(editId?"fcSaveEdit":"fcSave"))}</button><button class="btn ghost" type="button" id="addCancel">${esc(t("fcCancel"))}</button></div></form>`:"";
+  const form=addOpen&&!editId?formHTML():"";
   V.innerHTML=`<div class="fcHead"><h2>${esc(t("fcT"))}</h2><div class="tools"><button class="iconBtn" id="dictBtn" aria-label="${esc(t("dict"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${addOpen?"":`<button class="addBtn" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${esc(t("fcAdd"))}</button>`}</div></div><p class="note" style="font-size:1rem;margin-top:6px">${esc(t("fcSub"))}</p>
   ${form}
   ${deck.length?`<div class="fcStats${stg}"><div class="stat due"><b>${due}</b><span>${esc(t("fcDue"))}</span></div><div class="stat new"><b>${nw}</b><span>${esc(t("fcNew"))}</span></div><div class="stat"><b>${known}</b><span>${esc(t("fcKnown"))}</span></div></div>
   <div class="actions">${q?`<button class="btn primary" id="fcStartBtn">${esc(t("fcStart").replace("{n}",q))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("fcNone"))}</p>`}</div>
   ${stgHTML()}
   <div class="chips">${[["all","fcAll"],["x","fcX"],["p","fcP"],["u","fcU"],["w","fcW"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${fcFilter===k}">${esc(t(l))} · ${k==="all"?deck.length:deck.filter(c=>c.k===k).length}</button>`).join("")}</div>
-  <div class="listHd" id="listHd">${listHd()}</div><ul class="deck${stg}${selMode?" sel":""}" id="deckList">${rows()}</ul>
-  ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}`
+  <div class="card listCard"><div class="listHd" id="listHd">${listHd()}</div><ul class="deck${stg}${selMode?" sel":""}" id="deckList">${rows()}</ul>
+  ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}</div>`
   :`<div class="card"><p style="margin:0">${esc(t("fcEmpty"))}</p></div>`}`;
   const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;
   $("dictBtn").onclick=()=>openDict("");
   const ab=$("addBtn");if(ab)ab.onclick=()=>{addOpen=true;editId=null;draft=[];autoVals={};renderCards({quiet:true});setTimeout(()=>{const i=$("af0");i&&i.focus()},50)};
-  const fm=$("addForm");
-  if(fm){
-    fm.oninput=e=>{const m=/^af(\d)$/.exec(e.target.id);if(!m)return;const i=+m[1];draft[i]=e.target.value;delete autoVals[i];
-      if(i===0)for(const k in autoVals){const el=$("af"+k);if(el&&el.value===autoVals[k]){el.value="";draft[k]=""}delete autoVals[k]}};
-    fm.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{addType=b.dataset.t;renderCards({quiet:true})});
-    $("addCancel").onclick=()=>{if(resumeStudy())return;addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true})};
-    fm.onsubmit=e=>{e.preventDefault();saveCustom()};
-    const df=$("dictFill");if(df)df.onclick=async()=>{const w=$("af0").value.trim(),er=$("formErr");if(!w){er.textContent=t("fillNone");return}
-      er.textContent=t("dictLoad");const d=await lookup(w);if(d.err){er.textContent=d.err==="nf"?t("dictNF").replace("{w}",w):t("dictOff");return}
-      er.textContent="";const put=(i,v)=>{const el=$("af"+i);if(!el)return;const mine=el.value.trim()&&el.value!==autoVals[i];if(mine)return;el.value=v||"";draft[i]=v||"";if(v)autoVals[i]=v;else delete autoVals[i]};
-      if(addType==="w"){put(1,d.defs[0]&&d.defs[0].d);put(2,(d.defs.find(x=>x.ex)||{}).ex)}else{put(2,d.ipa)}};
-  }
+  wireForm();
   const dl=$("deckList");if(dl)rowSwipe(dl);
   const selUI=()=>{const h=$("listHd");if(!h)return;h.innerHTML=listHd();wireHd();
     let bar=$("selBar");if(selMode){if(!bar){bar=document.createElement("div");bar.className="selBar";bar.id="selBar";document.body.appendChild(bar)}
@@ -1339,7 +1358,7 @@ function doRate(q){
   if(study.i>=study.q.length)confetti();
 }
 document.addEventListener("keydown",e=>{
-  if(view!=="cards"||!study||study.i>=study.q.length||!$("dict").hidden)return;
+  if(view!=="cards"||!study||study.i>=study.q.length||!$("dict").hidden||!$("edSh").hidden)return;
   if(e.key===" "||e.key==="Enter"){if(e.target.closest&&e.target.closest(".rate,#flash"))return;e.preventDefault();flipCard()}
   else if(study.flipped&&"1234".includes(e.key))rate(+e.key-1);
 });
@@ -1452,8 +1471,10 @@ function renderFriendsBody(V){
 let socRet=null;
 function openSoc(title,html){$("socT").textContent=title;$("socBody").innerHTML=html;sheetShow($("soc"));document.body.style.overflow="hidden";$("socClose").setAttribute("aria-label",t("close"));socRet=document.activeElement;setTimeout(()=>$("socClose").focus(),60)}
 function closeSoc(v){const sh=$("soc");if(sh.hidden||sh._out)return;document.body.style.overflow="";sheetOut(sh,typeof v==="number"?v:0);if(socRet&&socRet.isConnected)socRet.focus({preventScroll:true})}
+$("edClose").onclick=()=>closeEdit();$("edBg").onclick=()=>closeEdit();sheetDrag($("edSh"),closeEdit);
 $("socClose").onclick=closeSoc;$("socBg").onclick=closeSoc;sheetDrag($("soc"),closeSoc);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("soc").hidden)closeSoc()},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("edSh").hidden){e.stopPropagation();closeEdit()}},true);
 function openCheer(id){
   const p=PEOPLE[id];if(!p)return;const n=p.n;
   if(soc.cheered[id]===todayKey){openSoc(t("cheerT").replace("{n}",n),`<p class="fxWhy">${esc(t("cheerOnce").replace("{n}",n))}</p>`);return}
