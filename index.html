@@ -212,6 +212,42 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .flash.in{animation:rise .3s cubic-bezier(.2,.8,.2,1)}
 .rate:not([hidden]){animation:rise .25s ease both}.rate[hidden]{display:none}
 .swipeHint{text-align:center;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 0}
+.fcHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.addBtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;flex:none}
+.addBtn svg{width:18px;height:18px}
+.addForm .chips{margin:10px 0 0;padding:0;flex-wrap:wrap;overflow:visible}
+.fld{display:block}.fld span{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+.fld input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.fld input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:transparent}
+.formErr{color:var(--red);font-weight:700;font-size:14px;margin:10px 0 0;min-height:1px}
+.del{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--muted);display:grid;place-content:center}
+.del svg{width:20px;height:20px}.del:hover{background:var(--tRed);color:var(--red)}
+.tw{background:#E0B400;color:#111}
+.fc-w .face.front{background:var(--tYel)}.fc-w .face.back{background:#7a5c00}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:rise .25s ease both;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}#toastTxt{white-space:nowrap}
+.toast button{border:0;background:none;color:#FFD206;font-weight:700;font-size:15px;min-height:40px;padding:0 8px;text-decoration:underline}
+.iconBtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--tBlue);color:var(--blue);display:grid;place-content:center}.iconBtn svg{width:20px;height:20px}
+.fcHead .tools{display:flex;gap:8px;align-items:center}
+.listenBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:14px}
+.listenBtn svg{width:18px;height:18px;color:var(--blue)}.listenBtn[hidden]{display:none}
+.listenRow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.item .listenBtn{min-height:36px;margin-left:8px;vertical-align:middle;padding:0 10px}
+.wd{cursor:pointer;border-radius:3px}.wd:hover{background:var(--tYel)}
+.linkBtn{border:0;background:none;color:var(--blue);font-weight:700;font-size:14px;min-height:40px;padding:0;text-decoration:underline;display:inline-flex;align-items:center;gap:6px}
+.linkBtn svg{width:16px;height:16px}
+.sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}
+.sheetBg{position:absolute;inset:0;background:rgba(10,12,20,.45);animation:fadeIn .2s ease both}
+@keyframes fadeIn{from{opacity:0}}@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
+.panel{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .28s cubic-bezier(.2,.8,.2,1) both}
+.panelHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dictForm{display:flex;gap:8px;margin-top:12px}.dictForm input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:16px Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.dictForm input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:transparent}
+.dWord{font-family:Anton,Impact,sans-serif;font-size:36px;line-height:1.05;margin:18px 0 2px}
+.dIpa{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:16px}
+.dPos{display:inline-block;margin-top:16px;font-weight:700;font-size:13px;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px}
+.dDef{margin:8px 0 0}.dDef i{display:block;color:var(--muted);margin-top:2px}
+.dMsg{margin-top:18px;font-weight:600}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 /* challenge page only: beige ground, white cards (swapped) */
 body{transition:background-color .3s ease}
@@ -333,6 +369,11 @@ html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
     </section>
   </main>
 
+  <div class="sheet" id="dict" hidden role="dialog" aria-modal="true" aria-labelledby="dictT"><div class="sheetBg" id="dictBg"></div><div class="panel">
+    <div class="panelHead"><h2 class="sm" id="dictT" data-i="dict"></h2><button class="del" id="dictClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <form class="dictForm" id="dictForm"><input id="dictQ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="addBtn" type="submit" data-i="dictGo"></button></form>
+    <div id="dictBody" aria-live="polite"></div></div></div>
+  <div class="toast" id="toast" role="status" hidden><span id="toastTxt"></span><button id="toastBtn"></button></div>
   <nav class="nav">
     <button id="nToday" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg><span data-i="navToday"></span></button>
     <button id="nCards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="14" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg><span data-i="navCards"></span><i class="badge" id="cardBadge" hidden></i></button>
@@ -355,7 +396,7 @@ fcT:"Tus tarjetas",fcSub:"Hechas con tus errores y palabras nuevas. Repasa un po
 fcEmpty:"Aún no tienes tarjetas. Haz tu primer reto: tus errores y palabras nuevas se convierten en tarjetas.",fcAll:"Todas",fcX:"Errores",fcP:"Pronunciación",fcU:"Expresiones",
 fcQX:"¿Cómo lo dirías de forma natural?",fcQP:"¿Cómo se pronuncia?",fcQU:"¿Cómo suena más natural?",fcTap:"Toca para girar",
 fcR:["Otra vez","Difícil","Bien","Fácil"],fcDone:"¡Repaso terminado!",fcDoneD:"{n} tarjetas repasadas. Las difíciles volverán antes, las fáciles más tarde.",fcBack:"Volver a mis tarjetas",
-fcNow:"hoy",fcNewL:"nueva",fcIn:"en {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} tarjetas nuevas para repasar",fcGo:"Repasar",fcSample:"Tarjetas de ejemplo para el prototipo.",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
+fcNow:"hoy",fcNewL:"nueva",fcIn:"en {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} tarjetas nuevas para repasar",fcGo:"Repasar",fcSample:"Tarjetas de ejemplo para el prototipo.",dict:"Diccionario",dictPh:"Busca una palabra en inglés",dictGo:"Buscar",dictAdd:"Añadir como tarjeta",dictHave:"Ya está en tus tarjetas",dictAdded:"Añadida a tus tarjetas",dictNF:"No encontré \u201c{w}\u201d en el diccionario.",dictOff:"El diccionario no funciona aquí (claude.ai lo bloquea). Ábrelo desde tu enlace del iPhone.",dictLoad:"Buscando...",dictVoice:"Voz",listen:"Escuchar",close:"Cerrar",tapWord:"Toca cualquier palabra para buscarla.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",fcAdd:"Añadir tarjeta",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
 score:"Atomic Score",lv:["En construcción","Buen ritmo","Fluido","Natural"],yourAudio:"Tu audio",
 st:["Duración","Palabras/min","Muletillas","Pausas largas"],dimsT:"Tus 5 áreas",
 dims:{flu:"Fluidez",gra:"Gramática",pro:"Pronunciación",nat:"Naturalidad",con:"Confianza"},
@@ -378,7 +419,7 @@ fcT:"Your cards",fcSub:"Made from your mistakes and new words. Review a little e
 fcEmpty:"No cards yet. Do your first challenge: your mistakes and new words turn into cards.",fcAll:"All",fcX:"Mistakes",fcP:"Pronunciation",fcU:"Expressions",
 fcQX:"How would you say it naturally?",fcQP:"How do you pronounce it?",fcQU:"What sounds more natural?",fcTap:"Tap to flip",
 fcR:["Again","Hard","Good","Easy"],fcDone:"Review done!",fcDoneD:"{n} cards reviewed. Hard ones come back sooner, easy ones later.",fcBack:"Back to my cards",
-fcNow:"today",fcNewL:"new",fcIn:"in {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} new cards to review",fcGo:"Review",fcSample:"Sample cards for the prototype.",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
+fcNow:"today",fcNewL:"new",fcIn:"in {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} new cards to review",fcGo:"Review",fcSample:"Sample cards for the prototype.",dict:"Dictionary",dictPh:"Look up an English word",dictGo:"Search",dictAdd:"Add as Word card",dictHave:"Already in your cards",dictAdded:"Added to your cards",dictNF:"No dictionary entry for \u201c{w}\u201d.",dictOff:"The dictionary doesn't work here (claude.ai blocks it). Open the app from your iPhone link.",dictLoad:"Looking up...",dictVoice:"Voice",listen:"Listen",close:"Close",tapWord:"Tap any word to look it up.",fill:"Fill from dictionary",fillNone:"Type the word first.",fcAdd:"Add card",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
 score:"Atomic Score",lv:["Building up","Good rhythm","Fluent","Natural"],yourAudio:"Your audio",
 st:["Duration","Words/min","Fillers","Long pauses"],dimsT:"Your 5 areas",
 dims:{flu:"Fluency",gra:"Grammar",pro:"Pronunciation",nat:"Naturalness",con:"Confidence"},
@@ -557,6 +598,13 @@ function confetti(n=120,ox=.5,oy=.35){
     for(const p of ps){p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=Math.max(0,1-el/1800);g.fillStyle=p.c;g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);g.restore()}
     if(el<1800)requestAnimationFrame(f);else g.clearRect(0,0,W,H)})(t0);
 }
+/* entrance animations play once per element: switching tabs (display none -> shown) must not replay them */
+const SETTLE=".stag>*,.week>div i";
+const settle=el=>setTimeout(()=>{el.style.animation="none"},1000);
+document.querySelectorAll(SETTLE).forEach(settle);
+const settleObs=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;
+  if(n.matches(SETTLE))settle(n);n.querySelectorAll(SETTLE).forEach(settle)}});
+settleObs.observe(document.querySelector("main"),{childList:true,subtree:true});
 /* ---------- recorder ---------- */
 let rec=null,stream=null,actx=null,an=null,raf=0,t0=0,chunks=[],tick=0;
 const LV=28;$("levels").innerHTML="<i></i>".repeat(LV);
@@ -670,9 +718,9 @@ function transcriptHTML(S){
 }
 function tabBody(S){
   const L=lang==="es"?0:1;
-  if(tab===0)return`<div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span></div><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p>`;
+  if(tab===0)return`<div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span></div><p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p>`;
   if(tab===1)return S.x.map(r=>`<div class="item"><span class="tag tx">X</span><span class="lab">${esc(t("said"))}</span><div class="said">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("");
-  if(tab===2)return S.p.map(r=>`<div class="item"><span class="tag tp">P</span><span class="fix">${esc(r[0])}</span><div style="margin-top:6px"><span class="lab">${esc(t("sounds"))}:</span> <b>${esc(r[1])}</b> · <span class="ipa">${esc(r[2])}</span></div><p class="why">${esc(r[3+L])}</p></div>`).join("");
+  if(tab===2)return S.p.map(r=>`<div class="item"><span class="tag tp">P</span><span class="fix">${esc(r[0])}</span><button class="listenBtn" data-say="${esc(r[0])}" aria-label="${esc(t("listen"))}: ${esc(r[0])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div style="margin-top:6px"><span class="lab">${esc(t("sounds"))}:</span> <b>${esc(r[1])}</b> · <span class="ipa">${esc(r[2])}</span></div><p class="why">${esc(r[3+L])}</p></div>`).join("");
   if(tab===3)return S.o.map(r=>`<div class="item"><span class="tag to">OK</span><span class="fix">${esc(r[0])}</span><p class="why">${esc(r[1+L])}</p></div>`).join("");
   return S.u.map(r=>`<div class="item"><span class="lab">${esc(t("said"))}</span><div>${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("");
 }
@@ -699,7 +747,8 @@ function renderResult(R){
   ${R.added?`<div class="fcAdded"><span>${esc(t("fcAdded").replace("{n}",R.added))}</span><button id="goCards">${esc(t("fcGo"))}</button></div>`:""}
   <div class="next"><h2 class="sm">${esc(t("nextT"))}</h2><p>${esc(S.next[L])}</p></div>
   <div class="actions">${leftToday()>0?`<button class="btn primary" id="againBtn">${esc(t("againN").replace("{n}",leftToday()))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("noLeft"))}</p>`}<button class="btn ghost" id="backBtn">${esc(t("back"))}</button></div>`;
-  $("vRes").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;$("vRes").querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));const tb=$("tabBody");tb.innerHTML=tabBody(S);tb.classList.remove("stag");void tb.offsetWidth;tb.classList.add("stag")});
+  $("vRes").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;$("vRes").querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));const tb=$("tabBody");tb.innerHTML=tabBody(S);tb.classList.remove("stag");void tb.offsetWidth;tb.classList.add("stag");wrapWords(tb.querySelector(".transcript"))});
+  wrapWords($("tabBody").querySelector(".transcript"));$("tabBody").onclick=e=>{const w=e.target.closest(".wd");if(w){openDict(w.textContent);return}const b=e.target.closest("[data-say]");if(b)say(b.dataset.say)};
   countUp($("vRes"));setTimeout(()=>{const a=$("vRes").querySelector(".arc");if(a)a.style.strokeDashoffset=a.dataset.to},40);
   const ab=$("againBtn");if(ab)ab.onclick=()=>{show("today");startRec()};
   $("backBtn").onclick=()=>show("today");
@@ -766,12 +815,91 @@ function faces(c){
     b:`<span class="q">${esc(t("natural"))}</span><div class="fbig">${esc(r[1])}</div><p style="margin:6px 0 0">${esc(r[2+L])}</p>`};
   if(c.k==="p")return{tag:'<span class="tag tp">P</span>',f:`<div class="fbig">${esc(r[0])}</div><span class="q">${esc(t("fcQP"))}</span>`,
     b:`<span class="q">${esc(t("sounds"))}</span><div class="fbig">${esc(r[1])}</div><div class="ipa">${esc(r[2])}</div><p style="margin:6px 0 0">${esc(r[3+L])}</p>`};
+  if(c.k==="w")return{tag:'<span class="tag tw">W</span>',f:`<div class="fbig">${esc(r[0])}</div>${r[3]?`<div class="ipa">${esc(r[3])}</div>`:""}<span class="q">${esc(t("fcQW"))}</span>`,
+    b:`<span class="q">${esc(t("meaning"))}</span><div class="fbig">${esc(r[1])}</div>${r[2]?`<p style="margin:6px 0 0;font-style:italic">${esc(r[2])}</p>`:""}`};
   return{tag:'<span class="tag to">+</span>',f:`<span class="q">${esc(t("said"))}</span><div class="fbig">\u00ab${esc(r[0])}\u00bb</div><span class="q">${esc(t("fcQU"))}</span>`,
     b:`<span class="q">${esc(t("natural"))}</span><div class="fbig">${esc(r[1])}</div><p style="margin:6px 0 0">${esc(r[2+L])}</p>`};
 }
+let addOpen=false,addType="w",draft=[],toastTimer=0;
+function toast(msg,undo){
+  const el=$("toast");$("toastTxt").textContent=msg;const b=$("toastBtn");
+  b.hidden=!undo;b.textContent=t("fcUndo");b.onclick=()=>{el.hidden=true;undo()};
+  el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},undo?5000:2200);
+}
+function saveCustom(){
+  const v=[0,1,2,3].map(i=>{const el=$("af"+i);return el?el.value.trim():""});
+  if(!v[0]||!v[1]){$("formErr").textContent=t("fcReq");return}
+  const id=addType+":"+v[0].toLowerCase();
+  if(deck.some(c=>c.id===id)){$("formErr").textContent=t("fcDup");return}
+  const rr={x:[v[0],v[1],v[2],v[2]],p:[v[0],v[1],v[2],v[3],v[3]],u:[v[0],v[1],v[2],v[2]],w:[v[0],v[1],v[2],""]}[addType];
+  deck.push({id,k:addType,r:rr,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,custom:true});saveDeck();updBadge();
+  addOpen=false;draft=[];renderCards({quiet:true});toast(t("fcSaved"));
+}
+function delCard(id){
+  const i=deck.findIndex(c=>c.id===id);if(i<0)return;const gone=deck.splice(i,1)[0];saveDeck();updBadge();renderCards({quiet:true});
+  toast(t("fcDel"),()=>{deck.splice(Math.min(i,deck.length),0,gone);saveDeck();updBadge();renderCards({quiet:true})});
+}
+/* ---------- voice (built into the phone, works everywhere) ---------- */
+function say(text){
+  try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+    const v=speechSynthesis.getVoices().filter(x=>/^en[-_](US|GB)/i.test(x.lang));if(v.length)u.voice=v.find(x=>/en[-_]US/i.test(x.lang))||v[0];
+    u.lang=u.voice?u.voice.lang:"en-US";u.rate=.9;speechSynthesis.speak(u)}catch(e){}
+}
+/* ---------- dictionary: Free Dictionary API (dictionaryapi.dev), no key ---------- */
+const dictCache=new Map();
+async function lookup(word){
+  const w=word.trim().toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g,"").replace(/\u2019/g,"'");
+  if(!w)return{err:"nf"};if(dictCache.has(w))return dictCache.get(w);
+  let out;
+  try{
+    const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+    const res=await fetch("https://api.dictionaryapi.dev/api/v2/entries/en/"+encodeURIComponent(w),{signal:ac.signal});clearTimeout(to);
+    if(res.status===404)out={err:"nf",w};
+    else if(!res.ok)out={err:"off",w};
+    else{const j=await res.json(),e=j[0]||{},ph=(e.phonetics||[]);
+      const audio=[];for(const x of j.flatMap(e=>e.phonetics||[]))if(x.audio&&!audio.some(a=>a.url===x.audio)){const m=/-(uk|us|au|ca)\.mp3/i.exec(x.audio);audio.push({url:x.audio,acc:m?m[1].toUpperCase():"EN"})}
+      const defs=[];for(const m of j.flatMap(e=>e.meanings||[]))for(const d of (m.definitions||[]).slice(0,2))if(defs.length<5)defs.push({pos:m.partOfSpeech,d:d.definition,ex:d.example||""});
+      out={w:e.word||w,ipa:e.phonetic||(ph.find(x=>x.text)||{}).text||"",audio:audio.slice(0,2),defs};}
+  }catch(x){out={err:"off",w}}
+  if(!out.err||out.err==="nf")dictCache.set(w,out);
+  return out;
+}
+let dictLast=null;
+function openDict(word){
+  const sh=$("dict");sh.hidden=false;document.body.style.overflow="hidden";$("dictQ").placeholder=t("dictPh");$("dictClose").setAttribute("aria-label",t("close"));
+  const q=$("dictQ");q.value=word||"";
+  if(word)runDict(word);else{$("dictBody").innerHTML="";setTimeout(()=>q.focus(),60)}
+}
+function closeDict(){$("dict").hidden=true;document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}}
+async function runDict(word){
+  const B=$("dictBody");B.innerHTML=`<p class="dMsg note">${esc(t("dictLoad"))}</p>`;
+  const d=await lookup(word);dictLast=d;
+  if(d.err){B.innerHTML=`<div class="dWord">${esc(word)}</div><div class="listenRow" style="justify-content:flex-start"><button class="listenBtn" data-say="${esc(word)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("dictVoice"))}</button></div><p class="dMsg">${esc(d.err==="nf"?t("dictNF").replace("{w}",word):t("dictOff"))}</p>`;return}
+  const have=deck.some(c=>c.id==="w:"+d.w.toLowerCase());let pos="";
+  B.innerHTML=`<div class="dWord">${esc(d.w)}</div>${d.ipa?`<div class="dIpa">${esc(d.ipa)}</div>`:""}
+    <div class="listenRow" style="justify-content:flex-start">${d.audio.map((a,i)=>`<button class="listenBtn" data-audio="${i}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(a.acc)}</button>`).join("")}<button class="listenBtn" data-say="${esc(d.w)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("dictVoice"))}</button></div>
+    ${d.defs.map(x=>{const h=x.pos!==pos?`<span class="dPos">${esc(x.pos)}</span>`:"";pos=x.pos;return h+`<p class="dDef">${esc(x.d)}${x.ex?`<i>\u201c${esc(x.ex)}\u201d</i>`:""}</p>`}).join("")}
+    <div class="actions"><button class="btn primary" id="dictAddBtn" style="background:var(--blue)"${have?" disabled":""}>${esc(have?t("dictHave"):t("dictAdd"))}</button></div>`;
+  const ab=$("dictAddBtn");if(ab&&!have)ab.onclick=()=>{
+    const id="w:"+d.w.toLowerCase(),ex=(d.defs.find(x=>x.ex)||{}).ex||"";
+    deck.push({id,k:"w",r:[d.w,(d.defs[0]||{}).d||"",ex,d.ipa],seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,custom:true});saveDeck();updBadge();
+    ab.disabled=true;ab.textContent=t("dictHave");toast(t("dictAdded"));if(view==="cards"&&!study)renderCards({quiet:true});
+  };
+}
+$("dictBody").onclick=e=>{const a=e.target.closest("[data-audio]");if(a&&dictLast&&dictLast.audio){try{new Audio(dictLast.audio[+a.dataset.audio].url).play().catch(()=>say(dictLast.w))}catch(x){say(dictLast.w)}return}
+  const v=e.target.closest("[data-say]");if(v)say(v.dataset.say)};
+$("dictForm").onsubmit=e=>{e.preventDefault();const w=$("dictQ").value.trim();if(w)runDict(w)};
+$("dictClose").onclick=closeDict;$("dictBg").onclick=closeDict;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("dict").hidden)closeDict()},true);
+/* tap-to-look-up: wrap each word of the transcript in a span */
+function wrapWords(root){
+  if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(tw.nextNode())ns.push(tw.currentNode);
+  for(const n of ns){if(n.parentNode.closest(".f"))continue;const parts=n.textContent.split(/([A-Za-z][A-Za-z'\u2019-]*)/);if(parts.length<2)continue;
+    const fr=document.createDocumentFragment();parts.forEach((x,i)=>{if(i%2){const sp=document.createElement("span");sp.className="wd";sp.textContent=x;fr.appendChild(sp)}else if(x)fr.appendChild(document.createTextNode(x))});n.replaceWith(fr)}
+}
 function startStudy(){const q=queue();if(!q.length)return;study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
-function renderCards(){
-  const V=$("vCards");
+function renderCards(o={}){
+  const V=$("vCards"),stg=o.quiet?"":" stag";
   if(study){
     if(study.i>=study.q.length){V.innerHTML=`<h2>${esc(t("fcDone"))}</h2><p class="note" style="font-size:16px">${esc(t("fcDoneD").replace("{n}",study.done))}</p><div class="actions"><button class="btn secondary" id="fcBackBtn">${esc(t("fcBack"))}</button></div>`;
       $("fcBackBtn").onclick=()=>{study=null;renderCards()};updBadge();return}
@@ -782,28 +910,52 @@ function renderCards(){
       <div class="face front">${F.tag}${F.f}<span class="tap">${esc(t("fcTap"))}</span></div>
       <div class="face back">${F.b}</div></div></button>
     <div class="rate" id="rateBox"${study.flipped?"":" hidden"}>${t("fcR").map((n,q)=>`<button class="r${q}" data-q="${q}">${esc(n)}<small>${esc(ivLabel(schedule(c,q)))}</small></button>`).join("")}</div>
+    <div class="listenRow"><button class="listenBtn" id="listenBtn"${c.k!=="w"&&!study.flipped?" hidden":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("listen"))}</button></div>
     <p class="swipeHint">${esc(t("fcSwipe"))}</p>`;
+    $("listenBtn").onclick=()=>say(c.k==="x"||c.k==="u"?c.r[1]:c.r[0]);
     $("fcQuit").onclick=()=>{study=null;renderCards()};
     swipe($("flash"));
     V.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>rate(+b.dataset.q));
     return;
   }
   const due=deck.filter(isDue).length,nw=Math.min(newLeft(),deck.filter(c=>!c.seen).length),known=deck.filter(c=>c.seen&&c.due>Date.now()).length,q=due+nw;
-  const list=deck.filter(c=>fcFilter==="all"||c.k===fcFilter).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15));
+  const rows=()=>deck.filter(c=>fcFilter==="all"||c.k===fcFilter).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).map(c=>`<li>${faces(c).tag}<div><strong>${esc(front(c))}</strong><small>${esc(sub(c))}</small></div>${when(c)}<button class="del" data-del="${esc(c.id)}" aria-label="${esc(t("fcDelL"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`).join("");
   const when=c=>!c.seen?`<span class="when">${esc(t("fcNewL"))}</span>`:c.due<=Date.now()?`<span class="when now">${esc(t("fcNow"))}</span>`:`<span class="when">${esc(t("fcIn").replace("{n}",Math.max(1,Math.round((c.due-Date.now())/DAY))))}</span>`;
-  const front=c=>c.k==="p"?c.r[0]:"\u00ab"+c.r[0]+"\u00bb";
-  const sub=c=>c.k==="x"?c.r[1]:c.k==="p"?c.r[2]:c.r[1];
-  V.innerHTML=`<h2>${esc(t("fcT"))}</h2><p class="note" style="font-size:16px;margin-top:6px">${esc(t("fcSub"))}</p>
-  ${deck.length?`<div class="fcStats stag"><div class="stat due"><b>${due}</b><span>${esc(t("fcDue"))}</span></div><div class="stat new"><b>${nw}</b><span>${esc(t("fcNew"))}</span></div><div class="stat"><b>${known}</b><span>${esc(t("fcKnown"))}</span></div></div>
+  const front=c=>c.k==="p"||c.k==="w"?c.r[0]:"\u00ab"+c.r[0]+"\u00bb";
+  const sub=c=>c.k==="p"?(c.r[2]||c.r[1]):c.r[1];
+  const labels={x:"lx",p:"lp",u:"lu",w:"lw"}[addType];
+  const form=addOpen?`<form class="card addForm" id="addForm" novalidate><h3 class="lab2">${esc(t("fcAddT"))}</h3>
+    <div class="chips">${["w","x","p","u"].map(k=>`<button type="button" data-t="${k}" aria-pressed="${addType===k}">${esc(t("fcTypes")[{x:0,p:1,u:2,w:3}[k]])}</button>`).join("")}</div>
+    ${t(labels).map((l,i)=>`<label class="fld"><span>${esc(l)}</span><input id="af${i}" autocomplete="off" value="${esc(draft[i]||"")}"></label>`+(i===0&&(addType==="w"||addType==="p")?`<button type="button" class="linkBtn" id="dictFill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>${esc(t("fill"))}</button>`:"")).join("")}
+    <p class="formErr" id="formErr" role="alert"></p>
+    <div class="actions"><button class="btn primary" type="submit" style="background:var(--blue)">${esc(t("fcSave"))}</button><button class="btn ghost" type="button" id="addCancel">${esc(t("fcCancel"))}</button></div></form>`:"";
+  V.innerHTML=`<div class="fcHead"><h2>${esc(t("fcT"))}</h2><div class="tools"><button class="iconBtn" id="dictBtn" aria-label="${esc(t("dict"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${addOpen?"":`<button class="addBtn" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${esc(t("fcAdd"))}</button>`}</div></div><p class="note" style="font-size:16px;margin-top:6px">${esc(t("fcSub"))}</p>
+  ${form}
+  ${deck.length?`<div class="fcStats${stg}"><div class="stat due"><b>${due}</b><span>${esc(t("fcDue"))}</span></div><div class="stat new"><b>${nw}</b><span>${esc(t("fcNew"))}</span></div><div class="stat"><b>${known}</b><span>${esc(t("fcKnown"))}</span></div></div>
   <div class="actions">${q?`<button class="btn primary" id="fcStartBtn">${esc(t("fcStart").replace("{n}",q))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("fcNone"))}</p>`}</div>
-  <div class="chips">${[["all","fcAll"],["x","fcX"],["p","fcP"],["u","fcU"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${fcFilter===k}">${esc(t(l))} · ${k==="all"?deck.length:deck.filter(c=>c.k===k).length}</button>`).join("")}</div>
-  <ul class="deck stag">${list.map(c=>`<li>${faces(c).tag}<div><strong>${esc(front(c))}</strong><small>${esc(sub(c))}</small></div>${when(c)}</li>`).join("")}</ul>
+  <div class="chips">${[["all","fcAll"],["x","fcX"],["p","fcP"],["u","fcU"],["w","fcW"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${fcFilter===k}">${esc(t(l))} · ${k==="all"?deck.length:deck.filter(c=>c.k===k).length}</button>`).join("")}</div>
+  <ul class="deck${stg}" id="deckList">${rows()}</ul>
   ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}`
   :`<div class="card"><p style="margin:0">${esc(t("fcEmpty"))}</p></div>`}`;
   const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;
-  V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{fcFilter=b.dataset.f;renderCards()});
+  $("dictBtn").onclick=()=>openDict("");
+  const ab=$("addBtn");if(ab)ab.onclick=()=>{addOpen=true;renderCards({quiet:true});setTimeout(()=>{const i=$("af0");i&&i.focus()},50)};
+  const fm=$("addForm");
+  if(fm){
+    fm.oninput=e=>{const m=/^af(\d)$/.exec(e.target.id);if(m)draft[+m[1]]=e.target.value};
+    fm.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{addType=b.dataset.t;renderCards({quiet:true})});
+    $("addCancel").onclick=()=>{addOpen=false;draft=[];renderCards({quiet:true})};
+    fm.onsubmit=e=>{e.preventDefault();saveCustom()};
+    const df=$("dictFill");if(df)df.onclick=async()=>{const w=$("af0").value.trim(),er=$("formErr");if(!w){er.textContent=t("fillNone");return}
+      er.textContent=t("dictLoad");const d=await lookup(w);if(d.err){er.textContent=d.err==="nf"?t("dictNF").replace("{w}",w):t("dictOff");return}
+      er.textContent="";const put=(i,v)=>{const el=$("af"+i);if(el&&v&&!el.value.trim()){el.value=v;draft[i]=v}};
+      if(addType==="w"){put(1,d.defs[0]&&d.defs[0].d);put(2,(d.defs.find(x=>x.ex)||{}).ex)}else{put(2,d.ipa)}};
+  }
+  const dl=$("deckList");if(dl)dl.onclick=e=>{const b=e.target.closest("[data-del]");if(b)delCard(b.dataset.del)};
+  V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{if(fcFilter===b.dataset.f)return;fcFilter=b.dataset.f;V.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("deckList").innerHTML=rows()});
 }
-function flipCard(){const fl=$("flash");if(!fl||study.busy)return;study.flipped=!study.flipped;fl.classList.toggle("flipped",study.flipped);$("rateBox").hidden=!study.flipped}
+function flipCard(){const fl=$("flash");if(!fl||study.busy)return;study.flipped=!study.flipped;fl.classList.toggle("flipped",study.flipped);$("rateBox").hidden=!study.flipped;
+  const c=deck.find(x=>x.id===study.q[study.i]),lb=$("listenBtn");if(c&&lb&&c.k!=="w")lb.hidden=!study.flipped}
 /* drag the card: right = Bien, left = Otra vez (only once it is flipped); a tap flips */
 function swipe(el){
   let x0=null,dx=0,moved=false;
@@ -828,7 +980,7 @@ function doRate(q){
   if(study.i>=study.q.length)confetti();
 }
 document.addEventListener("keydown",e=>{
-  if(view!=="cards"||!study||study.i>=study.q.length)return;
+  if(view!=="cards"||!study||study.i>=study.q.length||!$("dict").hidden)return;
   if(e.key===" "||e.key==="Enter"){if(e.target.closest&&e.target.closest(".rate,#flash"))return;e.preventDefault();flipCard()}
   else if(study.flipped&&"1234".includes(e.key))rate(+e.key-1);
 });
