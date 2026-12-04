@@ -1258,8 +1258,9 @@ function flyOut(el,dir,v,x){
   const r=el.getBoundingClientRect(),g=el.cloneNode(true);g.removeAttribute("id");g.setAttribute("aria-hidden","true");g.tabIndex=-1;
   Object.assign(g.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",margin:"0",zIndex:"15",pointerEvents:"none"});
   document.body.appendChild(g);
-  const end=dir*(innerWidth+r.width*.6),d=Math.max(160,Math.min(340,Math.abs(end-x)/Math.max(Math.abs(v),1400)*1400));
-  g.animate([{transform:`translateX(${x}px) rotate(${x/18}deg)`,opacity:1},{transform:`translateX(${end}px) rotate(${dir*22}deg)`,opacity:.6}],{duration:d,easing:"cubic-bezier(.2,.6,.4,1)",fill:"forwards"}).onfinish=()=>g.remove();
+  /* unhurried exit, close to the original .25s slide: a hard flick shortens it a little, never below .3s */
+  const end=dir*(innerWidth*.5+r.width*.8),d=Math.max(300,Math.min(450,Math.abs(end-x)/Math.max(Math.abs(v),900)*1300));
+  g.animate([{transform:`translateX(${x}px) rotate(${x/18}deg)`,opacity:1},{transform:`translateX(${end}px) rotate(${dir*16}deg)`,opacity:0}],{duration:d,easing:"cubic-bezier(.25,.5,.35,1)",fill:"forwards"}).onfinish=()=>g.remove();
 }
 function rate(q,v=0,x){
   const fl=$("flash");if(fl&&!calm)flyOut(fl,q===0?-1:1,v,x!=null?x:fl._pos||0);
