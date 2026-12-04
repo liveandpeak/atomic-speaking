@@ -163,8 +163,17 @@ audio{width:100%;margin-top:12px}
 .chips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .deck{list-style:none;padding:0;margin:8px 0 0}
-.deck li{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.deck li div{flex:1}.deck small{display:block;color:var(--muted);font-size:13px;font-weight:600}
+.deck li{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.deck .fg{position:relative;z-index:1;display:flex;gap:10px;align-items:center;padding:12px 2px;background:var(--bg);transition:transform .22s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.deck .fg.drag{transition:none}
+.deck li.open .fg{transform:translateX(-170px)}
+.deck .acts{position:absolute;top:6px;right:0;bottom:6px;display:flex;gap:6px}
+.deck .acts button{width:76px;border:0;border-radius:14px;color:#fff;font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.deck .acts svg{width:20px;height:20px}
+.actE{background:var(--tBlue);color:var(--blue)!important}.actD{background:var(--tRed);color:var(--red)!important}
+.chips[hidden]{display:none}
+.rowHint{font-size:13px;margin:12px 0 0}
+.deck .fg>div{flex:1}.deck small{display:block;color:var(--muted);font-size:13px;font-weight:600}
 .deck .when{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}.deck .when.now{color:var(--red)}
 .prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--blue)}
 .flash{perspective:1400px;width:100%;border:0;background:none;padding:0;display:block;text-align:center}
@@ -396,7 +405,7 @@ fcT:"Tus tarjetas",fcSub:"Hechas con tus errores y palabras nuevas. Repasa un po
 fcEmpty:"Aún no tienes tarjetas. Haz tu primer reto: tus errores y palabras nuevas se convierten en tarjetas.",fcAll:"Todas",fcX:"Errores",fcP:"Pronunciación",fcU:"Expresiones",
 fcQX:"¿Cómo lo dirías de forma natural?",fcQP:"¿Cómo se pronuncia?",fcQU:"¿Cómo suena más natural?",fcTap:"Toca para girar",
 fcR:["Otra vez","Difícil","Bien","Fácil"],fcDone:"¡Repaso terminado!",fcDoneD:"{n} tarjetas repasadas. Las difíciles volverán antes, las fáciles más tarde.",fcBack:"Volver a mis tarjetas",
-fcNow:"hoy",fcNewL:"nueva",fcIn:"en {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} tarjetas nuevas para repasar",fcGo:"Repasar",fcSample:"Tarjetas de ejemplo para el prototipo.",dict:"Diccionario",dictPh:"Busca una palabra en inglés",dictGo:"Buscar",dictAdd:"Añadir como tarjeta",dictHave:"Ya está en tus tarjetas",dictAdded:"Añadida a tus tarjetas",dictNF:"No encontré \u201c{w}\u201d en el diccionario.",dictOff:"El diccionario no funciona aquí (claude.ai lo bloquea). Ábrelo desde tu enlace del iPhone.",dictLoad:"Buscando...",dictVoice:"Voz",listen:"Escuchar",close:"Cerrar",tapWord:"Toca cualquier palabra para buscarla.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",fcAdd:"Añadir tarjeta",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
+fcNow:"hoy",fcNewL:"nueva",fcIn:"en {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} tarjetas nuevas para repasar",fcGo:"Repasar",fcSample:"Tarjetas de ejemplo para el prototipo.",dict:"Diccionario",dictPh:"Busca una palabra en inglés",dictGo:"Buscar",dictAdd:"Añadir como tarjeta",dictHave:"Ya está en tus tarjetas",dictAdded:"Añadida a tus tarjetas",dictNF:"No encontré \u201c{w}\u201d en el diccionario.",dictOff:"El diccionario no funciona aquí (claude.ai lo bloquea). Ábrelo desde tu enlace del iPhone.",dictLoad:"Buscando...",dictVoice:"Voz",listen:"Escuchar",close:"Cerrar",tapWord:"Toca cualquier palabra para buscarla.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",fcAdd:"Añadir tarjeta",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
 score:"Atomic Score",lv:["En construcción","Buen ritmo","Fluido","Natural"],yourAudio:"Tu audio",
 st:["Duración","Palabras/min","Muletillas","Pausas largas"],dimsT:"Tus 5 áreas",
 dims:{flu:"Fluidez",gra:"Gramática",pro:"Pronunciación",nat:"Naturalidad",con:"Confianza"},
@@ -419,7 +428,7 @@ fcT:"Your cards",fcSub:"Made from your mistakes and new words. Review a little e
 fcEmpty:"No cards yet. Do your first challenge: your mistakes and new words turn into cards.",fcAll:"All",fcX:"Mistakes",fcP:"Pronunciation",fcU:"Expressions",
 fcQX:"How would you say it naturally?",fcQP:"How do you pronounce it?",fcQU:"What sounds more natural?",fcTap:"Tap to flip",
 fcR:["Again","Hard","Good","Easy"],fcDone:"Review done!",fcDoneD:"{n} cards reviewed. Hard ones come back sooner, easy ones later.",fcBack:"Back to my cards",
-fcNow:"today",fcNewL:"new",fcIn:"in {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} new cards to review",fcGo:"Review",fcSample:"Sample cards for the prototype.",dict:"Dictionary",dictPh:"Look up an English word",dictGo:"Search",dictAdd:"Add as Word card",dictHave:"Already in your cards",dictAdded:"Added to your cards",dictNF:"No dictionary entry for \u201c{w}\u201d.",dictOff:"The dictionary doesn't work here (claude.ai blocks it). Open the app from your iPhone link.",dictLoad:"Looking up...",dictVoice:"Voice",listen:"Listen",close:"Close",tapWord:"Tap any word to look it up.",fill:"Fill from dictionary",fillNone:"Type the word first.",fcAdd:"Add card",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
+fcNow:"today",fcNewL:"new",fcIn:"in {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} new cards to review",fcGo:"Review",fcSample:"Sample cards for the prototype.",dict:"Dictionary",dictPh:"Look up an English word",dictGo:"Search",dictAdd:"Add as Word card",dictHave:"Already in your cards",dictAdded:"Added to your cards",dictNF:"No dictionary entry for \u201c{w}\u201d.",dictOff:"The dictionary doesn't work here (claude.ai blocks it). Open the app from your iPhone link.",dictLoad:"Looking up...",dictVoice:"Voice",listen:"Listen",close:"Close",tapWord:"Tap any word to look it up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",fcAdd:"Add card",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
 score:"Atomic Score",lv:["Building up","Good rhythm","Fluent","Natural"],yourAudio:"Your audio",
 st:["Duration","Words/min","Fillers","Long pauses"],dimsT:"Your 5 areas",
 dims:{flu:"Fluency",gra:"Grammar",pro:"Pronunciation",nat:"Naturalness",con:"Confidence"},
@@ -820,7 +829,7 @@ function faces(c){
   return{tag:'<span class="tag to">+</span>',f:`<span class="q">${esc(t("said"))}</span><div class="fbig">\u00ab${esc(r[0])}\u00bb</div><span class="q">${esc(t("fcQU"))}</span>`,
     b:`<span class="q">${esc(t("natural"))}</span><div class="fbig">${esc(r[1])}</div><p style="margin:6px 0 0">${esc(r[2+L])}</p>`};
 }
-let addOpen=false,addType="w",draft=[],toastTimer=0;
+let addOpen=false,addType="w",draft=[],autoVals={},toastTimer=0,editId=null;
 function toast(msg,undo){
   const el=$("toast");$("toastTxt").textContent=msg;const b=$("toastBtn");
   b.hidden=!undo;b.textContent=t("fcUndo");b.onclick=()=>{el.hidden=true;undo()};
@@ -830,10 +839,42 @@ function saveCustom(){
   const v=[0,1,2,3].map(i=>{const el=$("af"+i);return el?el.value.trim():""});
   if(!v[0]||!v[1]){$("formErr").textContent=t("fcReq");return}
   const id=addType+":"+v[0].toLowerCase();
-  if(deck.some(c=>c.id===id)){$("formErr").textContent=t("fcDup");return}
-  const rr={x:[v[0],v[1],v[2],v[2]],p:[v[0],v[1],v[2],v[3],v[3]],u:[v[0],v[1],v[2],v[2]],w:[v[0],v[1],v[2],""]}[addType];
+  if(deck.some(c=>c.id===id&&c.id!==editId)){$("formErr").textContent=t("fcDup");return}
+  let rr={x:[v[0],v[1],v[2],v[2]],p:[v[0],v[1],v[2],v[3],v[3]],u:[v[0],v[1],v[2],v[2]],w:[v[0],v[1],v[2],""]}[addType];
+  if(editId){
+    const c=deck.find(x=>x.id===editId),o=c.r,L=lang==="es"?0:1;
+    /* keep both language versions of a note the student did not touch, and the IPA of word cards */
+    if(addType==="x"||addType==="u"){if(v[2]===(o[2+L]||""))rr=[v[0],v[1],o[2],o[3]]}
+    if(addType==="p"){if(v[3]===(o[3+L]||""))rr=[v[0],v[1],v[2],o[3],o[4]]}
+    if(addType==="w")rr[3]=o[3]||"";
+    c.id=id;c.r=rr;saveDeck();updBadge();addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcUpdated"));return;
+  }
   deck.push({id,k:addType,r:rr,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,custom:true});saveDeck();updBadge();
-  addOpen=false;draft=[];renderCards({quiet:true});toast(t("fcSaved"));
+  addOpen=false;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcSaved"));
+}
+function editCard(id){
+  const c=deck.find(x=>x.id===id);if(!c)return;const r=c.r,L=lang==="es"?0:1;
+  editId=id;addType=c.k;addOpen=true;
+  draft=c.k==="p"?[r[0],r[1],r[2],r[3+L]||""]:c.k==="w"?[r[0],r[1],r[2]||""]:[r[0],r[1],r[2+L]||""];
+  renderCards({quiet:true});window.scrollTo({top:0,behavior:calm?"auto":"smooth"});setTimeout(()=>{const i=$("af0");i&&i.focus({preventScroll:true})},60);
+}
+/* swipe a row left to reveal Edit and Delete (works with touch, mouse and keyboard focus) */
+function rowSwipe(ul){
+  const W=170;let row=null,fg=null,x0=0,y0=0,base=0,dx=0,mode=null;
+  const closeAll=except=>ul.querySelectorAll("li.open").forEach(li=>{if(li!==except)li.classList.remove("open")});
+  ul.onpointerdown=e=>{const f=e.target.closest(".fg");if(!f)return;fg=f;row=f.parentNode;x0=e.clientX;y0=e.clientY;dx=0;mode=null;base=row.classList.contains("open")?-W:0};
+  ul.onpointermove=e=>{if(!fg)return;const mx=e.clientX-x0,my=e.clientY-y0;
+    if(!mode){if(Math.abs(mx)>8&&Math.abs(mx)>Math.abs(my)){mode="h";fg.setPointerCapture(e.pointerId);fg.classList.add("drag");closeAll(row)}else if(Math.abs(my)>8){mode="v"}}
+    if(mode==="h"){dx=mx;fg.style.transform=`translateX(${Math.max(-W-30,Math.min(0,base+dx))}px)`}};
+  ul.onpointerup=ul.onpointercancel=()=>{if(!fg)return;const f=fg,li=row;fg=null;
+    if(mode==="h"){f.classList.remove("drag");f.style.transform="";li.classList.toggle("open",base+dx<-W/2)}
+    else if(!mode){if(li.classList.contains("open"))li.classList.remove("open");else closeAll()}
+    mode=null};
+  ul.onclick=e=>{const ed=e.target.closest("[data-edit]");if(ed){editCard(ed.dataset.edit);return}const dl=e.target.closest("[data-del]");if(dl)delCard(dl.dataset.del)};
+  /* keyboard: focusing a row opens it and makes its two actions reachable */
+  if(ul.dataset.kb)return;ul.dataset.kb=1;
+  ul.addEventListener("focusin",e=>{const li=e.target.closest("li");if(!li)return;closeAll(li);li.classList.add("open");li.querySelectorAll(".acts button").forEach(b=>b.tabIndex=0)});
+  ul.addEventListener("focusout",e=>{const li=e.target.closest("li");if(li&&!li.contains(e.relatedTarget)){li.classList.remove("open");li.querySelectorAll(".acts button").forEach(b=>b.tabIndex=-1)}});
 }
 function delCard(id){
   const i=deck.findIndex(c=>c.id===id);if(i<0)return;const gone=deck.splice(i,1)[0];saveDeck();updBadge();renderCards({quiet:true});
@@ -919,39 +960,40 @@ function renderCards(o={}){
     return;
   }
   const due=deck.filter(isDue).length,nw=Math.min(newLeft(),deck.filter(c=>!c.seen).length),known=deck.filter(c=>c.seen&&c.due>Date.now()).length,q=due+nw;
-  const rows=()=>deck.filter(c=>fcFilter==="all"||c.k===fcFilter).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).map(c=>`<li>${faces(c).tag}<div><strong>${esc(front(c))}</strong><small>${esc(sub(c))}</small></div>${when(c)}<button class="del" data-del="${esc(c.id)}" aria-label="${esc(t("fcDelL"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></li>`).join("");
+  const rows=()=>deck.filter(c=>fcFilter==="all"||c.k===fcFilter).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).map(c=>`<li data-id="${esc(c.id)}"><div class="acts"><button class="actE" data-edit="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" data-del="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div><div class="fg" tabindex="0">${faces(c).tag}<div><strong>${esc(front(c))}</strong><small>${esc(sub(c))}</small></div>${when(c)}</div></li>`).join("");
   const when=c=>!c.seen?`<span class="when">${esc(t("fcNewL"))}</span>`:c.due<=Date.now()?`<span class="when now">${esc(t("fcNow"))}</span>`:`<span class="when">${esc(t("fcIn").replace("{n}",Math.max(1,Math.round((c.due-Date.now())/DAY))))}</span>`;
   const front=c=>c.k==="p"||c.k==="w"?c.r[0]:"\u00ab"+c.r[0]+"\u00bb";
   const sub=c=>c.k==="p"?(c.r[2]||c.r[1]):c.r[1];
   const labels={x:"lx",p:"lp",u:"lu",w:"lw"}[addType];
-  const form=addOpen?`<form class="card addForm" id="addForm" novalidate><h3 class="lab2">${esc(t("fcAddT"))}</h3>
-    <div class="chips">${["w","x","p","u"].map(k=>`<button type="button" data-t="${k}" aria-pressed="${addType===k}">${esc(t("fcTypes")[{x:0,p:1,u:2,w:3}[k]])}</button>`).join("")}</div>
+  const form=addOpen?`<form class="card addForm" id="addForm" novalidate><h3 class="lab2">${esc(t(editId?"fcEditT":"fcAddT"))}</h3>
+    <div class="chips"${editId?" hidden":""}>${["w","x","p","u"].map(k=>`<button type="button" data-t="${k}" aria-pressed="${addType===k}">${esc(t("fcTypes")[{x:0,p:1,u:2,w:3}[k]])}</button>`).join("")}</div>
     ${t(labels).map((l,i)=>`<label class="fld"><span>${esc(l)}</span><input id="af${i}" autocomplete="off" value="${esc(draft[i]||"")}"></label>`+(i===0&&(addType==="w"||addType==="p")?`<button type="button" class="linkBtn" id="dictFill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>${esc(t("fill"))}</button>`:"")).join("")}
     <p class="formErr" id="formErr" role="alert"></p>
-    <div class="actions"><button class="btn primary" type="submit" style="background:var(--blue)">${esc(t("fcSave"))}</button><button class="btn ghost" type="button" id="addCancel">${esc(t("fcCancel"))}</button></div></form>`:"";
+    <div class="actions"><button class="btn primary" type="submit" style="background:var(--blue)">${esc(t(editId?"fcSaveEdit":"fcSave"))}</button><button class="btn ghost" type="button" id="addCancel">${esc(t("fcCancel"))}</button></div></form>`:"";
   V.innerHTML=`<div class="fcHead"><h2>${esc(t("fcT"))}</h2><div class="tools"><button class="iconBtn" id="dictBtn" aria-label="${esc(t("dict"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${addOpen?"":`<button class="addBtn" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${esc(t("fcAdd"))}</button>`}</div></div><p class="note" style="font-size:16px;margin-top:6px">${esc(t("fcSub"))}</p>
   ${form}
   ${deck.length?`<div class="fcStats${stg}"><div class="stat due"><b>${due}</b><span>${esc(t("fcDue"))}</span></div><div class="stat new"><b>${nw}</b><span>${esc(t("fcNew"))}</span></div><div class="stat"><b>${known}</b><span>${esc(t("fcKnown"))}</span></div></div>
   <div class="actions">${q?`<button class="btn primary" id="fcStartBtn">${esc(t("fcStart").replace("{n}",q))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("fcNone"))}</p>`}</div>
   <div class="chips">${[["all","fcAll"],["x","fcX"],["p","fcP"],["u","fcU"],["w","fcW"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${fcFilter===k}">${esc(t(l))} · ${k==="all"?deck.length:deck.filter(c=>c.k===k).length}</button>`).join("")}</div>
-  <ul class="deck${stg}" id="deckList">${rows()}</ul>
+  <p class="note rowHint">${esc(t("swipeRow"))}</p><ul class="deck${stg}" id="deckList">${rows()}</ul>
   ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}`
   :`<div class="card"><p style="margin:0">${esc(t("fcEmpty"))}</p></div>`}`;
   const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;
   $("dictBtn").onclick=()=>openDict("");
-  const ab=$("addBtn");if(ab)ab.onclick=()=>{addOpen=true;renderCards({quiet:true});setTimeout(()=>{const i=$("af0");i&&i.focus()},50)};
+  const ab=$("addBtn");if(ab)ab.onclick=()=>{addOpen=true;editId=null;draft=[];autoVals={};renderCards({quiet:true});setTimeout(()=>{const i=$("af0");i&&i.focus()},50)};
   const fm=$("addForm");
   if(fm){
-    fm.oninput=e=>{const m=/^af(\d)$/.exec(e.target.id);if(m)draft[+m[1]]=e.target.value};
+    fm.oninput=e=>{const m=/^af(\d)$/.exec(e.target.id);if(!m)return;const i=+m[1];draft[i]=e.target.value;delete autoVals[i];
+      if(i===0)for(const k in autoVals){const el=$("af"+k);if(el&&el.value===autoVals[k]){el.value="";draft[k]=""}delete autoVals[k]}};
     fm.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{addType=b.dataset.t;renderCards({quiet:true})});
-    $("addCancel").onclick=()=>{addOpen=false;draft=[];renderCards({quiet:true})};
+    $("addCancel").onclick=()=>{addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true})};
     fm.onsubmit=e=>{e.preventDefault();saveCustom()};
     const df=$("dictFill");if(df)df.onclick=async()=>{const w=$("af0").value.trim(),er=$("formErr");if(!w){er.textContent=t("fillNone");return}
       er.textContent=t("dictLoad");const d=await lookup(w);if(d.err){er.textContent=d.err==="nf"?t("dictNF").replace("{w}",w):t("dictOff");return}
-      er.textContent="";const put=(i,v)=>{const el=$("af"+i);if(el&&v&&!el.value.trim()){el.value=v;draft[i]=v}};
+      er.textContent="";const put=(i,v)=>{const el=$("af"+i);if(!el)return;const mine=el.value.trim()&&el.value!==autoVals[i];if(mine)return;el.value=v||"";draft[i]=v||"";if(v)autoVals[i]=v;else delete autoVals[i]};
       if(addType==="w"){put(1,d.defs[0]&&d.defs[0].d);put(2,(d.defs.find(x=>x.ex)||{}).ex)}else{put(2,d.ipa)}};
   }
-  const dl=$("deckList");if(dl)dl.onclick=e=>{const b=e.target.closest("[data-del]");if(b)delCard(b.dataset.del)};
+  const dl=$("deckList");if(dl)rowSwipe(dl);
   V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{if(fcFilter===b.dataset.f)return;fcFilter=b.dataset.f;V.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("deckList").innerHTML=rows()});
 }
 function flipCard(){const fl=$("flash");if(!fl||study.busy)return;study.flipped=!study.flipped;fl.classList.toggle("flipped",study.flipped);$("rateBox").hidden=!study.flipped;
