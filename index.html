@@ -962,10 +962,11 @@ function renderProg(){
     <div class="stat"><b>${best||"-"}</b><span>${esc(t("best"))}</span></div>
     <div class="stat"><b>${avg||"-"}</b><span>${esc(t("avg"))}</span></div>
   </div>
-  <div class="card" id="calCard">${calHTML()}</div>
+  <div class="card"><h2 class="sm">${esc(t("thisWeek"))}</h2><div class="week">${weekHTML()}</div></div>
   ${trend.length?`<div class="card"><h2 class="sm">${esc(t("score"))}</h2><div class="trend">${trend.map(x=>`<div>${x.s}<i style="height:${Math.max(8,x.s)}%;background:${band(x.s)}"></i></div>`).join("")}</div></div>`:""}
   <div class="card"><h2 class="sm">${esc(t("last"))}</h2>${it.length?`<ul class="hist stag">${it.map(x=>`<li><div><strong>${esc(TOPICS[x.t][1])}</strong><small>${esc(new Date(x.d+"T12:00").toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"}))} · ${fmt(x.dur)}</small></div><b>${x.s}</b></li>`).join("")}</ul>`:`<p class="note">${esc(t("empty"))}</p>`}
-  ${hist.sample?`<p class="note">${esc(t("sampleHist"))}</p>`:""}</div>`;
+  ${hist.sample?`<p class="note">${esc(t("sampleHist"))}</p>`:""}</div>
+  <div class="card" id="calCard">${calHTML()}</div>`;
   wireCal();
 }
 
