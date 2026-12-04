@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -319,7 +319,7 @@ html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
       <h2 data-i="setT"></h2>
       <div class="card setRow">
         <div><h3 class="lab2" data-i="setLang"></h3><p class="note" data-i="setLangD"></p></div>
-        <div class="seg" role="group" aria-label="Idioma / Language"><button id="lgEs" aria-pressed="true">ES</button><button id="lgEn" aria-pressed="false">EN</button></div>
+        <div class="seg" role="group" aria-label="Idioma / Language"><button id="lgEs" aria-pressed="false">ES</button><button id="lgEn" aria-pressed="true">EN</button></div>
       </div>
       <div class="card setRow">
         <div><h3 class="lab2" data-i="setNew"></h3><p class="note" data-i="setNewD"></p></div>
@@ -476,7 +476,7 @@ con:["Hablas sin frenarte, aunque no sepas una palabra. Eso es fluidez.","You ke
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let lang=store.get("asc.lang","es"),view="today",lastResult=null,audioUrl=null;
+let lang=store.get("asc.lang","en"),view="today",lastResult=null,audioUrl=null;
 const t=k=>T[lang][k];
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
