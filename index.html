@@ -177,7 +177,8 @@ audio{width:100%;margin-top:12px}
 .fcStats .stat b{color:var(--ink)}.fcStats .due b{color:var(--red)}.fcStats .new b{color:var(--blue)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 4px}
 .chips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:0.875rem}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#vCards>.chips button:not([aria-pressed=true]){background:var(--card);border-color:transparent}
 .deck{list-style:none;padding:0;margin:8px 0 0}
 .deck li{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .deck .fg{position:relative;z-index:1;display:flex;gap:10px;align-items:center;padding:12px 2px;background:var(--bg);transition:transform .22s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -201,7 +202,49 @@ audio{width:100%;margin-top:12px}
 .ring3.s3 .rb{stroke:var(--sc)}
 .s0{--sc:light-dark(#a59c93,#6f6a64)}.s1{--sc:var(--orange)}.s2{--sc:var(--blue)}.s3{--sc:var(--green)}
 .upLine{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--tGreen);color:var(--green);border-radius:999px;padding:6px 14px;font-weight:700;font-size:0.9375rem}
-.listCard{padding-top:12px;padding-bottom:6px}.listCard .listHd{margin-top:0}.listCard .deck .fg{background:var(--card)}.listCard .deck li:last-child{border-bottom:0}
+/* card list: each card is its own white tile, front on top and answer below (like Knowt) */
+.deck.tiles{margin-top:10px}
+.deck.tiles li{border-bottom:0;border-radius:18px;margin-bottom:10px;background:var(--card)}
+.deck.tiles .fg{display:block;padding:14px 16px 16px;background:var(--card);border-radius:18px;cursor:pointer}
+.deck.tiles .acts{top:0;bottom:0;right:0;padding:6px 0}
+.fgTop{display:flex;align-items:center;gap:8px}.fgTop .sp{flex:1}
+.fgTop .ib{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--blue);display:grid;place-content:center;padding:0}
+.fgTop .ib svg{width:17px;height:17px}
+.stPill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 6px;font-size:0.75rem;font-weight:700;color:var(--sc);background:color-mix(in srgb,var(--sc) 13%,var(--card))}
+.stPill.s0{color:var(--muted)}
+.fgF{font-weight:700;font-size:1.0625rem;line-height:1.3;margin-top:12px}
+.fgB{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:500;line-height:1.4;color:var(--ink)}
+.deck.tiles .ck{margin-right:2px}
+.deck.sel.tiles li.on .fg{background:var(--tBlue)}
+/* card details page */
+.cdTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.cdTop h2{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:1.0625rem;flex:1;text-align:center}
+.rbtn{flex:none;width:44px;height:44px;border-radius:14px;border:0;background:var(--card);color:var(--ink);display:grid;place-content:center;padding:0}
+.rbtn svg{width:20px;height:20px}
+.cdType{display:inline-block;border-radius:999px;padding:4px 12px;font-size:0.8125rem;font-weight:700}
+.cdType.k-x{background:var(--tRed);color:var(--red)}.cdType.k-p{background:var(--tBlue);color:var(--blue)}.cdType.k-u{background:var(--tGreen);color:var(--green)}.cdType.k-w{background:var(--tYel);color:var(--gold)}
+.cdHead{display:flex;align-items:flex-start;gap:12px;margin-top:12px}.cdHead>div{flex:1;min-width:0}
+.cdBig{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(2rem,9vw,2.625rem);line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+.cdBig.ok{color:var(--green)}
+.cdSaid{font-size:1rem;color:var(--red);text-decoration:line-through;text-decoration-thickness:2px;margin-bottom:6px}
+.cdIpa{font-family:ui-monospace,Menlo,monospace;color:var(--muted);margin-top:6px}
+.sayBig{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--card);color:var(--blue);display:grid;place-content:center;padding:0}.sayBig svg{width:24px;height:24px}
+.cdLead{font-size:1.1875rem;line-height:1.45;margin:14px 0 0}
+.cdSec{display:block;font-weight:700;font-size:1rem;margin:22px 0 10px}
+.cdRow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.cdRow .cdSec{margin-bottom:10px}.cdRow small{font-weight:700;color:var(--green);font-size:0.875rem}
+.cdCard{padding:18px 18px 20px;margin-top:4px}.actions+.cdCard{margin-top:16px}.cdCard .cdOrigin{background:var(--bg)}.cdCard .cdRow .cdSec{margin-top:0}.cdCard .sayBig{background:var(--bg)}.cdCard .mast i{border-color:var(--card)}
+.mast{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center;font-size:0.8125rem;font-weight:600;color:var(--muted)}
+.mast:before{content:"";position:absolute;left:12.5%;right:12.5%;top:10px;height:3px;border-radius:2px;background:var(--line)}
+.mast i{position:relative;display:block;width:20px;height:20px;margin:0 auto 8px;border-radius:50%;background:var(--line);border:4px solid var(--bg)}
+.mast span.pass i{background:var(--sc)}
+.mast span.cur{color:var(--ink);font-weight:700}.mast span.cur i{background:var(--sc);box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 25%,transparent)}
+.mastFill{position:absolute;left:12.5%;top:10px;height:3px;border-radius:2px;background:var(--sc)}
+.cdOrigin{background:var(--card);border-radius:16px;padding:14px 16px}.cdOrigin small{display:block;font-weight:700;color:var(--muted);font-size:0.875rem}.cdOrigin p{margin:6px 0 0;font-size:1.0625rem}
+.cdBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.cdBtns button{min-height:50px;border:0;border-radius:14px;font-weight:700;font-size:0.9375rem;display:flex;align-items:center;justify-content:center;gap:8px}
+.cdBtns svg{width:18px;height:18px}
+@keyframes pushIn{from{opacity:0;transform:translateX(36px)}}@keyframes popIn{from{opacity:0;transform:translateX(-36px)}}
+#vCards.pushIn{animation:pushIn .32s cubic-bezier(.2,.8,.2,1) both}#vCards.popIn{animation:popIn .32s cubic-bezier(.2,.8,.2,1) both}
 .listHd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.listHd .rowHint{margin:0;flex:1}
 .listHd .linkBtn{flex:none;min-height:36px}.listHd .tools{display:flex;gap:14px;flex:none}
 .ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:none;place-content:center;color:#fff;transition:background-color .15s,border-color .15s}
@@ -229,6 +272,10 @@ audio{width:100%;margin-top:12px}
 *{-webkit-tap-highlight-color:transparent}
 /* buttons, tabs and the bottom bar are controls, not text: no selecting, copying or long-press menu */
 button,.nav,.top,[role=tab],[role=button],.seg,.chip,.chips,.tabs,.badge,.segDot,.legend,.rk,.av,.pts,.lgLadder,.lgCard,label.fld>span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* text selection: off for the app's chrome, on only for content worth copying (transcript, feedback, card details, topic, dictionary) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.transcript,.item .said,.item .fix,.item .why,.item>div:not([class]),.next p,.fxSaid,.fxFix,.fxWhy,#topicTitle,#topicQs,#recTopic,#dictBody,.cdHead>div,.cdLead,.cdCard .cdOrigin,.cdOrigin p,input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+#dictBody button{-webkit-user-select:none;user-select:none}
 .flash{perspective:1400px;width:100%;border:0;background:none;padding:0;display:block;text-align:center;border-radius:22px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .flash .inner{position:relative;min-height:320px;transition:transform .5s cubic-bezier(.45,0,.55,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
 .flash.flipped .inner{transform:rotateY(180deg)}
@@ -380,7 +427,7 @@ body.locked .nav button{opacity:.4}
 .flash,.listenBtn,.iconBtn,.addBtn,.pillBtn,.reacts button,.linkBtn,.del,.calHd button,.colors button,.toast button,.fcAdded button,.plist .who.tap,.cal button{transition:scale .14s ease,background-color .2s,color .2s}
 /* press feedback: set by script the moment a finger lands (iPhone Safari skips :active), eased back on release */
 .pressed{scale:.93;transition-duration:0s!important}
-.flash.pressed{scale:.97}.deck .fg.pressed{scale:.985}.selBar button.pressed{scale:.95}.plist .who.tap.pressed{scale:.97}
+.flash.pressed{scale:.97}.deck.tiles .fg.pressed{scale:.98}.fgTop .ib.pressed,.rbtn.pressed,.sayBig.pressed{scale:.92}.cdBtns button.pressed{scale:.96}.deck .fg.pressed{scale:.985}.selBar button.pressed{scale:.95}.plist .who.tap.pressed{scale:.97}
 .mk{transition:filter .14s ease}.mk.pressed{filter:brightness(.85)}
 .grpL{display:block;margin-top:16px;font-size:0.8125rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .colors{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.colors button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;background:var(--c)}.colors button[aria-pressed=true]{border-color:var(--ink)}
@@ -565,7 +612,7 @@ notFound:"No hay ningún estudiante con ese código o usuario.",already:"{n} ya 
 streakL:"Racha",weekL:"Esta semana",bestL:"Mejor nota",hidden:"Oculta",removeF:"Quitar amigo/a",block:"Bloquear",removed:"{n} ya no es tu amigo/a",blocked:"{n} bloqueado/a: no podrá enviarte ánimos",
 profT:"Tu perfil",nameL:"Nombre",userL:"Usuario",colorL:"Color",save:"Guardar",saved:"Perfil guardado",nameReq:"Escribe tu nombre y un usuario.",
 setPriv:"Mostrar mis notas a mis amigos",setPrivD:"Tus amigos siempre ven tu racha y tus días practicados. Las notas, solo si lo activas.",on:"Sí",off:"No",
-frSample:"Amigos de ejemplo (prototipo). En la app real serán tus compañeros.",lvlA:"Nivel B1",lvlB:"Nivel B2",lvlC:"Nivel C1",tapWord:"Toca una palabra o frase marcada para ver la corrección.",download:"Descargar",dlFormat:"Este formato no se puede descargar aquí. Prueba desde tu enlace del iPhone.",dlNo:"No se pudo descargar aquí. Prueba desde tu enlace del iPhone.",attemptFile:"intento",keepRule:"Guardamos tu mejor intento de cada día durante 7 días. Los demás intentos se borran al día siguiente.",why:"Por qué",fixT:"La corrección",noSound:"¿No suena? Quita el modo silencio del iPhone y sube el volumen.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",select:"Seleccionar",stgT:"Cómo de bien te las sabes",stages:["Nuevas","Aprendiendo","Familiares","Dominadas"],stgNote:"Suben de etapa cada vez que las aciertas. Dominadas = en tu memoria a largo plazo (3 semanas o más entre repasos). Toca una etapa para ver sus tarjetas.",upN:"{n} tarjetas subieron de etapa",upOne:"1 tarjeta subió de etapa",selN:"{n} seleccionadas",selOne:"1 seleccionada",selAll:"Todas",selNone:"Ninguna",selRev:"Repasar ({n})",selDel:"Borrar ({n})",delMany:"{n} tarjetas borradas",fcAdd:"Añadir tarjeta",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
+frSample:"Amigos de ejemplo (prototipo). En la app real serán tus compañeros.",lvlA:"Nivel B1",lvlB:"Nivel B2",lvlC:"Nivel C1",tapWord:"Toca una palabra o frase marcada para ver la corrección.",download:"Descargar",dlFormat:"Este formato no se puede descargar aquí. Prueba desde tu enlace del iPhone.",dlNo:"No se pudo descargar aquí. Prueba desde tu enlace del iPhone.",attemptFile:"intento",keepRule:"Guardamos tu mejor intento de cada día durante 7 días. Los demás intentos se borran al día siguiente.",why:"Por qué",fixT:"La corrección",noSound:"¿No suena? Quita el modo silencio del iPhone y sube el volumen.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",select:"Seleccionar",cdT:"Detalles de la tarjeta",back:"Volver",practiceOne:"Practicar esta",mastery:"Dominio",rev0:"Aún sin repasar",rev1:"Repasada 1 vez",revN:"Repasada {n} veces",origin:"De dónde viene",fromCh:"De tu reto del {d}",byYou:"Añadida por ti el {d}",example:"Ejemplo",stgT:"Cómo de bien te las sabes",stages:["Nuevas","Aprendiendo","Familiares","Dominadas"],stgNote:"Suben de etapa cada vez que las aciertas. Dominadas = en tu memoria a largo plazo (3 semanas o más entre repasos). Toca una etapa para ver sus tarjetas.",upN:"{n} tarjetas subieron de etapa",upOne:"1 tarjeta subió de etapa",selN:"{n} seleccionadas",selOne:"1 seleccionada",selAll:"Todas",selNone:"Ninguna",selRev:"Repasar ({n})",selDel:"Borrar ({n})",delMany:"{n} tarjetas borradas",fcAdd:"Añadir tarjeta",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
 score:"Atomic Score",lv:["En construcción","Buen ritmo","Fluido","Natural"],yourAudio:"Tu audio",
 st:["Duración","Palabras/min","Muletillas","Pausas largas"],dimsT:"Tus 5 áreas",
 dims:{flu:"Fluidez",gra:"Gramática",pro:"Pronunciación",nat:"Naturalidad",con:"Confianza"},
@@ -599,7 +646,7 @@ notFound:"No student with that code or username.",already:"{n} is already on you
 streakL:"Streak",weekL:"This week",bestL:"Best score",hidden:"Hidden",removeF:"Remove friend",block:"Block",removed:"{n} is no longer your friend",blocked:"{n} is blocked and can't send you cheers",
 profT:"Your profile",nameL:"Name",userL:"Username",colorL:"Colour",save:"Save",saved:"Profile saved",nameReq:"Add your name and a username.",
 setPriv:"Show my scores to friends",setPrivD:"Friends always see your streak and days practised. Scores only if this is on.",on:"On",off:"Off",
-frSample:"Sample friends (prototype). In the real app these will be your classmates.",lvlA:"Level B1",lvlB:"Level B2",lvlC:"Level C1",tapWord:"Tap a highlighted word or phrase to see the fix.",download:"Download",dlFormat:"This format can't be downloaded here. Try your iPhone link.",dlNo:"Couldn't download here. Try your iPhone link.",attemptFile:"attempt",keepRule:"We keep your best attempt of each day for 7 days. Your other attempts are deleted after 1 day.",why:"Why",fixT:"The fix",noSound:"No sound? Turn off silent mode on your iPhone and turn the volume up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",select:"Select",stgT:"How well you know them",stages:["New","Learning","Familiar","Mastered"],stgNote:"Cards move up a stage each time you get them right. Mastered = in your long-term memory (3+ weeks between reviews). Tap a stage to see its cards.",upN:"{n} cards moved up a stage",upOne:"1 card moved up a stage",selN:"{n} selected",selOne:"1 selected",selAll:"Select all",selNone:"Deselect all",selRev:"Review ({n})",selDel:"Delete ({n})",delMany:"{n} cards deleted",fcAdd:"Add card",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
+frSample:"Sample friends (prototype). In the real app these will be your classmates.",lvlA:"Level B1",lvlB:"Level B2",lvlC:"Level C1",tapWord:"Tap a highlighted word or phrase to see the fix.",download:"Download",dlFormat:"This format can't be downloaded here. Try your iPhone link.",dlNo:"Couldn't download here. Try your iPhone link.",attemptFile:"attempt",keepRule:"We keep your best attempt of each day for 7 days. Your other attempts are deleted after 1 day.",why:"Why",fixT:"The fix",noSound:"No sound? Turn off silent mode on your iPhone and turn the volume up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",select:"Select",cdT:"Card details",back:"Back",practiceOne:"Practise this one",mastery:"Mastery",rev0:"Not reviewed yet",rev1:"Reviewed once",revN:"Reviewed {n} times",origin:"Where it came from",fromCh:"From your challenge on {d}",byYou:"Added by you on {d}",example:"Example",stgT:"How well you know them",stages:["New","Learning","Familiar","Mastered"],stgNote:"Cards move up a stage each time you get them right. Mastered = in your long-term memory (3+ weeks between reviews). Tap a stage to see its cards.",upN:"{n} cards moved up a stage",upOne:"1 card moved up a stage",selN:"{n} selected",selOne:"1 selected",selAll:"Select all",selNone:"Deselect all",selRev:"Review ({n})",selDel:"Delete ({n})",delMany:"{n} cards deleted",fcAdd:"Add card",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
 score:"Atomic Score",lv:["Building up","Good rhythm","Fluent","Natural"],yourAudio:"Your audio",
 st:["Duration","Words/min","Fillers","Long pauses"],dimsT:"Your 5 areas",
 dims:{flu:"Fluency",gra:"Grammar",pro:"Pronunciation",nat:"Naturalness",con:"Confidence"},
@@ -774,7 +821,7 @@ const calmQ=matchMedia("(prefers-reduced-motion: reduce)");let calm=calmQ.matche
 function countUp(root){root.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count;if(calm){el.textContent=to;return}
   const t0=performance.now(),d=900;const f=n=>{const k=Math.max(0,Math.min(1,(n-t0)/d));el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>{el.textContent=to},d+150)})}
 /* press feedback on pointer-down for every tappable thing that has no :active style of its own */
-const PRESS=".flash,.listenBtn,.iconBtn,.addBtn,.pillBtn,.reacts button,.linkBtn,.del,.calHd button,.colors button,.toast button,.fcAdded button,.plist .who.tap,.cal button,.mk,.deck.sel .fg,.selBar button,.stg button";
+const PRESS=".flash,.listenBtn,.iconBtn,.addBtn,.pillBtn,.reacts button,.linkBtn,.del,.calHd button,.colors button,.toast button,.fcAdded button,.plist .who.tap,.cal button,.mk,.deck.sel .fg,.selBar button,.stg button,.deck.tiles .fg,.fgTop .ib,.rbtn,.sayBig,.cdBtns button";
 let pressedEl=null,pressT=0,px=0,py=0;const unpress=()=>{clearTimeout(pressT);if(pressedEl){pressedEl.classList.remove("pressed");pressedEl=null}};
 /* the flashcard waits a beat before shrinking, so a swipe never looks like a tap; moving past 8px cancels any press */
 document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.closest(PRESS);unpress();if(!el||el.disabled)return;pressedEl=el;px=e.clientX;py=e.clientY;
@@ -1038,6 +1085,8 @@ function restartDemo(){
 const DAY=864e5;
 /* memory stages (like Knowt): new -> learning -> familiar -> mastered, from the gap between reviews */
 const stageOf=c=>!c.seen?0:c.iv<3?1:c.iv<21?2:3;
+const sayOf=c=>c.k==="x"||c.k==="u"?c.r[1]:c.r[0];
+const stPill=c=>{const g=stageOf(c);return`<span class="stPill s${g}">${ring(g,16)}${esc(t("stages")[g])}</span>`};
 /* stage ring: empty, a third, two thirds, then a full ring with a tick */
 const ring=(g,sz=22)=>`<svg class="ring3 s${g}" width="${sz}" height="${sz}" viewBox="0 0 26 26" aria-hidden="true"><circle class="rb" cx="13" cy="13" r="10"/>${g===3?`<circle class="rf" cx="13" cy="13" r="10"/><path class="rt" d="m8.5 13 3 3 6-6"/>`:g?`<circle class="rf" cx="13" cy="13" r="10" stroke-dasharray="${g===1?20.9:41.9} 62.8" transform="rotate(-90 13 13)"/>`:""}</svg>`;
 let newPerDay=store.get("asc.newper",10);
@@ -1096,7 +1145,7 @@ function saveCustom(){
     if(addType==="x"||addType==="u"){if(v[2]===(o[2+L]||""))rr=[v[0],v[1],o[2],o[3]]}
     if(addType==="p"){if(v[3]===(o[3+L]||""))rr=[v[0],v[1],v[2],o[3],o[4]]}
     if(addType==="w")rr[3]=o[3]||"";
-    const old=c.id;c.id=id;c.r=rr;saveDeck();updBadge();if(study)study.q=study.q.map(x=>x===old?id:x);closeEdit();renderCards({quiet:true});toast(t("fcUpdated"));return;
+    const old=c.id;c.id=id;c.r=rr;saveDeck();updBadge();if(study)study.q=study.q.map(x=>x===old?id:x);if(detailId===old)detailId=id;closeEdit();renderCards({quiet:true});toast(t("fcUpdated"));return;
   }
   deck.push({id,k:addType,r:rr,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,custom:true});saveDeck();updBadge();
   addOpen=false;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcSaved"));
@@ -1142,28 +1191,67 @@ function editCard(id){
 let edRet=null;
 function closeEdit(v){const sh=$("edSh");editId=null;draft=[];autoVals={};if(sh.hidden||sh._out)return;document.body.style.overflow="";sheetOut(sh,typeof v==="number"?v:0);
   if(edRet&&edRet.isConnected)edRet.focus({preventScroll:true})}
+/* ---------- card details (tap a card in the list) ---------- */
+let detailId=null,listY=0;
+function slide(cls){const V=$("vCards");if(calm)return;V.classList.remove("pushIn","popIn");void V.offsetWidth;V.classList.add(cls);setTimeout(()=>V.classList.remove(cls),400)}
+function openDetail(id){listY=scrollY;detailId=id;renderCards({quiet:true});window.scrollTo(0,0);slide("pushIn")}
+function closeDetail(noAnim){if(!detailId)return;detailId=null;renderCards({quiet:true});window.scrollTo(0,listY);if(!noAnim)slide("popIn")}
+function detailHTML(c){
+  const L=lang==="es"?0:1,r=c.r,g=stageOf(c),loc=lang==="es"?"es-ES":"en-GB",typ=t("fcTypes")[{x:0,p:1,u:2,w:3}[c.k]];
+  const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  let head,lead="",extra="";
+  if(c.k==="x"||c.k==="u"){head=`<div class="cdSaid">“${esc(r[0])}”</div><div class="cdBig ok">${esc(r[1])}</div>`;lead=r[2+L]||r[2]||""}
+  else if(c.k==="p"){head=`<div class="cdBig">${esc(r[0])}</div><div class="cdIpa">${esc(r[2]||"")}${r[2]&&r[1]?" · ":""}${esc(r[1]||"")}</div>`;lead=r[3+L]||""}
+  else{head=`<div class="cdBig">${esc(r[0])}</div>${r[3]?`<div class="cdIpa">${esc(r[3])}</div>`:""}`;lead=r[1]||"";if(r[2])extra=`<span class="cdSec">${esc(t("example"))}</span><div class="cdOrigin"><p style="margin:0">${esc(r[2])}</p></div>`}
+  const h=hist.items.find(x=>x.d===c.added),dt=c.added?new Date(c.added+"T12:00").toLocaleDateString(loc,{day:"numeric",month:"short"}):"";
+  const origin=c.custom?`<small>${esc(t("byYou").replace("{d}",dt))}</small>`:`<small>${esc(t("fromCh").replace("{d}",dt))}</small>${h?`<p>${esc(TOPICS[h.t][1])}</p>`:""}`;
+  const reps=c.seen?(c.reps||0):0,used=reps===0?t("rev0"):reps===1?t("rev1"):t("revN").replace("{n}",reps);
+  const pct=[0,33.33,66.67,100][g]*.75;
+  return`<div class="cdTop"><button class="rbtn" id="cdBack" aria-label="${esc(t("back"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>${esc(t("cdT"))}</h2><button class="rbtn" id="cdEdit" aria-label="${esc(t("fcEditT"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg></button></div>
+  <div class="card cdCard"><span class="cdType k-${c.k}">${esc(typ)}</span>
+  <div class="cdHead"><div>${head}</div><button class="sayBig" id="cdSay" aria-label="${esc(t("listen"))}">${SPK}</button></div>
+  ${lead?`<p class="cdLead">${esc(lead)}</p>`:""}${extra}</div>
+  <div class="actions"><button class="btn primary" id="cdPractice" style="background:var(--blue)">${esc(t("practiceOne"))}</button></div>
+  <div class="card cdCard"><div class="cdRow"><span class="cdSec">${esc(t("mastery"))}</span><small>${esc(used)}</small></div>
+  <div class="mast s${g}" role="img" aria-label="${esc(t("mastery"))}: ${esc(t("stages")[g])}"><b class="mastFill" style="width:${pct}%"></b>${t("stages").map((l,i)=>`<span class="${i<g?"pass":i===g?"cur":""}"><i></i>${esc(l)}</span>`).join("")}</div></div>
+  <span class="cdSec">${esc(t("origin"))}</span><div class="cdOrigin">${origin}</div>
+  <div class="cdBtns"><button class="actE" id="cdEdit2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" id="cdDel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div>`;
+}
+function wireDetail(c){
+  $("cdBack").onclick=()=>closeDetail();
+  $("cdEdit").onclick=$("cdEdit2").onclick=()=>editCard(c.id);
+  $("cdSay").onclick=()=>speak(sayOf(c));
+  $("cdDel").onclick=()=>delCard(c.id);
+  $("cdPractice").onclick=()=>{detailId=null;study={q:[c.id],i:0,flipped:false,done:0};renderCards();window.scrollTo(0,0)};
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&detailId&&view==="cards"&&$("edSh").hidden&&$("dict").hidden)closeDetail()});
 /* swipe a row left to reveal Edit and Delete (works with touch, mouse and keyboard focus) */
 function rowSwipe(ul){
   const W=170;let row=null,fg=null,x0=0,y0=0,base=0,dx=0,mode=null,s=[];
   const closeAll=except=>ul.querySelectorAll("li.open").forEach(li=>{if(li!==except)li.classList.remove("open")});
-  ul.onpointerdown=e=>{ul._ptr=Date.now();if(selMode)return;const f=e.target.closest(".fg");if(!f)return;fg=f;row=f.parentNode;x0=e.clientX;y0=e.clientY;dx=0;mode=null;s=[[e.timeStamp,e.clientX]];base=row.classList.contains("open")?-W:0};
+  ul.onpointerdown=e=>{ul._ptr=Date.now();ul._tap=null;if(selMode)return;const f=e.target.closest(".fg");if(!f)return;fg=f;row=f.parentNode;x0=e.clientX;y0=e.clientY;dx=0;mode=null;s=[[e.timeStamp,e.clientX]];base=row.classList.contains("open")?-W:0};
   ul.onpointermove=e=>{if(!fg)return;const mx=e.clientX-x0,my=e.clientY-y0;
     if(!mode){if(Math.abs(mx)>10&&Math.abs(mx)>Math.abs(my)*1.5){mode="h";fg.setPointerCapture(e.pointerId);fg.classList.add("drag");closeAll(row)}else if(Math.abs(my)>8){mode="v"}}
     if(mode==="h"){dx=mx;s.push([e.timeStamp,e.clientX]);if(s.length>8)s.shift();const p=base+dx,x=p>0?rubber(p,W):p<-W?-W-rubber(-W-p,W):p;fg.style.transform=`translateX(${x}px)`}};
   ul.onpointerup=ul.onpointercancel=e=>{if(!fg)return;const f=fg,li=row;fg=null;
     if(mode==="h"){const v=vel(s.filter(p=>e.timeStamp-p[0]<100));f.classList.remove("drag");f.style.transform="";li.classList.toggle("open",base+dx+project(v)<-W/2)}
-    else if(!mode){if(li.classList.contains("open"))li.classList.remove("open");else closeAll()}
+    else if(!mode){if(li.classList.contains("open"))li.classList.remove("open");else if(ul.querySelector("li.open"))closeAll();
+      else ul._tap=f.dataset.open}
     mode=null};
-  ul.onclick=e=>{if(selMode){const li=e.target.closest("li");if(li&&ul._toggle)ul._toggle(li);return}const ed=e.target.closest("[data-edit]");if(ed){editCard(ed.dataset.edit);return}const dl=e.target.closest("[data-del]");if(dl)delCard(dl.dataset.del)};
+  ul.onclick=e=>{if(selMode){const li=e.target.closest("li");if(li&&ul._toggle)ul._toggle(li);return}
+    /* open on the click itself (not on finger-up), so the same tap can't land on the page that opens */
+    const tap=ul._tap,fgc=e.target.closest(".fg");ul._tap=null;
+    if(fgc&&tap&&fgc.dataset.open===tap){const sb=e.target.closest("[data-say]");if(sb)speak(sb.dataset.say);else openDetail(tap);return}
+    const ed=e.target.closest("[data-edit]");if(ed){editCard(ed.dataset.edit);return}const dl=e.target.closest("[data-del]");if(dl)delCard(dl.dataset.del)};
   /* keyboard: focusing a row opens it and makes its two actions reachable */
   if(ul.dataset.kb)return;ul.dataset.kb=1;
-  ul.addEventListener("keydown",e=>{if(!selMode||(e.key!==" "&&e.key!=="Enter"))return;const li=e.target.closest("li");if(li&&ul._toggle){e.preventDefault();ul._toggle(li)}});
+  ul.addEventListener("keydown",e=>{if(!selMode&&e.key==="Enter"&&e.target.dataset&&e.target.dataset.open){e.preventDefault();openDetail(e.target.dataset.open);return}if(!selMode||(e.key!==" "&&e.key!=="Enter"))return;const li=e.target.closest("li");if(li&&ul._toggle){e.preventDefault();ul._toggle(li)}});
   /* only keyboard focus opens a row: a tap also focuses it, and must not */
   ul.addEventListener("focusin",e=>{if(selMode||Date.now()-(ul._ptr||0)<800)return;try{if(!e.target.matches(":focus-visible"))return}catch(x){}const li=e.target.closest("li");if(!li)return;closeAll(li);li.classList.add("open");li.querySelectorAll(".acts button").forEach(b=>b.tabIndex=0)});
   ul.addEventListener("focusout",e=>{const li=e.target.closest("li");if(li&&!li.contains(e.relatedTarget)){li.classList.remove("open");li.querySelectorAll(".acts button").forEach(b=>b.tabIndex=-1)}});
 }
 function delCard(id){
-  const i=deck.findIndex(c=>c.id===id);if(i<0)return;const gone=deck.splice(i,1)[0];saveDeck();updBadge();renderCards({quiet:true});
+  const i=deck.findIndex(c=>c.id===id);if(i<0)return;if(detailId===id){closeDetail(true)}const gone=deck.splice(i,1)[0];saveDeck();updBadge();renderCards({quiet:true});
   toast(t("fcDel"),()=>{deck.splice(Math.min(i,deck.length),0,gone);saveDeck();updBadge();renderCards({quiet:true})});
 }
 /* ---------- voice (built into the phone, works everywhere) ---------- */
@@ -1252,7 +1340,7 @@ function wrapWords(root){
 function startStudy(){const q=queue();if(!q.length)return;study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
 function renderCards(o={}){
   const V=$("vCards"),stg=o.quiet?"":" stag";V.classList.toggle("fromStudy",!!pausedStudy);
-  if(!o.quiet||study){selMode=false;sel.clear()}if(!o.quiet&&!study)stFilter=null;
+  if(!o.quiet||study){selMode=false;sel.clear()}if(!o.quiet&&!study){stFilter=null;if(!o.keepDetail)detailId=null}
   for(const id of[...sel])if(!deck.some(c=>c.id===id))sel.delete(id);
   V.classList.toggle("selecting",selMode);if(!selMode)selBarOut();
   if(study){
@@ -1274,8 +1362,9 @@ function renderCards(o={}){
     V.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>rate(+b.dataset.q));
     return;
   }
+  if(detailId){const c=deck.find(x=>x.id===detailId);if(c){V.innerHTML=detailHTML(c);wireDetail(c);return}detailId=null}
   const due=deck.filter(isDue).length,nw=Math.min(newLeft(),deck.filter(c=>!c.seen).length),known=deck.filter(c=>c.seen&&c.due>Date.now()).length,q=due+nw;
-  const rows=()=>deck.filter(c=>(fcFilter==="all"||c.k===fcFilter)&&(stFilter==null||stageOf(c)===stFilter)).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).map(c=>`<li data-id="${esc(c.id)}"${sel.has(c.id)?' class="on"':""}><div class="acts"><button class="actE" data-edit="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" data-del="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div><div class="fg" tabindex="0"${selMode?` role="checkbox" aria-checked="${sel.has(c.id)}"`:""}><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>${faces(c).tag}<div><strong>${esc(front(c))}</strong><small>${esc(sub(c))}</small></div>${meter(c)}</div></li>`).join("");
+  const rows=()=>deck.filter(c=>(fcFilter==="all"||c.k===fcFilter)&&(stFilter==null||stageOf(c)===stFilter)).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).map(c=>`<li data-id="${esc(c.id)}"${sel.has(c.id)?' class="on"':""}><div class="acts"><button class="actE" data-edit="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" data-del="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div><div class="fg" tabindex="0" data-open="${esc(c.id)}"${selMode?` role="checkbox" aria-checked="${sel.has(c.id)}"`:""}><div class="fgTop"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>${faces(c).tag}<span class="sp"></span><button class="ib" data-say="${esc(sayOf(c))}" tabindex="-1" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>${stPill(c)}</div><div class="fgF">${esc(front(c))}</div><div class="fgB">${esc(sub(c))}</div></div></li>`).join("");
   const stgHTML=()=>{const n=[0,0,0,0];deck.forEach(c=>n[stageOf(c)]++);
     return`<div class="card stgCard${stg}" id="stgCard"><h2 class="sm">${esc(t("stgT"))}</h2>
     <div class="stgBar" role="img" aria-label="${esc(t("stages").map((l,i)=>n[i]+" "+l).join(", "))}">${n.map((v,i)=>v?`<i class="s${i}" style="flex:${v}"></i>`:"").join("")}</div>
@@ -1294,8 +1383,8 @@ function renderCards(o={}){
   <div class="actions">${q?`<button class="btn primary" id="fcStartBtn">${esc(t("fcStart").replace("{n}",q))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("fcNone"))}</p>`}</div>
   ${stgHTML()}
   <div class="chips">${[["all","fcAll"],["x","fcX"],["p","fcP"],["u","fcU"],["w","fcW"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${fcFilter===k}">${esc(t(l))} · ${k==="all"?deck.length:deck.filter(c=>c.k===k).length}</button>`).join("")}</div>
-  <div class="card listCard"><div class="listHd" id="listHd">${listHd()}</div><ul class="deck${stg}${selMode?" sel":""}" id="deckList">${rows()}</ul>
-  ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}</div>`
+  <div class="listHd" id="listHd">${listHd()}</div><ul class="deck tiles${stg}${selMode?" sel":""}" id="deckList">${rows()}</ul>
+  ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}`
   :`<div class="card"><p style="margin:0">${esc(t("fcEmpty"))}</p></div>`}`;
   const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;
   $("dictBtn").onclick=()=>openDict("");
@@ -1536,7 +1625,10 @@ $("prevBtn").onclick=()=>goTopic(-1);
 $("lgEs").onclick=()=>{lang="es";store.set("asc.lang",lang);applyLang()};
 $("lgEn").onclick=()=>{lang="en";store.set("asc.lang",lang);applyLang()};
 const navTo=v=>()=>{if(view==="rec"||view==="ana"){toast(t(view==="rec"?"navRec":"navAna"));return}show(v)};
-$("nToday").onclick=navTo("today");$("nProg").onclick=navTo("prog");$("nCards").onclick=navTo("cards");$("nSet").onclick=navTo("set");$("nFriends").onclick=navTo("friends");
+$("nToday").onclick=navTo("today");$("nProg").onclick=navTo("prog");$("nCards").onclick=()=>{if(view==="rec"||view==="ana"){toast(t(view==="rec"?"navRec":"navAna"));return}
+  /* the Cards tab always goes back to the main cards list (like re-tapping a tab on iPhone) */
+  if(!$("edSh").hidden)closeEdit();const inStudy=!!study;study=null;pausedStudy=null;addOpen=false;editId=null;draft=[];autoVals={};
+  if(view==="cards"&&detailId&&!inStudy){closeDetail();return}detailId=null;show("cards")};$("nSet").onclick=navTo("set");$("nFriends").onclick=navTo("friends");
 document.querySelectorAll("#privSeg button").forEach(b=>b.onclick=()=>{soc.share=b.dataset.v==="1";saveSoc();syncPriv()});
 $("restartBtn").onclick=restartDemo;
 document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{newPerDay=+b.dataset.n;store.set("asc.newper",newPerDay);applyLang()});
