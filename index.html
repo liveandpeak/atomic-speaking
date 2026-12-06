@@ -11,15 +11,17 @@
 /* VOICE: a warm, direct coach in your pocket. Short, energetic, never corporate.
    IDEA: a daily challenge card from the Fluency Reset deck, drawn fresh each morning.
    PICTURE: the blue topic card, then a big timer ring that fills from 1:00 to 3:00.
-   COLOUR and TYPE: white ground, beige #F5EEE9 cards, black titles, TFR blue #2D4FC4, crimson for recording and (X). Anton / Scholar / Montserrat.
+   COLOUR and TYPE: beige #F5EEE9 ground, white cards, black titles, TFR blue #2D4FC4, crimson for recording and (X). Anton / Scholar / Montserrat.
    LAYOUT: one phone-width column, sticky top bar, two-tab bottom nav. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f1117);--card:light-dark(#F5EEE9,#1b1e27);--ink:light-dark(#111111,#f4efe9);
 --muted:light-dark(#5d5750,#a7a199);--line:light-dark(#e7ddd4,#2b2f3c);
 --blue:light-dark(#2D4FC4,#7f9bff);--blueBg:#2D4FC4;--red:light-dark(#BC1823,#ff6b74);--green:light-dark(#2D6A4F,#72d1a2);
---yellow:#FFD206;--orange:light-dark(#C2410C,#ff8a5c);--gold:light-dark(#8a6a00,#ffd84d);
---tBlue:light-dark(#e6ebfa,#1c2442);--tRed:light-dark(#fbe3e4,#3a1d22);--tOr:light-dark(#ffe8dc,#3a2418);--tGreen:light-dark(#dcefe5,#16352a);--tYel:light-dark(#fff4bf,#3a3315);--soft:light-dark(#eef1fb,#1d2440)}
+--yellow:#FFD206;--orange:light-dark(#B23A0A,#ff8a5c);--gold:light-dark(#8a6a00,#ffd84d);
+--tBlue:light-dark(#e6ebfa,#1c2442);--tRed:light-dark(#fbe3e4,#3a1d22);--tOr:light-dark(#ffe8dc,#3a2418);--tGreen:light-dark(#dcefe5,#16352a);--tYel:light-dark(#fff4bf,#3a3315);--soft:light-dark(#eef1fb,#1d2440);--onAcc:light-dark(#fff,#111);--lineCtl:light-dark(#8c7d70,#6b7080)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* the student's own choice in Settings wins over anything the host page sets */
+:root[data-asc=light],:root[data-asc=light] body{color-scheme:light!important}:root[data-asc=dark],:root[data-asc=dark] body{color-scheme:dark!important}
 @font-face{font-family:"ScholarLocal";src:local("Scholar"),local("Scholar-Regular"),local("Scholar Italic"),local("Scholar-Italic")}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -34,10 +36,10 @@ button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid v
 .brand{flex:1;line-height:1.1}.brand b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.375rem;display:block}
 .brand span{font-size:0.875rem;color:var(--muted)}
 .pill{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:999px;background:var(--card);font-weight:700;font-size:0.9375rem}
-.pill svg{width:18px;height:18px;color:#FB571D}
+.pill svg{width:18px;height:18px;color:var(--orange)}
 .seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px}
 .seg button{border:0;background:none;height:32px;min-width:40px;border-radius:999px;font-weight:700;font-size:0.8125rem;color:var(--muted)}
-.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--onAcc)}
 main{padding:18px}
 section[hidden]{display:none}
 .hero{background:var(--blueBg);color:#fff;border-radius:22px;padding:22px 22px 26px;position:relative;overflow:hidden}
@@ -62,8 +64,8 @@ section[hidden]{display:none}
 .actions{display:grid;gap:10px;margin-top:22px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:16px;border:0;font-weight:700;font-size:1.0625rem;padding:0 18px;text-decoration:none}
 .btn svg{width:22px;height:22px}
-.primary{background:var(--red);color:#fff}.secondary{background:var(--card);color:var(--ink)}
-.ghost{background:none;border:1px solid var(--line)}
+.primary{background:var(--red);color:var(--onAcc)}.secondary{background:var(--card);color:var(--ink)}
+.ghost{background:none;border:1px solid var(--lineCtl)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .note{font-size:0.875rem;color:var(--muted);margin:10px 0 0}
 .done{border:2px solid var(--green);background:none}
@@ -85,7 +87,7 @@ section[hidden]{display:none}
 .steps li{display:flex;align-items:center;gap:12px;padding:12px 0;color:var(--muted);font-weight:600}
 .steps li i{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-content:center;flex:none}
 .steps li.on{color:var(--ink)}.steps li.on i{border-color:var(--blue);border-top-color:transparent;animation:spin .8s linear infinite}
-.steps li.ok{color:var(--ink)}.steps li.ok i{background:var(--green);border-color:var(--green);color:#fff;animation:none}
+.steps li.ok{color:var(--ink)}.steps li.ok i{background:var(--green);border-color:var(--green);color:var(--onAcc);animation:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* results */
 .scorehead{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
@@ -106,7 +108,7 @@ audio{width:100%;margin-top:12px}
 @keyframes grow{from{width:0}}
 .dim p{margin:0;font-size:0.875rem;color:var(--muted)}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:22px -18px 0;padding:0 18px 4px}
-.tabs button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:0.875rem}
+.tabs button{flex:none;border:1px solid var(--lineCtl);background:none;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:0.875rem}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .transcript{font-size:1.0625rem;line-height:1.8}
 .transcript .x{background:light-dark(#fbe3e4,#3a1d22);border-bottom:2px solid var(--red);border-radius:3px;padding:0 2px}
@@ -121,7 +123,7 @@ audio{width:100%;margin-top:12px}
 .item .said{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
 .item .fix{font-weight:700;font-size:1.0625rem}
 .item .why{margin:6px 0 0;font-size:0.9375rem}
-.tag{display:inline-block;font-weight:700;font-size:0.8125rem;border-radius:6px;padding:1px 7px;margin-right:6px;color:#fff}
+.tag{display:inline-block;font-weight:700;font-size:0.8125rem;border-radius:6px;padding:1px 7px;margin-right:6px;color:var(--onAcc)}
 .tx{background:var(--red)}.tp{background:var(--blue)}.to{background:var(--green)}
 .ipa{font-family:ui-monospace,Menlo,monospace;font-size:0.9375rem}
 .next{background:var(--blueBg);color:#fff;border-radius:18px;padding:18px;margin-top:18px}
@@ -132,12 +134,12 @@ audio{width:100%;margin-top:12px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px;text-align:center}
 .week div{font-size:0.8125rem;font-weight:700;color:var(--muted)}
 .week i{display:grid;place-content:center;margin:6px auto 0;width:36px;height:36px;border-radius:50%;border:2px dashed var(--line);font-style:normal;font-size:0.75rem;color:var(--ink)}
-.week i.y{background:var(--blue);border:0;color:#fff}.week i.td{border-color:var(--red)}
+.week i.y{background:var(--blue);border:0;color:var(--onAcc)}.week i.m{border:0;background:light-dark(#fbe3e4,#3a1d22);color:var(--red)}.week i.m svg{width:16px;height:16px}.week i.td{border-color:var(--red)}
 .trend{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:12px}
 .trend div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:0.75rem;font-weight:700}
 .trend div i{width:100%;max-width:34px;background:var(--blue);border-radius:6px 6px 0 0;margin-top:4px}
 .calHd{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.calHd button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);display:grid;place-content:center;font-size:1.125rem;line-height:1}
+.calHd button{width:36px;height:36px;border-radius:50%;border:1px solid var(--lineCtl);background:var(--bg);display:grid;place-content:center;font-size:1.125rem;line-height:1}
 .calHd button:disabled{opacity:.3;cursor:default}
 .calHd h2{text-transform:capitalize;text-align:center;flex:1}
 .calSum{margin:4px 0 0;text-align:center;color:var(--muted);font-size:0.875rem;font-weight:600}
@@ -145,7 +147,7 @@ audio{width:100%;margin-top:12px}
 .cal span{font-size:0.75rem;font-weight:700;color:var(--muted)}
 .cal button,.cal em{width:38px;height:38px;margin:0 auto;border-radius:50%;display:grid;place-content:center;font-size:0.875rem;font-weight:600;font-style:normal;border:0;background:none;color:var(--ink);padding:0}
 .cal em.fu{color:var(--muted);opacity:.45}
-.cal .y{background:var(--blue);color:#fff;font-weight:700}
+.cal .y{background:var(--blue);color:var(--onAcc);font-weight:700}
 .cal .y.sel{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--blue)}
 .cal .td{box-shadow:inset 0 0 0 2px var(--red)}
 .calInfo{margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);font-size:0.875rem;display:flex;gap:10px;align-items:center}
@@ -153,7 +155,7 @@ audio{width:100%;margin-top:12px}
 .calInfo small{display:block;color:var(--muted)}
 .hist{list-style:none;padding:0;margin:0}
 .hist li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.hist li div{flex:1}.hist b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.5rem;color:var(--blue)}
+.hist li div{flex:1}.hist b{font-family:Montserrat,system-ui,sans-serif;font-weight:500;font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--blue)}
 .hist small{display:block;color:var(--muted);font-size:0.8125rem}
 .nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -1px 0 color-mix(in srgb,var(--line) 55%,transparent);display:flex;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}
 .nav button{flex:1;max-width:140px;border:0;background:none;height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.8125rem;font-weight:700;color:var(--muted)}
@@ -166,7 +168,7 @@ audio{width:100%;margin-top:12px}
 .weekToday{margin:0 0 14px}
 .weekToday i{width:34px;height:34px}
 .nav button{position:relative}
-.badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-style:normal;font-size:0.6875rem;font-weight:700;line-height:18px}
+.badge{position:absolute;top:4px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:var(--onAcc);font-style:normal;font-size:0.6875rem;font-weight:700;line-height:18px}
 .badge[hidden]{display:none}
 .setRow{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
 .lab2{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:1.0625rem;margin:0}
@@ -176,8 +178,8 @@ audio{width:100%;margin-top:12px}
 .fcStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .fcStats .stat b{color:var(--ink)}.fcStats .due b{color:var(--red)}.fcStats .new b{color:var(--blue)}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:16px -18px 0;padding:0 18px 4px}
-.chips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:0.875rem}
-.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chips button{flex:none;border:1px solid var(--lineCtl);background:none;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:0.875rem}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #vCards>.chips button:not([aria-pressed=true]){background:var(--card);border-color:transparent}
 .deck{list-style:none;padding:0;margin:8px 0 0}
 .deck li{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -200,15 +202,15 @@ audio{width:100%;margin-top:12px}
 .ring3{flex:none;display:block}.ring3 circle{fill:none;stroke-width:4}.ring3 .rb{stroke:light-dark(#e2d8cf,#3a3e4a)}
 .ring3 .rf{stroke:var(--sc);stroke-linecap:round}.ring3 .rt{fill:none;stroke:var(--sc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .ring3.s3 .rb{stroke:var(--sc)}
-.s0{--sc:light-dark(#a59c93,#6f6a64)}.s1{--sc:var(--orange)}.s2{--sc:var(--blue)}.s3{--sc:var(--green)}
+.s0{--sc:light-dark(#857b72,#8a847d)}.s1{--sc:var(--orange)}.s2{--sc:var(--blue)}.s3{--sc:var(--green)}
 .upLine{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:var(--tGreen);color:var(--green);border-radius:999px;padding:6px 14px;font-weight:700;font-size:0.9375rem}
 /* card list: each card is its own white tile, front on top and answer below (like Knowt) */
 .deck.tiles{margin-top:10px}
-.deck.tiles li{border-bottom:0;border-radius:18px;margin-bottom:10px;background:var(--card)}
+.deck.tiles li{border-bottom:0;border-radius:18px;margin-bottom:10px;background:none}
 .deck.tiles .fg{display:block;padding:14px 16px 16px;background:var(--card);border-radius:18px;cursor:pointer}
-.deck.tiles .acts{top:0;bottom:0;right:0;padding:6px 0}
+.deck.tiles .acts{top:0;bottom:0;right:0;padding:0;gap:8px}.deck.tiles .acts button{border-radius:18px}
 .fgTop{display:flex;align-items:center;gap:8px}.fgTop .sp{flex:1}
-.fgTop .ib{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--blue);display:grid;place-content:center;padding:0}
+.fgTop .ib{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--lineCtl);background:var(--card);color:var(--blue);display:grid;place-content:center;padding:0}
 .fgTop .ib svg{width:17px;height:17px}
 .stPill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 6px;font-size:0.75rem;font-weight:700;color:var(--sc);background:color-mix(in srgb,var(--sc) 13%,var(--card))}
 .stPill.s0{color:var(--muted)}
@@ -244,10 +246,10 @@ audio{width:100%;margin-top:12px}
 .cdBtns button{min-height:50px;border:0;border-radius:14px;font-weight:700;font-size:0.9375rem;display:flex;align-items:center;justify-content:center;gap:8px}
 .cdBtns svg{width:18px;height:18px}
 @keyframes pushIn{from{opacity:0;transform:translateX(36px)}}@keyframes popIn{from{opacity:0;transform:translateX(-36px)}}
-#vCards.pushIn{animation:pushIn .32s cubic-bezier(.2,.8,.2,1) both}#vCards.popIn{animation:popIn .32s cubic-bezier(.2,.8,.2,1) both}
+#vCards.pushIn,#vProg.pushIn{animation:pushIn .32s cubic-bezier(.2,.8,.2,1) both}#vCards.popIn,#vProg.popIn{animation:popIn .32s cubic-bezier(.2,.8,.2,1) both}
 .listHd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.listHd .rowHint{margin:0;flex:1}
 .listHd .linkBtn{flex:none;min-height:36px}.listHd .tools{display:flex;gap:14px;flex:none}
-.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:none;place-content:center;color:#fff;transition:background-color .15s,border-color .15s}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--lineCtl);display:none;place-content:center;color:var(--onAcc);transition:background-color .15s,border-color .15s}
 .ck svg{width:14px;height:14px;opacity:0;scale:.4;transition:opacity .12s,scale .22s cubic-bezier(.2,.8,.2,1)}
 .deck.sel .ck{display:grid}.deck.sel .fg{cursor:pointer}
 .deck li.on .ck{background:var(--blue);border-color:var(--blue)}.deck li.on .ck svg{opacity:1;scale:1}
@@ -297,7 +299,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .rate button small{font-weight:600;font-size:0.75rem;opacity:.9}
 .r0{background:#BC1823}.r1{background:#C2410C}.r2{background:#2D4FC4}.r3{background:#2D6A4F}
 .fcAdded{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:700}
-.fcAdded button{border:0;background:var(--blue);color:#fff;border-radius:999px;min-height:40px;padding:0 14px;font-weight:700}
+.fcAdded button{border:0;background:var(--blue);color:var(--onAcc);border-radius:999px;min-height:40px;padding:0 14px;font-weight:700}
 /* motion: one family of easings, all off under reduced motion */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
@@ -329,11 +331,23 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .rate:not([hidden]){animation:rise .25s ease both}.rate[hidden]{display:none}
 .swipeHint{text-align:center;font-size:0.8125rem;font-weight:600;color:var(--muted);margin:10px 0 0}
 .fcHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.addBtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:0.9375rem;flex:none}
+.addBtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--blue);color:var(--onAcc);font-weight:700;font-size:0.9375rem;flex:none}
 .addBtn svg{width:18px;height:18px}
 .addForm .chips{margin:10px 0 0;padding:0;flex-wrap:wrap;overflow:visible}
+.addHd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.addHd h3{margin:0}
+.addForm .seg{background:var(--bg)}.impSeg{display:flex;flex-wrap:wrap;margin-top:2px}.impSeg button{padding:0 12px}
+.fld textarea{width:100%;min-height:140px;border:1.5px solid var(--lineCtl);border-radius:12px;padding:10px 12px;font:1rem/1.5 Montserrat,system-ui,sans-serif;background:light-dark(#F8F8F9,#2a2a2e);color:var(--ink);resize:vertical;tab-size:4}
+.fld textarea:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:transparent}
+.impCols{margin:8px 0 0;font-size:0.875rem;color:var(--muted)}.impCols b{color:var(--ink)}
+.impLab{display:block;font-weight:700;font-size:0.875rem;margin:14px 0 6px}
+.impSum{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:0.9375rem}.impSum span{font-size:0.8125rem;color:var(--muted)}
+.impList{list-style:none;margin:8px 0 0;padding:0;max-height:240px;overflow:auto;border-radius:12px;background:var(--bg)}
+.impList li{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px;font-size:0.9375rem;border-top:1px solid var(--line)}.impList li:first-child{border-top:0}
+.impList span{color:var(--muted)}
+#impGo[aria-disabled=true]{opacity:.45}
+.impCustom{display:block;width:100%;max-width:220px;min-height:44px;margin-top:8px;border:1.5px solid var(--lineCtl);border-radius:12px;padding:0 12px;font:1rem Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}.impCustom[hidden]{display:none}.impCustom:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:transparent}
 .fld{display:block}.fld span{display:block;font-weight:700;font-size:0.875rem;margin:12px 0 5px}
-.fld input{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:1rem Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.fld input{width:100%;min-height:48px;border:1.5px solid var(--lineCtl);border-radius:12px;padding:0 12px;font:1rem Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 .fld input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:transparent}
 .formErr{color:var(--red);font-weight:700;font-size:0.875rem;margin:10px 0 0;min-height:1px}
 .del{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--muted);display:grid;place-content:center}
@@ -345,7 +359,7 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .toast button{border:0;background:none;color:#FFD206;font-weight:700;font-size:0.9375rem;min-height:40px;padding:0 8px;text-decoration:underline}
 .iconBtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--tBlue);color:var(--blue);display:grid;place-content:center}.iconBtn svg{width:20px;height:20px}
 .fcHead .tools{display:flex;gap:8px;align-items:center}
-.listenBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;font-size:0.875rem}
+.listenBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--lineCtl);background:var(--bg);color:var(--ink);font-weight:700;font-size:0.875rem}
 .listenBtn svg{width:18px;height:18px;color:var(--blue)}.listenBtn[hidden]{display:none}
 .listenRow{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
 .item .listenBtn{min-height:36px;margin-left:8px;vertical-align:middle;padding:0 10px}
@@ -358,6 +372,7 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .fxFix{font-family:Anton,Impact,sans-serif;font-size:1.875rem;line-height:1.15;color:var(--green);margin-top:2px}
 .fxIpa{font-size:1.0625rem;color:var(--muted);margin-top:4px}.fxWhy{margin:4px 0 0;font-size:1rem;line-height:1.5}
 .fx .listenRow{margin-top:10px}
+#seeHist{font-weight:500;margin-top:6px}
 .linkBtn{border:0;background:none;color:var(--blue);font-weight:700;font-size:0.875rem;min-height:40px;padding:0;text-decoration:underline;display:inline-flex;align-items:center;gap:6px}
 .linkBtn svg{width:16px;height:16px}
 .sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}
@@ -366,11 +381,11 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .panel{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .28s cubic-bezier(.2,.8,.2,1) both}
 .panelHead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;padding-top:12px;touch-action:none}
 .panelHead:before{content:"";position:absolute;top:-8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--line)}
-.dictForm{display:flex;gap:8px;margin-top:12px}.dictForm input{flex:1;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:1rem Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.dictForm{display:flex;gap:8px;margin-top:12px}.dictForm input{flex:1;min-height:48px;border:1.5px solid var(--lineCtl);border-radius:12px;padding:0 12px;font:1rem Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 .dictForm input:focus{outline:3px solid var(--blue);outline-offset:1px;border-color:transparent}
 .dWord{letter-spacing:-.01em;font-family:Anton,Impact,sans-serif;font-size:2.25rem;line-height:1.05;margin:18px 0 2px}
 .dIpa{font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-size:1rem}
-.dPos{display:inline-block;margin-top:16px;font-weight:700;font-size:0.8125rem;color:#fff;background:var(--blue);border-radius:6px;padding:2px 8px}
+.dPos{display:inline-block;margin-top:16px;font-weight:700;font-size:0.8125rem;color:var(--onAcc);background:var(--blue);border-radius:6px;padding:2px 8px}
 .dDef{margin:8px 0 0}.dDef i{display:block;color:var(--muted);margin-top:2px}
 .dMsg{margin-top:18px;font-weight:600}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
@@ -404,8 +419,8 @@ body.locked .nav button{opacity:.4}
 .miniStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .miniStats div{background:var(--bg);border-radius:12px;padding:8px;text-align:center}.miniStats b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.375rem}.miniStats span{font-size:0.75rem;color:var(--muted);font-weight:600}
 .codeRow{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}.codeRow .code{font-family:Anton,Impact,sans-serif;font-size:1.25rem;letter-spacing:.04em;flex:1}
-.pillBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:0.875rem;color:var(--ink)}
-.pillBtn.blue{background:var(--blue);border-color:var(--blue);color:#fff}.pillBtn.soft{background:var(--tRed);border-color:transparent;color:var(--red)}
+.pillBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--lineCtl);background:var(--card);font-weight:700;font-size:0.875rem;color:var(--ink)}
+.pillBtn.blue{background:var(--blue);border-color:var(--blue);color:var(--onAcc)}.pillBtn.soft{background:var(--tRed);border-color:transparent;color:var(--red)}
 .pillBtn:disabled{opacity:.5;cursor:default}
 .plist{list-style:none;margin:8px 0 0;padding:0}
 .plist li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.plist li:last-child{border-bottom:0}
@@ -417,12 +432,12 @@ body.locked .nav button{opacity:.4}
 .fire{display:inline-flex;align-items:center;gap:3px;font-weight:700;color:var(--orange)}
 .feed li{align-items:flex-start}.feed p{margin:0}.feed .when{color:var(--muted);font-size:0.75rem;font-weight:600}
 .reacts{display:flex;gap:6px;margin-top:6px}
-.reacts button{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:0.875rem;font-weight:700;color:var(--ink)}
+.reacts button{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--lineCtl);background:var(--card);font-size:0.875rem;font-weight:700;color:var(--ink)}
 .reacts button[aria-pressed=true]{background:var(--tBlue);border-color:var(--blue);color:var(--blue)}
 .cheerIn{background:var(--tYel);border-radius:14px;padding:10px 12px;margin-top:8px;display:flex;gap:10px;align-items:center}
 .cheerIn p{margin:0;flex:1}.cheerIn small{display:block;color:var(--muted);font-weight:600}
 .tpl{display:grid;gap:8px;margin-top:8px}
-.tpl button{text-align:left;min-height:52px;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:1rem;font-weight:600;color:var(--ink)}
+.tpl button{text-align:left;min-height:52px;padding:10px 16px;border-radius:16px;border:1px solid var(--lineCtl);background:var(--card);font-size:1rem;font-weight:600;color:var(--ink)}
 .tpl button:active{transform:scale(.98)}
 .flash,.listenBtn,.iconBtn,.addBtn,.pillBtn,.reacts button,.linkBtn,.del,.calHd button,.colors button,.toast button,.fcAdded button,.plist .who.tap,.cal button{transition:scale .14s ease,background-color .2s,color .2s}
 /* press feedback: set by script the moment a finger lands (iPhone Safari skips :active), eased back on release */
@@ -440,14 +455,14 @@ body.locked .nav button{opacity:.4}
 .lgLadder{display:flex;justify-content:space-between;align-items:flex-end;padding:14px 6px 2px}
 .lgLadder span{display:flex}.lgLadder span.cur{filter:drop-shadow(0 3px 6px rgba(0,0,0,.18))}
 .boardSeg{display:flex;width:100%;margin-top:14px;background:var(--card)}.boardSeg button{flex:1;min-height:44px;font-size:0.9375rem}
-.boardSeg button[aria-selected=true]{background:var(--red);color:#fff}
-.segDot{font-style:normal;display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:0.6875rem;margin-left:4px}
-.boardSeg button[aria-selected=true] .segDot{background:#fff;color:var(--red)}
+.boardSeg button[aria-selected=true]{background:var(--red);color:var(--onAcc)}
+.segDot{font-style:normal;display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--red);color:var(--onAcc);font-size:0.6875rem;margin-left:4px}
+.boardSeg button[aria-selected=true] .segDot{background:var(--onAcc);color:var(--red)}
 .rankHead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.rankHead .linkBtn{min-height:36px}
 .lgList{counter-reset:none}
 .lgList .who b{font-weight:700}.frTag{display:inline-block;font-size:0.6875rem;font-weight:700;color:var(--blue);background:var(--tBlue);border-radius:999px;padding:1px 7px;vertical-align:2px;margin-left:4px}
 .pts{font-weight:700;font-size:0.9375rem;white-space:nowrap}
-.rk.m1{color:#C99A00}.rk.m2{color:#8d96a3}.rk.m3{color:#B5651D}
+.rk.m1,.rk.m2,.rk.m3{width:26px;height:26px;border-radius:50%;display:grid;place-content:center;flex:none}.rk.m1{background:#C99A00;color:#111}.rk.m2{background:#A7B0BC;color:#111}.rk.m3{background:#9A5418;color:#fff}
 .lgList li.inUp .pts{color:var(--green)}.lgList li.inDn .pts{color:var(--red)}
 .lgList li.zone{border:0;padding:6px 0;justify-content:center;font-size:0.75rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .lgList li.zone span{display:flex;align-items:center;gap:8px;width:100%}.lgList li.zone span:before,.lgList li.zone span:after{content:"";flex:1;height:2px;border-radius:1px;background:currentColor;opacity:.35}
@@ -491,7 +506,7 @@ body.locked .nav button{opacity:.4}
         <h2 class="sm" data-i="ideas"></h2>
         <ul class="qs" id="topicQs"></ul>
         <div class="rules">
-          <span class="chip c-g" data-i="ruleMin"></span><span class="chip c-r" data-i="ruleMax"></span><span class="chip c-y" data-i="ruleOne"></span>
+          <span class="chip c-r" id="ruleMax"></span><span class="chip c-y" data-i="ruleOne"></span>
         </div>
       </div>
       <div id="doneBox"></div>
@@ -516,7 +531,7 @@ body.locked .nav button{opacity:.4}
           <circle id="ringFill" cx="60" cy="60" r="52" fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
           <line x1="60" y1="3" x2="60" y2="17" stroke="var(--ink)" stroke-width="2" transform="rotate(120 60 60)"/>
         </svg>
-        <div class="t"><b id="recTime">0:00</b><span data-i="of3"></span></div>
+        <div class="t"><b id="recTime">0:00</b><span id="of3"></span></div>
       </div>
       <div class="levels" id="levels" aria-hidden="true"></div>
       <p class="status" id="recStatus" aria-live="polite"></p>
@@ -550,6 +565,14 @@ body.locked .nav button{opacity:.4}
       <div class="card setRow">
         <div><h3 class="lab2" data-i="setLang"></h3><p class="note" data-i="setLangD"></p></div>
         <div class="seg" role="group" aria-label="Idioma / Language"><button id="lgEs" aria-pressed="false">ES</button><button id="lgEn" aria-pressed="true">EN</button></div>
+      </div>
+      <div class="card setRow">
+        <div><h3 class="lab2" id="setMaxT" data-i="setMax"></h3><p class="note" data-i="setMaxD"></p></div>
+        <div class="seg" role="group" aria-labelledby="setMaxT" id="maxSeg"><button data-m="1"></button><button data-m="2"></button><button data-m="3"></button></div>
+      </div>
+      <div class="card setRow">
+        <div><h3 class="lab2" id="setDarkT" data-i="setDark"></h3><p class="note" data-i="setDarkD"></p></div>
+        <div class="seg" role="group" aria-labelledby="setDarkT" id="darkSeg"><button data-th="auto" data-i="thAuto"></button><button data-th="dark" data-i="thOn"></button><button data-th="light" data-i="thOff"></button></div>
       </div>
       <div class="card setRow">
         <div><h3 class="lab2" data-i="setNew"></h3><p class="note" data-i="setNewD"></p></div>
@@ -591,9 +614,9 @@ body.locked .nav button{opacity:.4}
 {
 /* ---------- copy ---------- */
 const T={
-es:{todayChallenge:"Reto del día",ideas:"Ideas para tu respuesta",ruleMin:"Mínimo 1:00",ruleMax:"Máximo 3:00",ruleOne:"3 intentos al día",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Mejor de hoy",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Has usado tus 3 intentos de hoy. Vuelve mañana con un tema nuevo.",againN:"Otro intento ({n} restantes)",
+es:{missed:"Día perdido",setDark:"Modo oscuro",setDarkD:"Auto sigue el ajuste de tu móvil.",thAuto:"Auto",thOn:"Sí",thOff:"No",todayChallenge:"Reto del día",ideas:"Ideas para tu respuesta",ruleMax:"Máx. {m} min",setMax:"Duración máxima",setMaxD:"Cuánto puede durar cada respuesta. Empieza con 1 minuto y sube cuando te sientas cómodo.",minU:"{m} min",ruleOne:"3 intentos",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Mejor de hoy",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Has usado tus 3 intentos de hoy. Vuelve mañana con un tema nuevo.",againN:"Otro intento ({n} restantes)",
 record:"Grabar mi respuesta",upload:"Subir un audio",uploadVid:"Subir un vídeo",extracting:"Sacando el audio de tu vídeo...",badVideo:"No pude sacar el audio de ese vídeo. Prueba con un MP4 o MOV.",fromVideo:"Audio extraído de tu vídeo",demoNote:"Prototipo: la grabación es real, el análisis es un ejemplo simulado.",
-speakNow:"Habla ahora",of3:"de 3:00",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Sigue, llega al minuto",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
+speakNow:"Habla ahora",of3:"de {t}",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Sigue, llega a 0:30",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
 analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando errores y palabras clave",s3:"Midiendo fluidez y muletillas",s4:"Preparando tu foco para mañana",
 navToday:"Hoy",navRec:"Termina o cancela la grabación primero.",navAna:"Un momento: tu análisis está casi listo.",navProg:"Progreso",navCards:"Tarjetas",navSet:"Ajustes",
 setT:"Ajustes",setLang:"Idioma de la app",setLangD:"Botones, instrucciones y feedback.",setNew:"Tarjetas nuevas al día",setNewD:"Cuántas tarjetas nuevas entran en tu repaso cada día.",setReset:"Reiniciar demo",setResetD:"Borra tu historial, intentos y tarjetas, como el primer día.",proto:"prototipo",
@@ -612,7 +635,7 @@ notFound:"No hay ningún estudiante con ese código o usuario.",already:"{n} ya 
 streakL:"Racha",weekL:"Esta semana",bestL:"Mejor nota",hidden:"Oculta",removeF:"Quitar amigo/a",block:"Bloquear",removed:"{n} ya no es tu amigo/a",blocked:"{n} bloqueado/a: no podrá enviarte ánimos",
 profT:"Tu perfil",nameL:"Nombre",userL:"Usuario",colorL:"Color",save:"Guardar",saved:"Perfil guardado",nameReq:"Escribe tu nombre y un usuario.",
 setPriv:"Mostrar mis notas a mis amigos",setPrivD:"Tus amigos siempre ven tu racha y tus días practicados. Las notas, solo si lo activas.",on:"Sí",off:"No",
-frSample:"Amigos de ejemplo (prototipo). En la app real serán tus compañeros.",lvlA:"Nivel B1",lvlB:"Nivel B2",lvlC:"Nivel C1",tapWord:"Toca una palabra o frase marcada para ver la corrección.",download:"Descargar",dlFormat:"Este formato no se puede descargar aquí. Prueba desde tu enlace del iPhone.",dlNo:"No se pudo descargar aquí. Prueba desde tu enlace del iPhone.",attemptFile:"intento",keepRule:"Guardamos tu mejor intento de cada día durante 7 días. Los demás intentos se borran al día siguiente.",why:"Por qué",fixT:"La corrección",noSound:"¿No suena? Quita el modo silencio del iPhone y sube el volumen.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",select:"Seleccionar",cdT:"Detalles de la tarjeta",back:"Volver",practiceOne:"Practicar esta",mastery:"Dominio",rev0:"Aún sin repasar",rev1:"Repasada 1 vez",revN:"Repasada {n} veces",origin:"De dónde viene",fromCh:"De tu reto del {d}",byYou:"Añadida por ti el {d}",example:"Ejemplo",stgT:"Cómo de bien te las sabes",stages:["Nuevas","Aprendiendo","Familiares","Dominadas"],stgNote:"Suben de etapa cada vez que las aciertas. Dominadas = en tu memoria a largo plazo (3 semanas o más entre repasos). Toca una etapa para ver sus tarjetas.",upN:"{n} tarjetas subieron de etapa",upOne:"1 tarjeta subió de etapa",selN:"{n} seleccionadas",selOne:"1 seleccionada",selAll:"Todas",selNone:"Ninguna",selRev:"Repasar ({n})",selDel:"Borrar ({n})",delMany:"{n} tarjetas borradas",fcAdd:"Añadir tarjeta",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
+frSample:"Amigos de ejemplo (prototipo). En la app real serán tus compañeros.",lvlA:"Nivel B1",lvlB:"Nivel B2",lvlC:"Nivel C1",tapWord:"Toca una palabra o frase marcada para ver la corrección.",download:"Descargar",dlFormat:"Este formato no se puede descargar aquí. Prueba desde tu enlace del iPhone.",dlNo:"No se pudo descargar aquí. Prueba desde tu enlace del iPhone.",attemptFile:"intento",keepRule:"Guardamos tu mejor intento de cada día durante 7 días. Los demás intentos se borran al día siguiente.",why:"Por qué",fixT:"La corrección",noSound:"¿No suena? Quita el modo silencio del iPhone y sube el volumen.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",select:"Seleccionar",cdT:"Detalles de la tarjeta",back:"Volver",practiceOne:"Practicar esta",mastery:"Dominio",rev0:"Aún sin repasar",rev1:"Repasada 1 vez",revN:"Repasada {n} veces",origin:"De dónde viene",fromCh:"De tu reto del {d}",byYou:"Añadida por ti el {d}",example:"Ejemplo",stgT:"Cómo de bien te las sabes",stages:["Nuevas","Aprendiendo","Familiares","Dominadas"],stgNote:"Suben de etapa cada vez que las aciertas. Dominadas = en tu memoria a largo plazo (3 semanas o más entre repasos). Toca una etapa para ver sus tarjetas.",upN:"{n} tarjetas subieron de etapa",upOne:"1 tarjeta subió de etapa",selN:"{n} seleccionadas",selOne:"1 seleccionada",selAll:"Todas",selNone:"Ninguna",selRev:"Repasar ({n})",selDel:"Borrar ({n})",delMany:"{n} tarjetas borradas",fcAdd:"Añadir tarjetas",modeOne:"Una tarjeta",modeImp:"Importar",impT:"Importar tarjetas",impHelp:"Pega tu lista: una tarjeta por línea, la palabra y su significado separados.",impPh:"break the ice - romper el hielo\nget the hang of it - pillarle el truco",impBetween:"Entre palabra y significado",impRows:"Entre tarjetas",sepCustom:"Otro",customPh:"Escribe el símbolo",sepComma:"Coma ( , )",sepDash:"Guion ( - )",sepColon:"Dos puntos ( : )",rowNl:"Nueva línea",rowSemi:"Punto y coma ( ; )",impReady:"{n} tarjetas listas",impReady1:"1 tarjeta lista",impSkip:"{n} omitidas (sin significado o repetidas)",impGo:"Importar {n} tarjetas",impGo1:"Importar 1 tarjeta",impNone:"Pega al menos una línea con palabra y significado.",impDone:"{n} tarjetas añadidas",impDone1:"1 tarjeta añadida",impAs:"Tipo de tarjeta",impPrev:"Vista previa",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
 score:"Atomic Score",lv:["En construcción","Buen ritmo","Fluido","Natural"],yourAudio:"Tu audio",
 st:["Duración","Palabras/min","Muletillas","Pausas largas"],dimsT:"Tus 5 áreas",
 dims:{flu:"Fluidez",gra:"Gramática",pro:"Pronunciación",nat:"Naturalidad",con:"Confianza"},
@@ -620,14 +643,14 @@ tabs:["Transcripción","Errores (X)","Pronunciación (P)","Bien dicho","Más nat
 lgX:"Error",lgP:"Palabra de enfoque",lgO:"Lo clavaste",said:"Dijiste",natural:"Forma natural",sounds:"Cómo suena",
 nextT:"Tu foco para mañana",again:"Repetir el reto",back:"Volver a hoy",sample:"Transcripción y feedback de ejemplo (prototipo).",
 doneT:"Reto de hoy completado",seeRes:"Ver mi análisis",
-noMic:"El micrófono no está disponible aquí (por ejemplo, dentro de claude.ai). Sube un audio de 1 a 3 minutos.",
-tooShort:"Tu audio dura {d}. Necesitas al menos 1:00. ¡Vuelve a intentarlo!",tooLong:"Tu audio dura {d}. El máximo es 3:00. Recórtalo o grábalo de nuevo.",badFile:"No pude leer ese archivo. Prueba con un MP3, M4A o WAV.",
-progT:"Tu progreso",streak:"Racha",best:"Mejor score",avg:"Media",thisWeek:"Esta semana",calN:"{n} retos este mes",calOne:"1 reto este mes",calPrev:"Mes anterior",calNext:"Mes siguiente",last:"Últimos retos",
+noMic:"El micrófono no está disponible aquí (por ejemplo, dentro de claude.ai). Sube un audio de hasta {m} min.",
+tooShort:"Tu audio dura {d}. Necesitas al menos 0:30. ¡Vuelve a intentarlo!",tooLong:"Tu audio dura {d}. El máximo es {t}. Recórtalo o grábalo de nuevo.",badFile:"No pude leer ese archivo. Prueba con un MP3, M4A o WAV.",
+progT:"Tu progreso",streak:"Racha",best:"Mejor score",avg:"Media",thisWeek:"Esta semana",calN:"{n} retos este mes",calOne:"1 reto este mes",calPrev:"Mes anterior",calNext:"Mes siguiente",last:"Últimos retos",seeHist:"Ver historial ({n})",histT:"Historial",
 days:["L","M","X","J","V","S","D"],sampleHist:"Historial de ejemplo para el prototipo.",reset:"Empezar de cero",restart:"Reiniciar demo (como el primer día)",restartNow:"Reiniciar ahora",empty:"Aún no hay retos. ¡Haz el de hoy!",
 fillerTop:"más usada"},
-en:{todayChallenge:"Today's challenge",ideas:"Ideas for your answer",ruleMin:"Minimum 1:00",ruleMax:"Maximum 3:00",ruleOne:"3 attempts a day",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Best today",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've used your 3 attempts today. Come back tomorrow for a new topic.",againN:"Try again ({n} left)",
+en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each answer can be. Start with 1 minute and go up when you feel ready.",minU:"{m} min",ruleOne:"3 attempts",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Best today",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've used your 3 attempts today. Come back tomorrow for a new topic.",againN:"Try again ({n} left)",
 record:"Record my answer",upload:"Upload an audio",uploadVid:"Upload a video",extracting:"Pulling the audio out of your video...",badVideo:"I couldn't get the audio out of that video. Try an MP4 or MOV.",fromVideo:"Audio extracted from your video",demoNote:"Prototype: recording is real, the analysis is a simulated sample.",
-speakNow:"Speak now",of3:"of 3:00",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Keep going, reach one minute",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
+speakNow:"Speak now",of3:"of {t}",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Keep going, reach 0:30",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
 analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mistakes and focus words",s3:"Measuring fluency and fillers",s4:"Preparing tomorrow's focus",
 navToday:"Today",navRec:"Finish or cancel your recording first.",navAna:"One moment: your analysis is almost ready.",navProg:"Progress",navCards:"Cards",navSet:"Settings",
 setT:"Settings",setLang:"App language",setLangD:"Buttons, instructions and feedback.",setNew:"New cards per day",setNewD:"How many new cards join your review each day.",setReset:"Restart demo",setResetD:"Clears your history, attempts and cards, like day one.",proto:"prototype",
@@ -646,7 +669,7 @@ notFound:"No student with that code or username.",already:"{n} is already on you
 streakL:"Streak",weekL:"This week",bestL:"Best score",hidden:"Hidden",removeF:"Remove friend",block:"Block",removed:"{n} is no longer your friend",blocked:"{n} is blocked and can't send you cheers",
 profT:"Your profile",nameL:"Name",userL:"Username",colorL:"Colour",save:"Save",saved:"Profile saved",nameReq:"Add your name and a username.",
 setPriv:"Show my scores to friends",setPrivD:"Friends always see your streak and days practised. Scores only if this is on.",on:"On",off:"Off",
-frSample:"Sample friends (prototype). In the real app these will be your classmates.",lvlA:"Level B1",lvlB:"Level B2",lvlC:"Level C1",tapWord:"Tap a highlighted word or phrase to see the fix.",download:"Download",dlFormat:"This format can't be downloaded here. Try your iPhone link.",dlNo:"Couldn't download here. Try your iPhone link.",attemptFile:"attempt",keepRule:"We keep your best attempt of each day for 7 days. Your other attempts are deleted after 1 day.",why:"Why",fixT:"The fix",noSound:"No sound? Turn off silent mode on your iPhone and turn the volume up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",select:"Select",cdT:"Card details",back:"Back",practiceOne:"Practise this one",mastery:"Mastery",rev0:"Not reviewed yet",rev1:"Reviewed once",revN:"Reviewed {n} times",origin:"Where it came from",fromCh:"From your challenge on {d}",byYou:"Added by you on {d}",example:"Example",stgT:"How well you know them",stages:["New","Learning","Familiar","Mastered"],stgNote:"Cards move up a stage each time you get them right. Mastered = in your long-term memory (3+ weeks between reviews). Tap a stage to see its cards.",upN:"{n} cards moved up a stage",upOne:"1 card moved up a stage",selN:"{n} selected",selOne:"1 selected",selAll:"Select all",selNone:"Deselect all",selRev:"Review ({n})",selDel:"Delete ({n})",delMany:"{n} cards deleted",fcAdd:"Add card",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
+frSample:"Sample friends (prototype). In the real app these will be your classmates.",lvlA:"Level B1",lvlB:"Level B2",lvlC:"Level C1",tapWord:"Tap a highlighted word or phrase to see the fix.",download:"Download",dlFormat:"This format can't be downloaded here. Try your iPhone link.",dlNo:"Couldn't download here. Try your iPhone link.",attemptFile:"attempt",keepRule:"We keep your best attempt of each day for 7 days. Your other attempts are deleted after 1 day.",why:"Why",fixT:"The fix",noSound:"No sound? Turn off silent mode on your iPhone and turn the volume up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",select:"Select",cdT:"Card details",back:"Back",practiceOne:"Practise this one",mastery:"Mastery",rev0:"Not reviewed yet",rev1:"Reviewed once",revN:"Reviewed {n} times",origin:"Where it came from",fromCh:"From your challenge on {d}",byYou:"Added by you on {d}",example:"Example",stgT:"How well you know them",stages:["New","Learning","Familiar","Mastered"],stgNote:"Cards move up a stage each time you get them right. Mastered = in your long-term memory (3+ weeks between reviews). Tap a stage to see its cards.",upN:"{n} cards moved up a stage",upOne:"1 card moved up a stage",selN:"{n} selected",selOne:"1 selected",selAll:"Select all",selNone:"Deselect all",selRev:"Review ({n})",selDel:"Delete ({n})",delMany:"{n} cards deleted",fcAdd:"Add cards",modeOne:"One card",modeImp:"Import",impT:"Import cards",impHelp:"Paste your list: one card per line, the word and its meaning separated.",impPh:"break the ice - start a conversation\nget the hang of it - learn how to do it",impBetween:"Between word and meaning",impRows:"Between cards",sepCustom:"Custom",customPh:"Type the symbol",sepComma:"Comma ( , )",sepDash:"Dash ( - )",sepColon:"Colon ( : )",rowNl:"New line",rowSemi:"Semicolon ( ; )",impReady:"{n} cards ready",impReady1:"1 card ready",impSkip:"{n} skipped (no meaning or already there)",impGo:"Import {n} cards",impGo1:"Import 1 card",impNone:"Paste at least one line with a word and its meaning.",impDone:"{n} cards added",impDone1:"1 card added",impAs:"Card type",impPrev:"Preview",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
 score:"Atomic Score",lv:["Building up","Good rhythm","Fluent","Natural"],yourAudio:"Your audio",
 st:["Duration","Words/min","Fillers","Long pauses"],dimsT:"Your 5 areas",
 dims:{flu:"Fluency",gra:"Grammar",pro:"Pronunciation",nat:"Naturalness",con:"Confidence"},
@@ -654,9 +677,9 @@ tabs:["Transcript","Mistakes (X)","Pronunciation (P)","Well said","More natural"
 lgX:"Mistake",lgP:"Focus word",lgO:"You nailed it",said:"You said",natural:"Natural form",sounds:"How it sounds",
 nextT:"Your focus for tomorrow",again:"Try again",back:"Back to today",sample:"Sample transcript and feedback (prototype).",
 doneT:"Today's challenge done",seeRes:"See my analysis",
-noMic:"The microphone isn't available here (for example inside claude.ai). Upload a 1 to 3 minute audio instead.",
-tooShort:"Your audio is {d} long. You need at least 1:00. Try again!",tooLong:"Your audio is {d} long. The maximum is 3:00. Trim it or record again.",badFile:"I couldn't read that file. Try an MP3, M4A or WAV.",
-progT:"Your progress",streak:"Streak",best:"Best score",avg:"Average",thisWeek:"This week",calN:"{n} challenges this month",calOne:"1 challenge this month",calPrev:"Previous month",calNext:"Next month",last:"Recent challenges",
+noMic:"The microphone isn't available here (for example inside claude.ai). Upload an audio of up to {m} min instead.",
+tooShort:"Your audio is {d} long. You need at least 0:30. Try again!",tooLong:"Your audio is {d} long. The maximum is {t}. Trim it or record again.",badFile:"I couldn't read that file. Try an MP3, M4A or WAV.",
+progT:"Your progress",streak:"Streak",best:"Best score",avg:"Average",thisWeek:"This week",calN:"{n} challenges this month",calOne:"1 challenge this month",calPrev:"Previous month",calNext:"Next month",last:"Recent challenges",seeHist:"See history ({n})",histT:"History",
 days:["M","T","W","T","F","S","S"],sampleHist:"Sample history for the prototype.",reset:"Start from scratch",restart:"Restart demo (like day one)",restartNow:"Restart now",empty:"No challenges yet. Do today's!",
 fillerTop:"most used"}};
 
@@ -770,9 +793,21 @@ const saveHist=()=>store.set("asc.hist",hist);
 function streak(){const set=new Set(hist.items.map(x=>x.d));let n=0,d=set.has(todayKey)?today:addDays(today,-1);while(set.has(ymd(d))){n++;d=addDays(d,-1)}return n}
 
 /* ---------- render: shell ---------- */
+/* dark mode: auto (follow the phone), on or off */
+let theme=store.get("asc.theme","auto");
+function syncTheme(){const r=document.documentElement;if(theme==="auto")delete r.dataset.asc;else r.dataset.asc=theme;
+  document.querySelectorAll("#darkSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===theme))}
+syncTheme();
+document.querySelectorAll("#darkSeg button").forEach(b=>b.onclick=()=>{theme=b.dataset.th;store.set("asc.theme",theme);syncTheme()});
+/* answer length: max set in Settings (1 to 3 min, starts at 1), fixed minimum of 30 s */
+let maxMin=store.get("asc.max",1);const MINS=30,MAXS=()=>maxMin*60;
+function syncMax(){const r=$("ruleMax");if(r)r.textContent=t("ruleMax").replace("{m}",maxMin);const o=$("of3");if(o)o.textContent=t("of3").replace("{t}",fmt(MAXS()));
+  document.querySelectorAll("#maxSeg button").forEach(b=>{b.textContent=t("minU").replace("{m}",b.dataset.m);b.setAttribute("aria-pressed",+b.dataset.m===maxMin)})}
+document.querySelectorAll("#maxSeg button").forEach(b=>b.onclick=()=>{maxMin=+b.dataset.m;store.set("asc.max",maxMin);syncMax()});
 function applyLang(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
+  syncMax();
   $("lgEs").setAttribute("aria-pressed",lang==="es");$("lgEn").setAttribute("aria-pressed",lang==="en");
   $("dateLbl").textContent=today.toLocaleDateString(lang==="es"?"es-ES":"en-GB",{weekday:"short",day:"numeric",month:"short"});
   $("topicTitle").textContent=topic[1];$("recTopic").textContent=topic[1];
@@ -799,14 +834,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selMode&&view==="ca
 function show(v){view=v;if(v!=="cards")selBarOut();document.body.classList.add("onToday");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vRec","rec"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"]])$(id).hidden=k!==v;
   const tabOf={prog:"nProg",cards:"nCards",friends:"nFriends",set:"nSet"},cur=tabOf[v]||"nToday";
   for(const n of["nToday","nCards","nProg","nFriends","nSet"])$(n).setAttribute("aria-current",n===cur?"page":"false");
-  if(v==="prog"){calOff=0;calSel=null;renderProg()}if(v==="cards")renderCards();if(v==="friends")renderFriends();window.scrollTo(0,0)}
+  if(v==="prog"){calOff=0;calSel=null;histOpen=false;renderProg()}if(v==="cards")renderCards();if(v==="friends")renderFriends();window.scrollTo(0,0)}
 const MAX=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=()=>MAX-((todayItem()||{}).n||0);
 const leftTxt=n=>n===1?t("left1"):t("leftN").replace("{n}",n);
 const band=s=>s>=75?"var(--green)":s>=60?"var(--blue)":"var(--orange)";
-const DCOL={flu:"var(--blue)",gra:"var(--red)",pro:"var(--orange)",nat:"var(--green)",con:"#E0B400"};
+const DCOL={flu:"var(--blue)",gra:"var(--red)",pro:"var(--orange)",nat:"var(--green)",con:"var(--gold)"};
 function weekHTML(){
   const set=new Map(hist.items.map(x=>[x.d,x])),mon=addDays(today,-((today.getDay()+6)%7));
-  return t("days").map((n,i)=>{const d=ymd(addDays(mon,i)),x=set.get(d);return`<div>${n}<i class="${x?"y":""} ${d===todayKey?"td":""}"${x?` style="background:${band(x.s)}"`:""}>${x?x.s:""}</i></div>`}).join("");
+  return t("days").map((n,i)=>{const d=ymd(addDays(mon,i)),x=set.get(d);const miss=!x&&d<todayKey;
+    return`<div>${n}<i class="${x?"y":miss?"m":""} ${d===todayKey?"td":""}"${x?` style="background:${band(x.s)}"`:""}${miss?` aria-label="${esc(t("missed"))}"`:""}>${x?x.s:miss?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>':""}</i></div>`}).join("");
 }
 function renderDone(){
   const wh=weekHTML(),wt=$("weekToday");if(wt.dataset.h!==wh){wt.innerHTML=wh;wt.dataset.h=wh}
@@ -883,8 +919,8 @@ const LV=28;$("levels").innerHTML="<i></i>".repeat(LV);
 function err(msg){$("todayErr").innerHTML=`<div class="err" role="alert">${esc(msg)}</div>`}
 async function startRec(){
   $("todayErr").innerHTML="";if(leftToday()<=0){err(t("noLeft"));return}
-  if(!navigator.mediaDevices||!window.MediaRecorder){err(t("noMic"));return}
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){err(t("noMic"));return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){err(t("noMic").replace("{m}",maxMin));return}
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){err(t("noMic").replace("{m}",maxMin));return}
   chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   rec.onstop=()=>{const dur=(performance.now()-t0)/1000;cleanup();if(rec._cancel)return;
     const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});setAudio(URL.createObjectURL(blob),false,extOf(blob.type));analyse(dur)};
@@ -894,13 +930,13 @@ async function startRec(){
 function loop(){
   const s=(performance.now()-t0)/1000;
   $("recTime").textContent=fmt(s);
-  $("ringFill").style.strokeDashoffset=326.7*(1-Math.min(s,180)/180);
-  $("ringFill").style.stroke=s>=60?"var(--green)":"var(--blue)";
-  $("stopBtn").disabled=s<60;
-  if(s>=60&&!rec._min){rec._min=true;document.querySelector(".ring").classList.add("ok");confetti(60,.5,.4);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
-  $("recStatus").innerHTML='<span class="dot"></span>'+esc(s<60?t("keepGoing"):s<165?t("canFinish"):t("lastSec"));
+  $("ringFill").style.strokeDashoffset=326.7*(1-Math.min(s,MAXS())/MAXS());
+  $("ringFill").style.stroke=s>=MINS?"var(--green)":"var(--blue)";
+  $("stopBtn").disabled=s<MINS;
+  if(s>=MINS&&!rec._min){rec._min=true;document.querySelector(".ring").classList.add("ok");confetti(60,.5,.4);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+  $("recStatus").innerHTML='<span class="dot"></span>'+esc(s<MINS?t("keepGoing"):s<MAXS()-15?t("canFinish"):t("lastSec"));
   if(an){const d=new Uint8Array(an.frequencyBinCount);an.getByteFrequencyData(d);const bars=$("levels").children;for(let i=0;i<LV;i++){bars[i].style.height=(6+(d[i%d.length]/255)*42)+"px"}}
-  if(s>=180){rec.stop();return}
+  if(s>=MAXS()){rec.stop();return}
   raf=requestAnimationFrame(loop);
 }
 function cleanup(){cancelAnimationFrame(raf);stream&&stream.getTracks().forEach(x=>x.stop());actx&&actx.close().catch(()=>{});actx=null}
@@ -914,8 +950,8 @@ $("fileIn").onchange=e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;if(leftToday()<=0){err(t("noLeft"));return}$("todayErr").innerHTML="";
   const url=URL.createObjectURL(f),a=new Audio();a.preload="metadata";
   a.onloadedmetadata=()=>{let d=a.duration;if(!isFinite(d)){d=90}
-    if(d<58){err(t("tooShort").replace("{d}",fmt(d)));return}
-    if(d>185){err(t("tooLong").replace("{d}",fmt(d)));return}
+    if(d<MINS-2){err(t("tooShort").replace("{d}",fmt(d)));return}
+    if(d>MAXS()+5){err(t("tooLong").replace("{t}",fmt(MAXS())).replace("{d}",fmt(d)));return}
     setAudio(url,false,(/\.([a-z0-9]{2,4})$/i.exec(f.name)||[,extOf(f.type)])[1].toLowerCase());analyse(d)};
   a.onerror=()=>err(t("badFile"));a.src=url;
 };
@@ -953,14 +989,14 @@ $("vidIn").onchange=async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;if(leftToday()<=0){err(t("noLeft"));return}
   const url=URL.createObjectURL(f),pre=await vidDuration(url);URL.revokeObjectURL(url);
   /* check length before the heavy decode, so a 20 minute video fails fast */
-  if(pre!=null&&pre<58){err(t("tooShort").replace("{d}",fmt(pre)));return}
-  if(pre!=null&&pre>185){err(t("tooLong").replace("{d}",fmt(pre)));return}
+  if(pre!=null&&pre<MINS-2){err(t("tooShort").replace("{d}",fmt(pre)));return}
+  if(pre!=null&&pre>MAXS()+5){err(t("tooLong").replace("{t}",fmt(MAXS())).replace("{d}",fmt(pre)));return}
   $("todayErr").innerHTML=`<div class="info" role="status"><i></i>${esc(t("extracting"))}</div>`;$("vToday").classList.add("busy");
   try{
     const{blob,dur}=await extractAudio(f);
     $("vToday").classList.remove("busy");$("todayErr").innerHTML="";
-    if(dur<58){err(t("tooShort").replace("{d}",fmt(dur)));return}
-    if(dur>185){err(t("tooLong").replace("{d}",fmt(dur)));return}
+    if(dur<MINS-2){err(t("tooShort").replace("{d}",fmt(dur)));return}
+    if(dur>MAXS()+5){err(t("tooLong").replace("{t}",fmt(MAXS())).replace("{d}",fmt(dur)));return}
     setAudio(URL.createObjectURL(blob),true);analyse(dur);
   }catch(x){$("vToday").classList.remove("busy");err(t("badVideo"))}
 };
@@ -1038,8 +1074,14 @@ function renderResult(R){
 }
 
 /* ---------- progress ---------- */
+let histOpen=false,progY=0;
+const histLi=(x,loc)=>`<li><div><strong>${esc(TOPICS[x.t][1])}</strong><small>${esc(new Date(x.d+"T12:00").toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"}))} · ${fmt(x.dur)}</small></div><b>${x.s}</b></li>`;
 function renderProg(){
   const it=hist.items.slice().sort((a,b)=>a.d<b.d?1:-1);
+  if(histOpen){const loc=lang==="es"?"es-ES":"en-GB";
+    $("vProg").innerHTML=`<div class="cdTop"><button class="rbtn" id="histBack" aria-label="${esc(t("back"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>${esc(t("histT"))}</h2><span style="width:44px"></span></div>
+    <div class="card"><ul class="hist">${it.map(x=>histLi(x,loc)).join("")}</ul></div>`;
+    $("histBack").onclick=closeHist;return}
   const best=it.length?Math.max(...it.map(x=>x.s)):0,avg=it.length?Math.round(it.reduce((a,b)=>a+b.s,0)/it.length):0;
   const loc=lang==="es"?"es-ES":"en-GB";
   const trend=it.slice(0,10).reverse();
@@ -1051,11 +1093,14 @@ function renderProg(){
   </div>
   <div class="card"><h2 class="sm">${esc(t("thisWeek"))}</h2><div class="week">${weekHTML()}</div></div>
   ${trend.length?`<div class="card"><h2 class="sm">${esc(t("score"))}</h2><div class="trend">${trend.map(x=>`<div>${x.s}<i style="height:${Math.max(8,x.s)}%;background:${band(x.s)}"></i></div>`).join("")}</div></div>`:""}
-  <div class="card"><h2 class="sm">${esc(t("last"))}</h2>${it.length?`<ul class="hist stag">${it.map(x=>`<li><div><strong>${esc(TOPICS[x.t][1])}</strong><small>${esc(new Date(x.d+"T12:00").toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"}))} · ${fmt(x.dur)}</small></div><b>${x.s}</b></li>`).join("")}</ul>`:`<p class="note">${esc(t("empty"))}</p>`}
+  <div class="card"><h2 class="sm">${esc(t("last"))}</h2>${it.length?`<ul class="hist stag">${it.slice(0,3).map(x=>histLi(x,loc)).join("")}</ul>${it.length>3?`<button class="linkBtn" id="seeHist">${esc(t("seeHist").replace("{n}",it.length))}</button>`:""}`:`<p class="note">${esc(t("empty"))}</p>`}
   ${hist.sample?`<p class="note">${esc(t("sampleHist"))}</p>`:""}</div>
   <div class="card" id="calCard">${calHTML()}</div>`;
-  wireCal();
+  wireCal();const sh=$("seeHist");if(sh)sh.onclick=openHist;
 }
+function openHist(){progY=window.scrollY;histOpen=true;renderProg();window.scrollTo(0,0);slide("pushIn","vProg")}
+function closeHist(){if(!histOpen)return;histOpen=false;renderProg();window.scrollTo(0,progY);slide("popIn","vProg")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&histOpen&&view==="prog")closeHist()});
 
 let calOff=0,calSel=null;
 function calHTML(){
@@ -1127,11 +1172,20 @@ function faces(c){
   return{tag:'<span class="tag to">+</span>',f:`<span class="q">${esc(t("said"))}</span><div class="fbig">\u201c${esc(r[0])}\u201d</div><span class="q">${esc(t("fcQU"))}</span>`,
     b:`<span class="q">${esc(t("natural"))}</span><div class="fbig">${esc(r[1])}</div><p style="margin:6px 0 0">${esc(r[2+L])}</p>`};
 }
-let addOpen=false,addType="w",draft=[],autoVals={},toastTimer=0,editId=null,pausedStudy=null;
+let addMode="one",impText="",impSep="dash",impRow="nl",impSepC="",impRowC="",impSepAuto=true,addOpen=false,addType="w",draft=[],autoVals={},toastTimer=0,editId=null,pausedStudy=null;
 function toast(msg,undo){
   const el=$("toast");$("toastTxt").textContent=msg;const b=$("toastBtn");
   b.hidden=!undo;b.textContent=t("fcUndo");b.onclick=()=>{el.hidden=true;undo()};
   el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true},undo?5000:2200);
+}
+function importCards(){
+  const{ok}=impParse();if(!ok.length){$("formErr").textContent=t("impNone");return}
+  const ids=[];
+  for(const[a,b]of ok){const id=addType+":"+a.toLowerCase();ids.push(id);
+    const rr={x:[a,b,"",""],p:[a,b,"","",""],u:[a,b,"",""],w:[a,b,"",""]}[addType];
+    deck.push({id,k:addType,r:rr,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,custom:true})}
+  saveDeck();updBadge();addOpen=false;impText="";impSepAuto=true;impSep="dash";renderCards({quiet:true});
+  toast(ids.length===1?t("impDone1"):t("impDone").replace("{n}",ids.length),()=>{deck=deck.filter(c=>!ids.includes(c.id));saveDeck();updBadge();renderCards({quiet:true})});
 }
 function saveCustom(){
   const v=[0,1,2,3].map(i=>{const el=$("af"+i);return el?el.value.trim():""});
@@ -1150,10 +1204,42 @@ function saveCustom(){
   deck.push({id,k:addType,r:rr,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,custom:true});saveDeck();updBadge();
   addOpen=false;draft=[];autoVals={};renderCards({quiet:true});toast(t("fcSaved"));
 }
+/* import: split pasted text into cards, like Knowt's import */
+const SEPS={comma:",",dash:" - ",colon:":"},ROWS={nl:/\r?\n/,semi:/;/};
+function impParse(){
+  const seen=new Set(deck.map(c=>c.id)),ok=[];let bad=0;
+  const rows=impRow==="custom"?(impRowC?impText.split(impRowC):[impText]):impText.split(ROWS[impRow]);
+  for(const line of rows){const l=line.trim();if(!l)continue;
+    let a,b;const sp=impSep==="dash"?/\s+[-–—]\s+/:impSep==="custom"?impSepC:SEPS[impSep];
+    if(impSep==="custom"&&!sp){bad++;continue}
+    if(impSep==="dash"){const m=sp.exec(l);if(m){a=l.slice(0,m.index);b=l.slice(m.index+m[0].length)}}else{const i=l.indexOf(sp);if(i>=0){a=l.slice(0,i);b=l.slice(i+sp.length)}}
+    a=(a||"").trim();b=(b||"").trim();const id=addType+":"+a.toLowerCase();
+    if(!a||!b||seen.has(id)){bad++;continue}seen.add(id);ok.push([a,b])}
+  return{ok,bad};
+}
+function impGuess(txt){if(/\s[-–—]\s/.test(txt))return"dash";if(txt.includes(","))return"comma";if(txt.includes(":"))return"colon";return impSep}
+function impPrevHTML(){
+  const{ok,bad}=impParse(),n=ok.length;
+  return`<div class="impSum"><b>${esc(n===1?t("impReady1"):t("impReady").replace("{n}",n))}</b>${bad?`<span>${esc(t("impSkip").replace("{n}",bad))}</span>`:""}</div>
+  ${n?`<ol class="impList">${ok.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ol>`:""}`;
+}
+function segHTML(id,opts,cur){return`<div class="seg impSeg" role="group" id="${id}">${opts.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${cur===k}">${esc(t(l))}</button>`).join("")}</div>`}
 function formHTML(){
   const labels={x:"lx",p:"lp",u:"lu",w:"lw"}[addType];
-  return `<form class="card addForm" id="addForm" novalidate><h3 class="lab2">${esc(t(editId?"fcEditT":"fcAddT"))}</h3>
-    <div class="chips"${editId?" hidden":""}>${["w","x","p","u"].map(k=>`<button type="button" data-t="${k}" aria-pressed="${addType===k}">${esc(t("fcTypes")[{x:0,p:1,u:2,w:3}[k]])}</button>`).join("")}</div>
+  const modeSw=editId?"":`<div class="seg modeSeg" role="group" id="modeSeg">${[["one","modeOne"],["imp","modeImp"]].map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${addMode===k}">${esc(t(l))}</button>`).join("")}</div>`;
+  const typeChips=`<div class="chips"${editId?" hidden":""}>${["w","x","p","u"].map(k=>`<button type="button" data-t="${k}" aria-pressed="${addType===k}">${esc(t("fcTypes")[{x:0,p:1,u:2,w:3}[k]])}</button>`).join("")}</div>`;
+  if(addMode==="imp"&&!editId){const n=impParse().ok.length,lb=t(labels);
+    return `<form class="card addForm" id="addForm" novalidate><div class="addHd"><h3 class="lab2">${esc(t("impT"))}</h3>${modeSw}</div>
+    ${typeChips}
+    <label class="fld"><span>${esc(t("impHelp"))}</span><textarea id="impTx" rows="6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("impPh"))}">${esc(impText)}</textarea></label>
+    <p class="impCols"><b>${esc(lb[0])}</b> → <b>${esc(lb[1])}</b></p>
+    <span class="impLab">${esc(t("impBetween"))}</span>${segHTML("impSepSeg",[["dash","sepDash"],["comma","sepComma"],["colon","sepColon"],["custom","sepCustom"]],impSep)}<input class="impCustom" id="impSepC" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("customPh"))}" aria-label="${esc(t("impBetween"))}: ${esc(t("sepCustom"))}" value="${esc(impSepC)}"${impSep==="custom"?"":" hidden"}>
+    <span class="impLab">${esc(t("impRows"))}</span>${segHTML("impRowSeg",[["nl","rowNl"],["semi","rowSemi"],["custom","sepCustom"]],impRow)}<input class="impCustom" id="impRowC" maxlength="6" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(t("customPh"))}" aria-label="${esc(t("impRows"))}: ${esc(t("sepCustom"))}" value="${esc(impRowC)}"${impRow==="custom"?"":" hidden"}>
+    <span class="impLab">${esc(t("impPrev"))}</span><div id="impPrev" aria-live="polite">${impPrevHTML()}</div>
+    <p class="formErr" id="formErr" role="alert"></p>
+    <div class="actions"><button class="btn primary" type="submit" id="impGo" style="background:var(--blue)"${n?"":" aria-disabled=\"true\""}>${esc(n===1?t("impGo1"):t("impGo").replace("{n}",n||0))}</button><button class="btn ghost" type="button" id="addCancel">${esc(t("fcCancel"))}</button></div></form>`}
+  return `<form class="card addForm" id="addForm" novalidate><div class="addHd"><h3 class="lab2">${esc(t(editId?"fcEditT":"fcAddT"))}</h3>${modeSw}</div>
+    ${typeChips}
     ${t(labels).map((l,i)=>`<label class="fld"><span>${esc(l)}</span><input id="af${i}" autocomplete="off" value="${esc(draft[i]||"")}"></label>`+(i===0&&(addType==="w"||addType==="p")?`<button type="button" class="linkBtn" id="dictFill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>${esc(t("fill"))}</button>`:"")).join("")}
     <p class="formErr" id="formErr" role="alert"></p>
     <div class="actions"><button class="btn primary" type="submit" style="background:var(--blue)">${esc(t(editId?"fcSaveEdit":"fcSave"))}</button><button class="btn ghost" type="button" id="addCancel">${esc(t("fcCancel"))}</button></div></form>`;
@@ -1164,8 +1250,20 @@ function wireForm(){
     fm.oninput=e=>{const m=/^af(\d)$/.exec(e.target.id);if(!m)return;const i=+m[1];draft[i]=e.target.value;delete autoVals[i];
       if(i===0)for(const k in autoVals){const el=$("af"+k);if(el&&el.value===autoVals[k]){el.value="";draft[k]=""}delete autoVals[k]}};
     fm.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{addType=b.dataset.t;renderCards({quiet:true})});
-    $("addCancel").onclick=()=>{if(editId){closeEdit();return}addOpen=false;editId=null;draft=[];autoVals={};renderCards({quiet:true})};
-    fm.onsubmit=e=>{e.preventDefault();saveCustom()};
+    $("addCancel").onclick=()=>{if(editId){closeEdit();return}addOpen=false;editId=null;draft=[];autoVals={};impText="";impSepAuto=true;impSep="dash";renderCards({quiet:true})};
+    fm.onsubmit=e=>{e.preventDefault();if(addMode==="imp"&&!editId)importCards();else saveCustom()};
+    fm.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{if(addMode===b.dataset.m)return;addMode=b.dataset.m;renderCards({quiet:true});setTimeout(()=>{const i=$(addMode==="imp"?"impTx":"af0");i&&i.focus()},50)});
+    const tx=$("impTx");if(tx){
+      const upd=()=>{const p=$("impPrev");if(p)p.innerHTML=impPrevHTML();const n=impParse().ok.length,g=$("impGo");g.textContent=n===1?t("impGo1"):t("impGo").replace("{n}",n);g.toggleAttribute("aria-disabled",!n);if(n)$("formErr").textContent="";
+        fm.querySelectorAll("#impSepSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===impSep))};
+      /* phones have no Tab key: a list pasted from Knowt, Quizlet or a spreadsheet arrives with tabs, so turn them into " - " */
+      tx.oninput=()=>{if(tx.value.includes("\t")){const p=tx.selectionStart;tx.value=tx.value.replace(/[ ]*\t+[ ]*/g," - ");try{tx.selectionStart=tx.selectionEnd=Math.min(p+2,tx.value.length)}catch(e){}if(impSep!=="custom"){impSep="dash";impSepAuto=false}}
+        impText=tx.value;if(impSepAuto)impSep=impGuess(impText);upd()};
+      const cus=(segId,inId,set)=>fm.querySelectorAll(`#${segId} button`).forEach(b=>b.onclick=()=>{set(b.dataset.k);fm.querySelectorAll(`#${segId} button`).forEach(x=>x.setAttribute("aria-pressed",x===b));
+        const i=$(inId);i.hidden=b.dataset.k!=="custom";if(!i.hidden)i.focus();upd()});
+      cus("impSepSeg","impSepC",k=>{impSep=k;impSepAuto=false});cus("impRowSeg","impRowC",k=>{impRow=k});
+      $("impSepC").oninput=e=>{impSepC=e.target.value;upd()};$("impRowC").oninput=e=>{impRowC=e.target.value;upd()};
+    }
     const df=$("dictFill");if(df)df.onclick=async()=>{const w=$("af0").value.trim(),er=$("formErr");if(!w){er.textContent=t("fillNone");return}
       er.textContent=t("dictLoad");const d=await lookup(w);if(d.err){er.textContent=d.err==="nf"?t("dictNF").replace("{w}",w):t("dictOff");return}
       er.textContent="";const put=(i,v)=>{const el=$("af"+i);if(!el)return;const mine=el.value.trim()&&el.value!==autoVals[i];if(mine)return;el.value=v||"";draft[i]=v||"";if(v)autoVals[i]=v;else delete autoVals[i]};
@@ -1193,7 +1291,7 @@ function closeEdit(v){const sh=$("edSh");editId=null;draft=[];autoVals={};if(sh.
   if(edRet&&edRet.isConnected)edRet.focus({preventScroll:true})}
 /* ---------- card details (tap a card in the list) ---------- */
 let detailId=null,listY=0;
-function slide(cls){const V=$("vCards");if(calm)return;V.classList.remove("pushIn","popIn");void V.offsetWidth;V.classList.add(cls);setTimeout(()=>V.classList.remove(cls),400)}
+function slide(cls,v){const V=$(v||"vCards");if(calm)return;V.classList.remove("pushIn","popIn");void V.offsetWidth;V.classList.add(cls);setTimeout(()=>V.classList.remove(cls),400)}
 function openDetail(id){listY=scrollY;detailId=id;renderCards({quiet:true});window.scrollTo(0,0);slide("pushIn")}
 function closeDetail(noAnim){if(!detailId)return;detailId=null;renderCards({quiet:true});window.scrollTo(0,listY);if(!noAnim)slide("popIn")}
 function detailHTML(c){
