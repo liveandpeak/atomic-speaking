@@ -433,7 +433,9 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .del svg{width:20px;height:20px}.del:hover{background:var(--tRed);color:var(--red)}
 .tw{background:#E0B400;color:#111}
 .fc-w .face.front{background:var(--tYel)}.fc-w .face.back{background:#7a5c00}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-weight:700;font-size:0.9375rem;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:rise .25s ease both;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-weight:700;font-size:0.9375rem;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:toastIn .25s ease both;max-width:calc(100vw - 32px)}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){@keyframes toastIn{from{opacity:0;transform:translateX(-50%)}to{opacity:1;transform:translateX(-50%)}}}
 .toast[hidden]{display:none}#toastTxt{white-space:nowrap}
 .toast button{border:0;background:none;color:#FFD206;font-weight:700;font-size:0.9375rem;min-height:40px;padding:0 8px;text-decoration:underline}
 .iconBtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--tBlue);color:var(--blue);display:grid;place-content:center}.iconBtn svg{width:20px;height:20px}
@@ -704,7 +706,7 @@ record:"Grabar mi respuesta",upload:"Subir un audio",uploadVid:"Subir un vídeo"
 speakNow:"Habla ahora",of3:"de {t}",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Sigue, llega a 0:30",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
 analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando errores y palabras clave",s3:"Midiendo fluidez y muletillas",s4:"Preparando tu foco para mañana",
 navToday:"Hoy",navRec:"Termina o cancela la grabación primero.",navAna:"Un momento: tu análisis está casi listo.",navProg:"Progreso",navCards:"Tarjetas",navSet:"Ajustes",
-setT:"Ajustes",setLang:"Idioma de la app",setLangD:"Botones, instrucciones y feedback.",setNew:"Tarjetas nuevas al día",setNewD:"Cuántas tarjetas nuevas entran en tu repaso cada día.",setSample:"Historial de ejemplo",setSampleD:"Añade días de ejemplo a tu historial para ver cómo queda. Tus retos reales no se tocan.",sampleBtn:"Añadir historial de ejemplo",sampleDone:"Historial de ejemplo añadido",setReset:"Reiniciar demo",setResetD:"Borra tu historial, intentos y tarjetas, como el primer día.",proto:"prototipo",
+setT:"Ajustes",setLang:"Idioma de la app",setLangD:"Botones, instrucciones y feedback.",setNew:"Tarjetas nuevas al día",setNewD:"Cuántas tarjetas nuevas entran en tu repaso cada día.",setSample:"Datos de ejemplo",setSampleD:"Añade días de ejemplo a tu historial y tarjetas de ejemplo para ver cómo queda. Tus retos y tarjetas reales no se tocan.",sampleBtn:"Añadir datos de ejemplo",sampleDone:"Historial y tarjetas de ejemplo añadidos",setReset:"Reiniciar demo",setResetD:"Borra tu historial, intentos y tarjetas, como el primer día.",proto:"prototipo",
 fcT:"Tus tarjetas",fcSub:"Hechas con tus errores y palabras nuevas. Repasa un poco cada día.",fcDue:"Por repasar",fcNew:"Nuevas hoy",fcKnown:"En memoria",fcStart:"Empezar repaso ({n})",fcNone:"Nada que repasar ahora. ¡Vuelve mañana!",
 fcEmpty:"Aún no tienes tarjetas. Haz tu primer reto: tus errores y palabras nuevas se convierten en tarjetas.",fcAll:"Todas",seeAll:"Ver todas ({n})",fcX:"Errores",fcP:"Pronunciación",fcU:"Expresiones",
 fcQX:"¿Cómo lo dirías de forma natural?",fcQP:"¿Cómo se pronuncia?",fcQU:"¿Cómo suena más natural?",fcTap:"Toca para girar",
@@ -738,7 +740,7 @@ record:"Record my answer",upload:"Upload an audio",uploadVid:"Upload a video",ex
 speakNow:"Speak now",of3:"of {t}",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Keep going, reach 0:30",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
 analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mistakes and focus words",s3:"Measuring fluency and fillers",s4:"Preparing tomorrow's focus",
 navToday:"Today",navRec:"Finish or cancel your recording first.",navAna:"One moment: your analysis is almost ready.",navProg:"Progress",navCards:"Cards",navSet:"Settings",
-setT:"Settings",setLang:"App language",setLangD:"Buttons, instructions and feedback.",setNew:"New cards per day",setNewD:"How many new cards join your review each day.",setSample:"Sample history",setSampleD:"Adds example days to your history so you can see how it looks. Your real challenges stay as they are.",sampleBtn:"Add sample history",sampleDone:"Sample history added",setReset:"Restart demo",setResetD:"Clears your history, attempts and cards, like day one.",proto:"prototype",
+setT:"Settings",setLang:"App language",setLangD:"Buttons, instructions and feedback.",setNew:"New cards per day",setNewD:"How many new cards join your review each day.",setSample:"Sample data",setSampleD:"Adds example days to your history and example cards so you can see how it looks. Your real challenges and cards stay as they are.",sampleBtn:"Add sample data",sampleDone:"Sample history and cards added",setReset:"Restart demo",setResetD:"Clears your history, attempts and cards, like day one.",proto:"prototype",
 fcT:"Your cards",fcSub:"Made from your mistakes and new words. Review a little every day.",fcDue:"To review",fcNew:"New today",fcKnown:"In memory",fcStart:"Start review ({n})",fcNone:"Nothing to review right now. Come back tomorrow!",
 fcEmpty:"No cards yet. Do your first challenge: your mistakes and new words turn into cards.",fcAll:"All",seeAll:"See all ({n})",fcX:"Mistakes",fcP:"Pronunciation",fcU:"Expressions",
 fcQX:"How would you say it naturally?",fcQP:"How do you pronounce it?",fcQU:"What sounds more natural?",fcTap:"Tap to flip",
@@ -1552,9 +1554,11 @@ const isDue=c=>c.seen&&c.due<=Date.now();
 const newLeft=()=>Math.max(0,newPerDay-fcDay.n);
 function queue(){return deck.filter(isDue).concat(deck.filter(c=>!c.seen).slice(0,newLeft()))}
 function updBadge(){const n=queue().length,b=$("cardBadge"),v=n>99?"99+":String(n);b.hidden=!n;if(b.textContent!==v){b.textContent=v;bumpEl(b)}}
-if(!deck){deck=[];if(hist.sample){addCards(SAMPLES.story);addCards(SAMPLES.opinion);const now=Date.now();
-  deck.forEach((c,i)=>{if(i<6){Object.assign(c,{seen:true,reps:1,iv:1,due:now-36e5})}else if(i<10){Object.assign(c,{seen:true,reps:2,iv:4,due:now+2*DAY})}else if(i<13){Object.assign(c,{seen:true,reps:5,iv:26,ef:2.7,due:now+12*DAY})}});
-  deck.sampled=true;saveDeck();store.set("asc.decksample",true)}}
+/* sample cards for the prototype, spread across the stages (only cards not already in the deck are added) */
+function seedSampleCards(){const before=new Set(deck.map(c=>c.id));addCards(SAMPLES.story);addCards(SAMPLES.opinion);const now=Date.now();
+  deck.filter(c=>!before.has(c.id)).forEach((c,i)=>{if(i<6){Object.assign(c,{seen:true,reps:1,iv:1,due:now-36e5})}else if(i<10){Object.assign(c,{seen:true,reps:2,iv:4,due:now+2*DAY})}else if(i<13){Object.assign(c,{seen:true,reps:5,iv:26,ef:2.7,due:now+12*DAY})}});
+  saveDeck();updBadge();store.set("asc.decksample",true)}
+if(!deck){deck=[];if(hist.sample)seedSampleCards()}
 /* what each answer would do: q 0 again, 1 hard, 2 good, 3 easy */
 function schedule(c,q){
   const x=Object.assign({},c);
@@ -2148,7 +2152,7 @@ $("nToday").onclick=navTo("today");$("nProg").onclick=navTo("prog");$("nCards").
   if(view==="cards"&&pracId){sayAbort();pracId=null}if(view==="cards"&&detailId&&!inStudy){closeDetail();return}detailId=null;show("cards")};$("nSet").onclick=navTo("set");$("nFriends").onclick=navTo("friends");
 document.querySelectorAll("#privSeg button").forEach(b=>b.onclick=()=>{soc.share=b.dataset.v==="1";saveSoc();syncPriv()});
 $("restartBtn").onclick=restartDemo;
-$("sampleBtn").onclick=()=>{const have=new Set(hist.items.map(x=>x.d));hist.items=hist.items.concat(sampleItems().filter(x=>!have.has(x.d)));hist.sample=true;saveHist();applyLang();show("prog");toast(t("sampleDone"))};
+$("sampleBtn").onclick=()=>{const have=new Set(hist.items.map(x=>x.d));hist.items=hist.items.concat(sampleItems().filter(x=>!have.has(x.d)));hist.sample=true;saveHist();seedSampleCards();applyLang();show("prog");toast(t("sampleDone"))};
 document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{newPerDay=+b.dataset.n;store.set("asc.newper",newPerDay);applyLang()});
 /* swipe right from the left edge to go back, like iPhone: the page follows the finger 1:1 with the previous page
    underneath (shifted left and dimmed), then a critically damped spring carries the release velocity to the end */
