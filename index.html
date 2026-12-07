@@ -6,7 +6,7 @@
 <title>Atomic Speaking Challenge</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Antonio:wght@700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a warm, direct coach in your pocket. Short, energetic, never corporate.
    IDEA: a daily challenge card from the Fluency Reset deck, drawn fresh each morning.
@@ -14,11 +14,11 @@
    COLOUR and TYPE: beige #F5EEE9 ground, white cards, black titles, TFR blue #2D4FC4, crimson for recording and (X). Anton / Scholar / Montserrat.
    LAYOUT: one phone-width column, sticky top bar, two-tab bottom nav. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0f1117);--card:light-dark(#F5EEE9,#1b1e27);--ink:light-dark(#111111,#f4efe9);
---muted:light-dark(#5d5750,#a7a199);--line:light-dark(#e7ddd4,#2b2f3c);
---blue:light-dark(#2D4FC4,#7f9bff);--blueBg:#2D4FC4;--red:light-dark(#BC1823,#ff6b74);--green:light-dark(#2D6A4F,#72d1a2);
---yellow:#FFD206;--orange:light-dark(#B23A0A,#ff8a5c);--gold:light-dark(#8a6a00,#ffd84d);
---tBlue:light-dark(#e6ebfa,#1c2442);--tRed:light-dark(#fbe3e4,#3a1d22);--tOr:light-dark(#ffe8dc,#3a2418);--tGreen:light-dark(#dcefe5,#16352a);--tYel:light-dark(#fff4bf,#3a3315);--soft:light-dark(#eef1fb,#1d2440);--onAcc:light-dark(#fff,#111);--lineCtl:light-dark(#8c7d70,#6b7080)}
+--bg:light-dark(#ffffff,#15171f);--card:light-dark(#F5EEE9,#232733);--ink:light-dark(#111111,#f4efe9);
+--muted:light-dark(#5d5750,#b4afa8);--line:light-dark(#e7ddd4,#3b4052);
+--blue:light-dark(#2D4FC4,#92aaff);--blueBg:#2D4FC4;--red:light-dark(#BC1823,#ff8990);--green:light-dark(#2D6A4F,#72d1a2);
+--yellow:#FFD206;--orange:light-dark(#B23A0A,#ff966c);--gold:light-dark(#8a6a00,#ffd84d);
+--tBlue:light-dark(#e6ebfa,color-mix(in srgb,#92aaff 20%,#232733));--tRed:light-dark(#fbe3e4,color-mix(in srgb,#ff8990 20%,#232733));--tOr:light-dark(#ffe8dc,color-mix(in srgb,#ff966c 20%,#232733));--tGreen:light-dark(#dcefe5,color-mix(in srgb,#72d1a2 20%,#232733));--tYel:light-dark(#fff4bf,color-mix(in srgb,#ffd84d 20%,#232733));--soft:light-dark(#eef1fb,color-mix(in srgb,#92aaff 14%,#232733));--onAcc:light-dark(#fff,#111);--lineCtl:light-dark(#8c7d70,#6b7080)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* the student's own choice in Settings wins over anything the host page sets */
 :root[data-asc=light],:root[data-asc=light] body{color-scheme:light!important}:root[data-asc=dark],:root[data-asc=dark] body{color-scheme:dark!important}
@@ -111,9 +111,9 @@ audio{width:100%;margin-top:12px}
 .tabs button{flex:none;border:1px solid var(--lineCtl);background:none;border-radius:999px;height:40px;padding:0 14px;font-weight:700;font-size:0.875rem}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .transcript{font-size:1.0625rem;line-height:1.8}
-.transcript .x{background:light-dark(#fbe3e4,#3a1d22);border-bottom:2px solid var(--red);border-radius:3px;padding:0 2px}
+.transcript .x{background:var(--tRed);border-bottom:2px solid var(--red);border-radius:3px;padding:0 2px}
 .transcript .p{border-bottom:2px dashed var(--blue)}
-.transcript .ok{background:light-dark(#dcefe5,#16352a);border-radius:3px;padding:0 2px}
+.transcript .ok{background:var(--tGreen);border-radius:3px;padding:0 2px}
 .transcript .f{color:var(--muted);font-style:italic}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:0.8125rem;color:var(--muted);margin-bottom:12px;font-weight:600}
 .legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -134,7 +134,7 @@ audio{width:100%;margin-top:12px}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px;text-align:center}
 .week div{font-size:0.8125rem;font-weight:700;color:var(--muted)}
 .week i{display:grid;place-content:center;margin:6px auto 0;width:36px;height:36px;border-radius:50%;border:2px dashed var(--line);font-style:normal;font-size:0.75rem;color:var(--ink)}
-.week i.y{background:var(--blue);border:0;color:var(--onAcc)}.week i.m{border:0;background:light-dark(#fbe3e4,#3a1d22);color:var(--red)}.week i.m svg{width:16px;height:16px}.week i.td{border-color:var(--red)}
+.week i.y{background:var(--blue);border:0;color:var(--onAcc)}.week i.m{border:0;background:var(--tRed);color:var(--red)}.week i.m svg{width:16px;height:16px}.week i.td{border-color:var(--red)}
 .trend{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:12px}
 .trend div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:0.75rem;font-weight:700}
 .trend div i{width:100%;max-width:34px;background:var(--blue);border-radius:6px 6px 0 0;margin-top:4px}
@@ -157,6 +157,70 @@ audio{width:100%;margin-top:12px}
 .hist li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .hist li div{flex:1}.hist b{font-family:Montserrat,system-ui,sans-serif;font-weight:500;font-size:1.25rem;font-variant-numeric:tabular-nums;color:var(--blue)}
 .hist small{display:block;color:var(--muted);font-size:0.8125rem}
+.hist li.go{padding:0}.histBtn{all:unset;box-sizing:border-box;display:flex;gap:12px;align-items:center;width:100%;padding:12px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}.histBtn div{flex:1;min-width:0}.histBtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:10px}.histBtn:active{opacity:.6}.histBtn>svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.say{text-align:left}.sayTarget{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:1.375rem;line-height:1.45;margin:6px 0 8px}
+.sayTarget span{border-bottom:3px solid transparent;transition:color .3s,border-color .3s}
+.sayTarget .g{color:var(--green);border-color:var(--green)}.sayTarget .o{color:var(--orange);border-color:var(--orange)}.sayTarget .b{color:var(--red);border-color:var(--red)}
+.sayMic{width:76px;height:76px;border-radius:50%;border:0;background:var(--blue);color:var(--onAcc);display:grid;place-items:center;margin:20px auto 8px;box-shadow:0 6px 18px color-mix(in srgb,var(--blue) 35%,transparent);transition:transform .1s ease-out,background-color .2s}
+.sayMic:active{transform:scale(.94)}.sayMic svg{width:30px;height:30px}.sayMic[disabled]{opacity:.5}
+.sayMic.rec{background:var(--red);animation:sayPulse 1.2s ease-in-out infinite}
+@keyframes sayPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 45%,transparent)}50%{box-shadow:0 0 0 16px transparent}}
+@media (prefers-reduced-motion:reduce){.sayMic.rec{animation:none}}
+#sayStatus{text-align:center;margin:0}.sayBest{text-align:center;margin:4px 0 0}
+.sayScore{display:flex;align-items:center;gap:14px;margin-top:14px}.sayScore>b{font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:2.25rem;color:var(--c);font-variant-numeric:tabular-nums}.sayScore strong{display:block}
+.sayTip{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:12px}.sayTip p{margin:4px 0 10px;line-height:1.5}
+.say audio{width:100%;margin-top:6px}
+.rate.locked button{opacity:.4}.sayGate{text-align:center;color:var(--blue);font-weight:600;font-size:0.875rem;margin:8px 0 0}
+.pracWord{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:2rem;line-height:1.2}.prac .ipa{display:block;color:var(--blue);margin:4px 0 2px;font-size:1.0625rem}
+.snds{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.snd{font-family:ui-monospace,Menlo,monospace;font-size:1rem;padding:6px 10px;border-radius:10px;background:var(--bg);border:2px solid transparent}
+.snd.g{border-color:var(--green);color:var(--green)}.snd.o{border-color:var(--orange);color:var(--orange)}.snd.b{border-color:var(--red);color:var(--red)}
+.syl{font-family:Montserrat,system-ui,sans-serif;font-weight:600;padding:6px 10px;border-radius:10px;background:var(--bg)}.syl.st{background:var(--blue);color:var(--onAcc)}.syl.wr{box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
+.stp{display:flex;gap:6px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px}.stp button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font:600 0.875rem Montserrat,system-ui,sans-serif;color:var(--muted)}
+.stp button[aria-current=step]{background:var(--blue);color:var(--onAcc)}.stp button:disabled{opacity:.45}.stp b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,currentColor 18%,transparent);margin-right:6px;font-size:0.75rem}
+body:has(.px){--bg:light-dark(#F5EEE9,#15171f);--card:light-dark(#ffffff,#232733)}html:has(.px){background:light-dark(#F5EEE9,#15171f)}
+.px{padding-bottom:96px}.pxTop{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}.pxTop .rbtn{margin-top:-4px}
+.pxSteps{flex:1;display:flex;gap:8px}.pxSteps button{flex:1;border:0;background:none;padding:0;font:600 0.875rem Montserrat,system-ui,sans-serif;color:var(--muted);text-align:center}
+.pxSteps button:before{content:"";display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin-bottom:8px;transition:background-color .25s}
+.pxSteps button[aria-current=step]{color:var(--ink)}.pxSteps button[aria-current=step]:before,.pxSteps button.done:before{background:var(--ink)}.pxSteps button:disabled{opacity:.6}
+.pxWord{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 4px}.pxWord h1{font:700 2.25rem/1.1 Montserrat,system-ui,sans-serif;margin:0;letter-spacing:-.01em;overflow-wrap:anywhere}
+.pxSub{color:var(--muted);font-weight:500;margin:0 0 18px}.pxSub b{color:var(--ink)}
+.pxL{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--blue);display:grid;place-content:center;padding:0;transition:transform .1s ease-out}.pxL:active{transform:scale(.92)}.pxL svg{width:22px;height:22px}
+.pxCard{background:var(--card);border-radius:24px;padding:22px 20px 8px}
+.gauge{display:block;width:200px;margin:0 auto 14px}.gauge circle{fill:none;stroke-width:13;stroke-linecap:round}.gauge .tr{stroke:color-mix(in srgb,var(--ink) 8%,transparent)}.gauge .vl{transform:rotate(-90deg);transform-origin:100px 100px}
+.gauge .vl{stroke:var(--gc);animation:gFill .8s cubic-bezier(.2,.8,.2,1) both}@keyframes gFill{from{stroke-dashoffset:100}}
+.gauge text{text-anchor:middle}.gauge .sc{font:700 40px Montserrat,system-ui,sans-serif;fill:var(--gc)}.gauge .ip{font:600 19px "Charis SIL","Doulos SIL","Lucida Grande","Segoe UI",system-ui,sans-serif;fill:var(--ink)}.gauge .ip .g{fill:var(--green)}.gauge .ip .o{fill:var(--orange)}.gauge .ip .b{fill:var(--red)}.gauge .ip .m{fill:var(--muted)}
+.pxSeq{text-align:center;font:700 1.25rem/1.5 Montserrat,system-ui,sans-serif;margin:10px 0 14px;letter-spacing:.02em}.pxSeq i{font-style:normal;color:var(--muted);margin:0 6px;font-weight:400}
+.pxSeq .g,.pxRow .g{color:var(--green)}.pxSeq .o,.pxRow .o{color:var(--orange)}.pxSeq .b,.pxRow .b{color:var(--red)}
+.pxRows{list-style:none;margin:0;padding:0}.pxRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.pxRow:first-child{border-top:0}
+.pxTile{flex:none;min-width:58px;height:54px;padding:0 10px;border-radius:12px;background:light-dark(#f4f1ee,#2e3342);display:grid;place-content:center;text-align:center;font:700 1.125rem/1.1 Montserrat,system-ui,sans-serif;color:var(--ink)}.pxTile.ipa{font:600 1.25rem "Charis SIL","Doulos SIL","Lucida Grande","Segoe UI",system-ui,sans-serif}.pxTile small{display:block;font:500 0.75rem Montserrat,system-ui,sans-serif;color:var(--muted)}
+.pxPill{flex:none;border-radius:8px;padding:3px 9px;font-weight:700;font-size:0.875rem}.pxPill.g{background:var(--tGreen)}.pxPill.o{background:var(--tOr)}.pxPill.b{background:var(--tRed)}
+.pxRow>div{min-width:0;flex:1}.pxRow>.pxX{flex:1 0 100%;margin-top:-4px}.pxX .listenRow{justify-content:flex-start;margin-top:8px}.pxX .pxSeq{text-align:left;margin:0 0 4px}.pxRow .fb{font-weight:600}.pxMore{margin:6px 0 0;color:var(--ink);font-weight:500;font-size:0.9375rem;line-height:1.45}.pxMore .listenRow{justify-content:flex-start;margin-top:8px}
+.pxSec{border-top:1px solid var(--line);padding:14px 0 12px}.pxSec .lab{margin-top:0}
+.pxEmpty{text-align:center;color:var(--muted);font-weight:500;padding:6px 0 16px;margin:0}
+.pxSent{font:700 1.375rem/1.45 Montserrat,system-ui,sans-serif;margin:0 0 18px}.pxSent mark{background:var(--tBlue);color:inherit;border-radius:5px;padding:0 4px}
+.pxSent .g{color:var(--green)}.pxSent .o{color:var(--orange)}.pxSent .b{color:var(--red)}
+body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+.pxBar button{pointer-events:auto;width:100%;max-width:536px;height:56px;border:0;border-radius:18px;background:var(--blueBg);color:#fff;font:700 1.0625rem Montserrat,system-ui,sans-serif;box-shadow:0 8px 24px color-mix(in srgb,#2D4FC4 30%,transparent);transition:transform .1s ease-out,opacity .2s}
+.pxBar button:active{transform:scale(.97)}.pxBar button:disabled{opacity:.4;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.gauge .vl{animation:none}.pxSteps button:before{transition:none}}
+.pracLead{font-weight:600;margin:0 0 8px}.pracSent{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:1.25rem;line-height:1.45}.pracSent mark{background:var(--tBlue,color-mix(in srgb,var(--blue) 14%,transparent));color:inherit;border-radius:4px;padding:0 3px}
+.pracSent span{border-bottom:3px solid transparent}.pracSent .g{color:var(--green);border-color:var(--green)}.pracSent .o{color:var(--orange);border-color:var(--orange)}.pracSent .b{color:var(--red);border-color:var(--red)}
+.pracTip p{margin:4px 0 10px;line-height:1.5}.pracTip .listenRow{justify-content:flex-start}
+.sayLink{min-height:32px;margin-top:6px;font-size:0.8125rem}.sayLink svg{width:15px;height:15px}
+.kTag{display:inline-flex;align-items:center;font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:99px;color:var(--c);background:light-dark(color-mix(in srgb,var(--c) 13%,#fff),color-mix(in srgb,var(--c) 20%,#232733))}
+.patDot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.patHead h3{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:1.25rem;line-height:1.25;margin:10px 0 4px}
+.patHead .ipa{display:block;color:var(--c);margin-bottom:4px}
+.patHead p{margin:12px 0 0;line-height:1.5}
+.patSec{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:0.8125rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:22px 4px 8px}
+.patGrp{padding-top:4px;padding-bottom:6px}.patGrp .histBtn{border-bottom:1px solid var(--line)}
+.patGrp .histBtn strong{display:block}.patGrp .histBtn small{display:block;color:var(--muted);font-size:0.8125rem;font-weight:500}
+.occ{padding:12px 0}.occ+.occ{border-top:1px solid var(--line)}
+.occQ{margin:0;line-height:1.55}.occQ mark{background:color-mix(in srgb,var(--c) 14%,transparent);color:inherit;border-bottom:2px solid var(--c);border-radius:3px;padding:0 2px}
+.occFix{margin:6px 0 0;font-size:0.875rem}.occFix b{color:var(--green);font-weight:600}
+.next h3{font-family:Montserrat,system-ui,sans-serif;font-size:0.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin:14px 0 4px}.next h3:first-of-type{margin-top:8px}
+.patList .histBtn strong{display:block}
+.pastMeta{color:var(--muted);font-size:0.8125rem;font-weight:600;margin-top:2px}.pastNo{margin:0 0 4px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -1px 0 color-mix(in srgb,var(--line) 55%,transparent);display:flex;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}
 .nav button{flex:1;max-width:140px;border:0;background:none;height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.8125rem;font-weight:700;color:var(--muted)}
 .nav button svg{width:22px;height:22px}
@@ -192,6 +256,21 @@ audio{width:100%;margin-top:12px}
 .actE{background:var(--tBlue);color:var(--blue)!important}.actD{background:var(--tRed);color:var(--red)!important}
 .chips,.tabs{scrollbar-width:none;-ms-overflow-style:none}.chips::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
 .stgCard{margin-top:14px}
+.ov{margin-top:14px;padding:18px 18px 6px}.ov .s0{--sc:light-dark(#cfc7bf,#8a847d)}
+.ovTop{display:flex;align-items:center;gap:14px;padding-bottom:14px}.ovRing{flex:none;width:172px;height:172px;display:block}.ovTop>div{min-width:0}
+.ovRing circle{fill:none;stroke:var(--sc);stroke-width:15}.ovRing .tr{stroke:var(--line)}.ovRing text{text-anchor:middle;fill:var(--ink)}
+.ovRing .n{font:700 28px Antonio,Anton,Impact,sans-serif}.ovRing .n.d4{font-size:24px}.ovRing .u{font:400 10px Montserrat,system-ui,sans-serif;fill:var(--muted)}
+.ovBig{font:700 1.625rem/1.1 Antonio,Anton,Impact,sans-serif;color:var(--ink);margin:0}.ovPills{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ovPills span{font-weight:700;font-size:0.75rem;padding:4px 9px;border-radius:99px;white-space:nowrap}.ovPills .r{background:var(--tRed);color:var(--red)}.ovPills .b{background:var(--tBlue);color:var(--blue)}
+.ovRows button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 8px;margin:0 -8px;width:calc(100% + 16px);border-top:1px solid var(--line);border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
+.ovRows button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}.ovRows button[aria-pressed=true]{background:color-mix(in srgb,var(--sc) 14%,var(--card));border-radius:14px;border-top-color:transparent}.ovRows button[aria-pressed=true]+button{border-top-color:transparent}
+.ovRows button{transition:background-color .2s,opacity .2s}.ovRows:has([aria-pressed=true]) button:not([aria-pressed=true]){opacity:.45}.ovRows button[aria-pressed=true] strong{color:color-mix(in srgb,var(--sc) 70%,var(--ink))}
+.swStage{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}.swStage *{animation:none!important;transition:none!important}
+.swUnder,.swTop{position:absolute;inset:0;background:var(--bg);will-change:transform}.swDim{position:absolute;inset:0;background:rgba(0,0,0,.12);will-change:opacity}
+.swTop{box-shadow:-10px 0 30px rgba(0,0,0,.12)}body.swiping .nav{z-index:6}
+.seeAll{all:unset;box-sizing:border-box;display:block;width:100%;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--card);color:var(--blue);font-weight:700;font-size:1rem;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}.seeAll:active{background:color-mix(in srgb,var(--blue) 8%,var(--card))}.seeAll:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ovRows .d{width:12px;height:12px;border-radius:50%;background:var(--sc);flex:none}.ovRows strong{display:block;font-weight:700;color:var(--ink)}.ovRows small{display:block;font-size:0.8125rem;color:var(--muted);font-weight:500}
+.ovRows .v{margin-left:auto;font:700 1.75rem/1 Antonio,Anton,Impact,sans-serif;color:var(--ink)}.ovRows button:active{background:color-mix(in srgb,var(--ink) 5%,var(--card))}
 .stgBar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin-top:12px;background:var(--bg)}
 .stgBar i{display:block;height:100%;background:var(--sc);animation:grow .9s cubic-bezier(.2,.8,.2,1)}
 .stg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
@@ -212,7 +291,7 @@ audio{width:100%;margin-top:12px}
 .fgTop{display:flex;align-items:center;gap:8px}.fgTop .sp{flex:1}
 .fgTop .ib{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--lineCtl);background:var(--card);color:var(--blue);display:grid;place-content:center;padding:0}
 .fgTop .ib svg{width:17px;height:17px}
-.stPill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 6px;font-size:0.75rem;font-weight:700;color:var(--sc);background:color-mix(in srgb,var(--sc) 13%,var(--card))}
+.stPill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 6px;font-size:0.75rem;font-weight:700;color:var(--sc);background:light-dark(color-mix(in srgb,var(--sc) 13%,#fff),color-mix(in srgb,var(--sc) 20%,#232733))}
 .stPill.s0{color:var(--muted)}
 .fgF{font-weight:700;font-size:1.0625rem;line-height:1.3;margin-top:12px}
 .fgB{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:500;line-height:1.4;color:var(--ink)}
@@ -276,7 +355,7 @@ audio{width:100%;margin-top:12px}
 button,.nav,.top,[role=tab],[role=button],.seg,.chip,.chips,.tabs,.badge,.segDot,.legend,.rk,.av,.pts,.lgLadder,.lgCard,label.fld>span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* text selection: off for the app's chrome, on only for content worth copying (transcript, feedback, card details, topic, dictionary) */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.transcript,.item .said,.item .fix,.item .why,.item>div:not([class]),.next p,.fxSaid,.fxFix,.fxWhy,#topicTitle,#topicQs,#recTopic,#dictBody,.cdHead>div,.cdLead,.cdCard .cdOrigin,.cdOrigin p,input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.transcript,.item .said,.item .fix,.item .why,.item>div:not([class]),.next p,.occQ,.occFix,.patHead p,.fxSaid,.fxFix,.fxWhy,#topicTitle,#topicQs,#recTopic,#dictBody,.cdHead>div,.cdLead,.cdCard .cdOrigin,.cdOrigin p,input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #dictBody button{-webkit-user-select:none;user-select:none}
 .flash{perspective:1400px;width:100%;border:0;background:none;padding:0;display:block;text-align:center;border-radius:22px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .flash .inner{position:relative;min-height:320px;transition:transform .5s cubic-bezier(.45,0,.55,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
@@ -366,7 +445,8 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .keepRow{display:flex;gap:12px;align-items:center;margin-top:10px}.keepRow .note{margin:0;font-size:0.8125rem;line-height:1.4}.keepRow .listenBtn{flex:none;text-decoration:none;color:inherit}
 .mk{cursor:pointer;border-radius:4px}.mk:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .transcript .u{background:var(--tOr);border-bottom:2px dotted var(--orange);border-radius:3px;padding:0 2px}
-.lu:before{background:var(--orange)}
+.lu:before{background:var(--orange)}.ls:before{background:var(--gold)}
+.transcript .es{background:var(--tYel);border-bottom:2px solid var(--gold);border-radius:3px;padding:0 2px}.tes{background:var(--gold);color:var(--card)}
 .fx .tag{margin-bottom:10px}.fx .lab{display:block;margin-top:14px}
 .fxSaid{font-size:1.0625rem;color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
 .fxFix{font-family:Anton,Impact,sans-serif;font-size:1.875rem;line-height:1.15;color:var(--green);margin-top:2px}
@@ -391,8 +471,8 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 /* every screen: beige ground, white cards (swapped) */
 body{transition:background-color .3s ease}
-body.onToday{--bg:light-dark(#F5EEE9,#1b1e27);--card:light-dark(#ffffff,#0f1117)}
-html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
+body.onToday{--bg:light-dark(#F5EEE9,#15171f);--card:light-dark(#ffffff,#232733)}
+html:has(body.onToday){background:light-dark(#F5EEE9,#15171f)}
 /* colour roles */
 .hero{transition:background-color .45s ease}.hero.cat-story{background:#2D6A4F}.hero.cat-life{background:#C2410C}
 .hero>*{position:relative;z-index:1}
@@ -408,8 +488,8 @@ html:has(body.onToday){background:light-dark(#F5EEE9,#1b1e27)}
 .dim .row span:first-child:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:8px}
 .fc-x .face.front{background:var(--tRed)}.fc-p .face.front{background:var(--tBlue)}.fc-u .face.front{background:var(--tGreen)}
 .fc-x .face.back{background:#BC1823}.fc-u .face.back{background:#2D6A4F}
-#nCards[aria-current=page]{color:var(--orange);background:var(--tOr)}#nProg[aria-current=page]{color:var(--green);background:var(--tGreen)}#nSet[aria-current=page]{color:var(--gold);background:var(--tYel)}
-#nFriends[aria-current=page]{color:var(--red);background:var(--tRed)}
+
+
 .nav{gap:4px}.nav button{font-size:0.75rem}
 body.locked .nav button{opacity:.4}
 /* friends */
@@ -469,7 +549,7 @@ body.locked .nav button{opacity:.4}
 .lgList li.zone.up{color:var(--green)}.lgList li.zone.down{color:var(--red)}
 .ptsRules{margin:10px 0 0;padding-left:20px;font-size:1rem;line-height:1.5}.ptsRules li{margin:6px 0}
 .fcAdded{background:var(--tYel)}
-.err{background:light-dark(#fbe3e4,#3a1d22);color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:0.9375rem}
+.err{background:var(--tRed);color:var(--ink);border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:0.9375rem}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){
 *,*:before,*:after{animation-duration:.2s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.15s!important;transition-delay:0s!important}
@@ -480,6 +560,7 @@ body.locked .nav button{opacity:.4}
 @media(prefers-reduced-transparency:reduce){.top,.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-contrast:more){.top,.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.top{border-bottom:1px solid var(--ink)}.nav{box-shadow:0 -1px 0 var(--ink)}.top:after{display:none}}
 @media(max-width:380px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.scorehead{grid-template-columns:1fr;justify-items:center;text-align:center}}
+/* Beige rule: only black text and strong colours sit on beige; pale tints live inside white boxes */.big,.fcStats{background:var(--card);border-radius:18px;padding:8px}.weekToday{background:var(--card);border-radius:18px;padding:12px 10px}.deck.tiles .acts{background:var(--card);border-radius:18px;padding:6px}.deck.tiles .acts button{border-radius:14px}.top .pill,.fcHead .iconBtn,#vToday>.actions .btn.sky{background:var(--card)}.nav button[aria-current=page]{background:var(--card)}
 </style>
 </head>
 <body class="onToday">
@@ -621,7 +702,7 @@ analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando 
 navToday:"Hoy",navRec:"Termina o cancela la grabación primero.",navAna:"Un momento: tu análisis está casi listo.",navProg:"Progreso",navCards:"Tarjetas",navSet:"Ajustes",
 setT:"Ajustes",setLang:"Idioma de la app",setLangD:"Botones, instrucciones y feedback.",setNew:"Tarjetas nuevas al día",setNewD:"Cuántas tarjetas nuevas entran en tu repaso cada día.",setReset:"Reiniciar demo",setResetD:"Borra tu historial, intentos y tarjetas, como el primer día.",proto:"prototipo",
 fcT:"Tus tarjetas",fcSub:"Hechas con tus errores y palabras nuevas. Repasa un poco cada día.",fcDue:"Por repasar",fcNew:"Nuevas hoy",fcKnown:"En memoria",fcStart:"Empezar repaso ({n})",fcNone:"Nada que repasar ahora. ¡Vuelve mañana!",
-fcEmpty:"Aún no tienes tarjetas. Haz tu primer reto: tus errores y palabras nuevas se convierten en tarjetas.",fcAll:"Todas",fcX:"Errores",fcP:"Pronunciación",fcU:"Expresiones",
+fcEmpty:"Aún no tienes tarjetas. Haz tu primer reto: tus errores y palabras nuevas se convierten en tarjetas.",fcAll:"Todas",seeAll:"Ver todas ({n})",fcX:"Errores",fcP:"Pronunciación",fcU:"Expresiones",
 fcQX:"¿Cómo lo dirías de forma natural?",fcQP:"¿Cómo se pronuncia?",fcQU:"¿Cómo suena más natural?",fcTap:"Toca para girar",
 fcR:["Otra vez","Difícil","Bien","Fácil"],fcDone:"¡Repaso terminado!",fcDoneD:"{n} tarjetas repasadas. Las difíciles volverán antes, las fáciles más tarde.",fcBack:"Volver a mis tarjetas",
 fcNow:"hoy",fcNewL:"nueva",fcIn:"en {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} tarjetas nuevas para repasar",fcGo:"Repasar",fcSample:"Tarjetas de ejemplo para el prototipo.",dict:"Diccionario",dictPh:"Busca una palabra en inglés",dictGo:"Buscar",dictAdd:"Añadir como tarjeta",dictHave:"Ya está en tus tarjetas",dictAdded:"Añadida a tus tarjetas",dictNF:"No encontré \u201c{w}\u201d en el diccionario.",dictOff:"El diccionario no funciona aquí (claude.ai lo bloquea). Ábrelo desde tu enlace del iPhone.",dictLoad:"Buscando...",dictVoice:"Voz",listen:"Escuchar",close:"Cerrar",navFriends:"Liga",boardT:"Clasificación",segLeague:"Liga",segFriends:"Amigos",leagueN:"Liga {x}",upTo:"Los 5 primeros suben a la liga {x}",topLeague:"Estás en la liga más alta: ¡defiende tu puesto!",daysLeft:"Quedan {n} días",dayLeft:"Queda 1 día",endsToday:"Termina hoy",promoZ:"Zona de ascenso",demoZ:"Zona de descenso",ptsN:"{n} pts",yourRank:"Vas {r}.º con {p} pts",friendTag:"Amigo/a",howPts:"Cómo se ganan puntos",ptsT:"Puntos",ptsRules:["Completa el reto del día: 20 pts","Bonus por tu nota: +1 pt por cada 5 puntos (una nota de 80 = +16)","Cada tarjeta repasada: 1 pt","Solo cuenta tu mejor intento de cada día"],ptsNote:"Las ligas se reinician cada lunes.",addFriend:"Añadir amigo/a",leagues:"Ligas",yesterday:"ayer",todayW:"hoy",frT:"Amigos",frAdd:"Añadir",you:"Tú",editProf:"Editar perfil",yourCode:"Tu código de amigo",copy:"Copiar",share:"Compartir",copied:"Código copiado",
@@ -635,7 +716,7 @@ notFound:"No hay ningún estudiante con ese código o usuario.",already:"{n} ya 
 streakL:"Racha",weekL:"Esta semana",bestL:"Mejor nota",hidden:"Oculta",removeF:"Quitar amigo/a",block:"Bloquear",removed:"{n} ya no es tu amigo/a",blocked:"{n} bloqueado/a: no podrá enviarte ánimos",
 profT:"Tu perfil",nameL:"Nombre",userL:"Usuario",colorL:"Color",save:"Guardar",saved:"Perfil guardado",nameReq:"Escribe tu nombre y un usuario.",
 setPriv:"Mostrar mis notas a mis amigos",setPrivD:"Tus amigos siempre ven tu racha y tus días practicados. Las notas, solo si lo activas.",on:"Sí",off:"No",
-frSample:"Amigos de ejemplo (prototipo). En la app real serán tus compañeros.",lvlA:"Nivel B1",lvlB:"Nivel B2",lvlC:"Nivel C1",tapWord:"Toca una palabra o frase marcada para ver la corrección.",download:"Descargar",dlFormat:"Este formato no se puede descargar aquí. Prueba desde tu enlace del iPhone.",dlNo:"No se pudo descargar aquí. Prueba desde tu enlace del iPhone.",attemptFile:"intento",keepRule:"Guardamos tu mejor intento de cada día durante 7 días. Los demás intentos se borran al día siguiente.",why:"Por qué",fixT:"La corrección",noSound:"¿No suena? Quita el modo silencio del iPhone y sube el volumen.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",select:"Seleccionar",cdT:"Detalles de la tarjeta",back:"Volver",practiceOne:"Practicar esta",mastery:"Dominio",rev0:"Aún sin repasar",rev1:"Repasada 1 vez",revN:"Repasada {n} veces",origin:"De dónde viene",fromCh:"De tu reto del {d}",byYou:"Añadida por ti el {d}",example:"Ejemplo",stgT:"Cómo de bien te las sabes",stages:["Nuevas","Aprendiendo","Familiares","Dominadas"],stgNote:"Suben de etapa cada vez que las aciertas. Dominadas = en tu memoria a largo plazo (3 semanas o más entre repasos). Toca una etapa para ver sus tarjetas.",upN:"{n} tarjetas subieron de etapa",upOne:"1 tarjeta subió de etapa",selN:"{n} seleccionadas",selOne:"1 seleccionada",selAll:"Todas",selNone:"Ninguna",selRev:"Repasar ({n})",selDel:"Borrar ({n})",delMany:"{n} tarjetas borradas",fcAdd:"Añadir tarjetas",modeOne:"Una tarjeta",modeImp:"Importar",impT:"Importar tarjetas",impHelp:"Pega tu lista: una tarjeta por línea, la palabra y su significado separados.",impPh:"break the ice - romper el hielo\nget the hang of it - pillarle el truco",impBetween:"Entre palabra y significado",impRows:"Entre tarjetas",sepCustom:"Otro",customPh:"Escribe el símbolo",sepComma:"Coma ( , )",sepDash:"Guion ( - )",sepColon:"Dos puntos ( : )",rowNl:"Nueva línea",rowSemi:"Punto y coma ( ; )",impReady:"{n} tarjetas listas",impReady1:"1 tarjeta lista",impSkip:"{n} omitidas (sin significado o repetidas)",impGo:"Importar {n} tarjetas",impGo1:"Importar 1 tarjeta",impNone:"Pega al menos una línea con palabra y significado.",impDone:"{n} tarjetas añadidas",impDone1:"1 tarjeta añadida",impAs:"Tipo de tarjeta",impPrev:"Vista previa",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
+frSample:"Amigos de ejemplo (prototipo). En la app real serán tus compañeros.",lvlA:"Nivel B1",lvlB:"Nivel B2",lvlC:"Nivel C1",tapWord:"Toca una palabra o frase marcada para ver la corrección.",download:"Descargar",dlFormat:"Este formato no se puede descargar aquí. Prueba desde tu enlace del iPhone.",dlNo:"No se pudo descargar aquí. Prueba desde tu enlace del iPhone.",attemptFile:"intento",keepRule:"Guardamos tu mejor intento de cada día durante 7 días. Los demás intentos se borran al día siguiente.",why:"Por qué",fixT:"La corrección",noSound:"¿No suena? Quita el modo silencio del iPhone y sube el volumen.",fill:"Rellenar con el diccionario",fillNone:"Escribe primero la palabra.",edit:"Editar",delete:"Borrar",fcEditT:"Editar tarjeta",fcSaveEdit:"Guardar cambios",fcUpdated:"Tarjeta actualizada",swipeRow:"Desliza una tarjeta a la izquierda para editarla o borrarla.",select:"Seleccionar",cdT:"Detalles de la tarjeta",back:"Volver",practiceOne:"Practicar esta",mastery:"Dominio",rev0:"Aún sin repasar",rev1:"Repasada 1 vez",revN:"Repasada {n} veces",origin:"De dónde viene",fromCh:"De tu reto del {d}",byYou:"Añadida por ti el {d}",example:"Ejemplo",stgT:"Cómo de bien te las sabes",stSub:["Sin estudiar todavía","Vistas pocas veces","Casi las tienes","En tu memoria a largo plazo"],ovToday:"{n} hoy",ovRev:"{n} por repasar",ovNew:"{n} nuevas",ovCards:"en total",stages:["Nuevas","Aprendiendo","Familiares","Dominadas"],stgNote:"Suben de etapa cada vez que las aciertas. Dominadas = en tu memoria a largo plazo (3 semanas o más entre repasos). Toca una etapa para ver sus tarjetas.",upN:"{n} tarjetas subieron de etapa",upOne:"1 tarjeta subió de etapa",selN:"{n} seleccionadas",selOne:"1 seleccionada",selAll:"Todas",selNone:"Ninguna",selRev:"Repasar ({n})",selDel:"Borrar ({n})",delMany:"{n} tarjetas borradas",fcAdd:"Añadir tarjetas",modeOne:"Una tarjeta",modeImp:"Importar",impT:"Importar tarjetas",impHelp:"Pega tu lista: una tarjeta por línea, la palabra y su significado separados.",impPh:"break the ice - romper el hielo\nget the hang of it - pillarle el truco",impBetween:"Entre palabra y significado",impRows:"Entre tarjetas",sepCustom:"Otro",customPh:"Escribe el símbolo",sepComma:"Coma ( , )",sepDash:"Guion ( - )",sepColon:"Dos puntos ( : )",rowNl:"Nueva línea",rowSemi:"Punto y coma ( ; )",impReady:"{n} tarjetas listas",impReady1:"1 tarjeta lista",impSkip:"{n} omitidas (sin significado o repetidas)",impGo:"Importar {n} tarjetas",impGo1:"Importar 1 tarjeta",impNone:"Pega al menos una línea con palabra y significado.",impDone:"{n} tarjetas añadidas",impDone1:"1 tarjeta añadida",impAs:"Tipo de tarjeta",impPrev:"Vista previa",fcAddT:"Nueva tarjeta",fcW:"Palabras",fcTypes:["Error","Pronunciación","Expresión","Palabra"],lx:["Lo que dijiste","Forma natural","Por qué (opcional)"],lp:["Palabra","Cómo suena","IPA (opcional)","Consejo (opcional)"],lu:["Lo que dijiste","Más natural","Nota (opcional)"],lw:["Palabra o expresión","Significado","Ejemplo (opcional)"],fcSave:"Guardar tarjeta",fcCancel:"Cancelar",fcReq:"Rellena los dos primeros campos.",fcDup:"Ya tienes esa tarjeta.",fcSaved:"Tarjeta añadida",fcDel:"Tarjeta borrada",fcUndo:"Deshacer",fcDelL:"Borrar tarjeta",fcQW:"¿Qué significa?",meaning:"Significado",fcSwipe:"Desliza: ← otra vez · bien →",pb:"¡Nuevo récord!",cats:{story:"Cuéntame una historia",opinion:"Da tu opinión",life:"Tu vida y tu trabajo"},
 score:"Atomic Score",lv:["En construcción","Buen ritmo","Fluido","Natural"],yourAudio:"Tu audio",
 st:["Duración","Palabras/min","Muletillas","Pausas largas"],dimsT:"Tus 5 áreas",
 dims:{flu:"Fluidez",gra:"Gramática",pro:"Pronunciación",nat:"Naturalidad",con:"Confianza"},
@@ -645,7 +726,7 @@ nextT:"Tu foco para mañana",again:"Repetir el reto",back:"Volver a hoy",sample:
 doneT:"Reto de hoy completado",seeRes:"Ver mi análisis",
 noMic:"El micrófono no está disponible aquí (por ejemplo, dentro de claude.ai). Sube un audio de hasta {m} min.",
 tooShort:"Tu audio dura {d}. Necesitas al menos 0:30. ¡Vuelve a intentarlo!",tooLong:"Tu audio dura {d}. El máximo es {t}. Recórtalo o grábalo de nuevo.",badFile:"No pude leer ese archivo. Prueba con un MP3, M4A o WAV.",
-progT:"Tu progreso",streak:"Racha",best:"Mejor score",avg:"Media",thisWeek:"Esta semana",calN:"{n} retos este mes",calOne:"1 reto este mes",calPrev:"Mes anterior",calNext:"Mes siguiente",last:"Últimos retos",seeHist:"Ver historial ({n})",histT:"Historial",
+progT:"Tu progreso",streak:"Racha",best:"Mejor score",avg:"Media",thisWeek:"Esta semana",calN:"{n} retos este mes",calOne:"1 reto este mes",calPrev:"Mes anterior",calNext:"Mes siguiente",last:"Últimos retos",seeHist:"Ver historial ({n})",backS:"Volver",sayIt:"Dilo",sayT:"Dilo en voz alta",sayLead:"Di esta frase",sayTap:"Toca el micro y dilo",sayListening:"Escuchando... toca para parar",sayCheck:"Revisando tu pronunciación...",sayDemo:"Demo: aquí no hay micrófono, así que es una nota de ejemplo.",sayNote:"Nota de ejemplo: en la app real se puntúa sonido a sonido.",sayQuiet:"No te he oído. Prueba otra vez un poco más cerca.",sayGreat:"¡Genial, suena natural!",sayAlmost:"Casi, repite la palabra marcada",sayAgainV:"Vamos a repetirlo",sayWatch:"Ojo con",sayYou:"Tu intento",sayRetry:"Otra vez",sayMicL:"Grabar",sayStopL:"Parar",sayBest:"Mejor: {b} · {n} intentos",sayBest1:"Mejor: {b} · 1 intento",sayPract:"Practicado: mejor {b}",sayFirst:"Dilo en voz alta para pasar a la siguiente",pracT:"Práctica de pronunciación",pracAna:"Tu análisis",pracSounds:"Sonidos",pracStress:"Acento",pracStressOk:"La sílaba fuerte está en su sitio: {s}.",pracStressBad:"Has hecho fuerte {w}. Haz {s} más fuerte y más larga.",pracSound:"El sonido {p}",pracLike:"como en \"{e}\"",pracTry:"Intento {n}",pracDone:"Listo",pracS1:"Dilo",pracS2:"Úsalo",pracNext:"Siguiente: úsalo",fbG:"¡Muy bien!",fbO:"Casi",fbB:"Practica este sonido",fbBw:"Practica esta palabra",pxTap:"Toca el micro y di la palabra",pxTap2:"Toca el micro y di la frase",pxClose:"Cerrar",pxIn:"Úsala en esta frase",pracLead1:"Paso 1: di solo la palabra",pracLead2:"Paso 2: dila dentro de una frase",pracFromYou:"Es la frase que usaste en tu reto.",pracWordIn:"\"{w}\" dentro de la frase",pracWords:"Palabras",lgS:"Español",spanT:"Dicho en español",saidEs:"Lo dijiste en español",inEn:"En inglés",patT:"Tus patrones",patIntro:"Los errores que se repiten en tus retos. Ataca uno por semana.",patSee:"Ver todos los patrones ({n})",patNone:"Cuando un error aparezca en 2 retos o más, lo verás aquí.",patCount:"{n} veces en {c} retos",patLast:"Última vez: {d}",patWhat:"Qué está pasando",patWhere:"Dónde lo dijiste",patHow:"Cómo mejorarlo",patStudy:"Estudia",patPractise:"Practica",tries:"{n} intentos",try1:"1 intento",noRec:"La grabación de este reto no está guardada en este dispositivo.",sampleRec:"Reto de ejemplo: no tiene grabación.",openDay:"Ver análisis",histT:"Historial",
 days:["L","M","X","J","V","S","D"],sampleHist:"Historial de ejemplo para el prototipo.",reset:"Empezar de cero",restart:"Reiniciar demo (como el primer día)",restartNow:"Reiniciar ahora",empty:"Aún no hay retos. ¡Haz el de hoy!",
 fillerTop:"más usada"},
 en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each answer can be. Start with 1 minute and go up when you feel ready.",minU:"{m} min",ruleOne:"3 attempts",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Best today",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've used your 3 attempts today. Come back tomorrow for a new topic.",againN:"Try again ({n} left)",
@@ -655,7 +736,7 @@ analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mis
 navToday:"Today",navRec:"Finish or cancel your recording first.",navAna:"One moment: your analysis is almost ready.",navProg:"Progress",navCards:"Cards",navSet:"Settings",
 setT:"Settings",setLang:"App language",setLangD:"Buttons, instructions and feedback.",setNew:"New cards per day",setNewD:"How many new cards join your review each day.",setReset:"Restart demo",setResetD:"Clears your history, attempts and cards, like day one.",proto:"prototype",
 fcT:"Your cards",fcSub:"Made from your mistakes and new words. Review a little every day.",fcDue:"To review",fcNew:"New today",fcKnown:"In memory",fcStart:"Start review ({n})",fcNone:"Nothing to review right now. Come back tomorrow!",
-fcEmpty:"No cards yet. Do your first challenge: your mistakes and new words turn into cards.",fcAll:"All",fcX:"Mistakes",fcP:"Pronunciation",fcU:"Expressions",
+fcEmpty:"No cards yet. Do your first challenge: your mistakes and new words turn into cards.",fcAll:"All",seeAll:"See all ({n})",fcX:"Mistakes",fcP:"Pronunciation",fcU:"Expressions",
 fcQX:"How would you say it naturally?",fcQP:"How do you pronounce it?",fcQU:"What sounds more natural?",fcTap:"Tap to flip",
 fcR:["Again","Hard","Good","Easy"],fcDone:"Review done!",fcDoneD:"{n} cards reviewed. Hard ones come back sooner, easy ones later.",fcBack:"Back to my cards",
 fcNow:"today",fcNewL:"new",fcIn:"in {n} d",fcMin:"1 min",fcD:"{n} d",fcAdded:"+{n} new cards to review",fcGo:"Review",fcSample:"Sample cards for the prototype.",dict:"Dictionary",dictPh:"Look up an English word",dictGo:"Search",dictAdd:"Add as Word card",dictHave:"Already in your cards",dictAdded:"Added to your cards",dictNF:"No dictionary entry for \u201c{w}\u201d.",dictOff:"The dictionary doesn't work here (claude.ai blocks it). Open the app from your iPhone link.",dictLoad:"Looking up...",dictVoice:"Voice",listen:"Listen",close:"Close",navFriends:"League",boardT:"Leaderboard",segLeague:"League",segFriends:"Friends",leagueN:"{x} League",upTo:"Top 5 move up to the {x} League",topLeague:"You're in the top league: defend your spot!",daysLeft:"{n} days left",dayLeft:"1 day left",endsToday:"Ends today",promoZ:"Promotion zone",demoZ:"Demotion zone",ptsN:"{n} pts",yourRank:"You're #{r} with {p} pts",friendTag:"Friend",howPts:"How points work",ptsT:"Points",ptsRules:["Finish the daily challenge: 20 pts","Score bonus: +1 pt for every 5 points (a score of 80 = +16)","Every flashcard you review: 1 pt","Only your best attempt of each day counts"],ptsNote:"Leagues restart every Monday.",addFriend:"Add friend",leagues:"Leagues",yesterday:"yesterday",todayW:"today",frT:"Friends",frAdd:"Add",you:"You",editProf:"Edit profile",yourCode:"Your friend code",copy:"Copy",share:"Share",copied:"Code copied",
@@ -669,7 +750,7 @@ notFound:"No student with that code or username.",already:"{n} is already on you
 streakL:"Streak",weekL:"This week",bestL:"Best score",hidden:"Hidden",removeF:"Remove friend",block:"Block",removed:"{n} is no longer your friend",blocked:"{n} is blocked and can't send you cheers",
 profT:"Your profile",nameL:"Name",userL:"Username",colorL:"Colour",save:"Save",saved:"Profile saved",nameReq:"Add your name and a username.",
 setPriv:"Show my scores to friends",setPrivD:"Friends always see your streak and days practised. Scores only if this is on.",on:"On",off:"Off",
-frSample:"Sample friends (prototype). In the real app these will be your classmates.",lvlA:"Level B1",lvlB:"Level B2",lvlC:"Level C1",tapWord:"Tap a highlighted word or phrase to see the fix.",download:"Download",dlFormat:"This format can't be downloaded here. Try your iPhone link.",dlNo:"Couldn't download here. Try your iPhone link.",attemptFile:"attempt",keepRule:"We keep your best attempt of each day for 7 days. Your other attempts are deleted after 1 day.",why:"Why",fixT:"The fix",noSound:"No sound? Turn off silent mode on your iPhone and turn the volume up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",select:"Select",cdT:"Card details",back:"Back",practiceOne:"Practise this one",mastery:"Mastery",rev0:"Not reviewed yet",rev1:"Reviewed once",revN:"Reviewed {n} times",origin:"Where it came from",fromCh:"From your challenge on {d}",byYou:"Added by you on {d}",example:"Example",stgT:"How well you know them",stages:["New","Learning","Familiar","Mastered"],stgNote:"Cards move up a stage each time you get them right. Mastered = in your long-term memory (3+ weeks between reviews). Tap a stage to see its cards.",upN:"{n} cards moved up a stage",upOne:"1 card moved up a stage",selN:"{n} selected",selOne:"1 selected",selAll:"Select all",selNone:"Deselect all",selRev:"Review ({n})",selDel:"Delete ({n})",delMany:"{n} cards deleted",fcAdd:"Add cards",modeOne:"One card",modeImp:"Import",impT:"Import cards",impHelp:"Paste your list: one card per line, the word and its meaning separated.",impPh:"break the ice - start a conversation\nget the hang of it - learn how to do it",impBetween:"Between word and meaning",impRows:"Between cards",sepCustom:"Custom",customPh:"Type the symbol",sepComma:"Comma ( , )",sepDash:"Dash ( - )",sepColon:"Colon ( : )",rowNl:"New line",rowSemi:"Semicolon ( ; )",impReady:"{n} cards ready",impReady1:"1 card ready",impSkip:"{n} skipped (no meaning or already there)",impGo:"Import {n} cards",impGo1:"Import 1 card",impNone:"Paste at least one line with a word and its meaning.",impDone:"{n} cards added",impDone1:"1 card added",impAs:"Card type",impPrev:"Preview",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
+frSample:"Sample friends (prototype). In the real app these will be your classmates.",lvlA:"Level B1",lvlB:"Level B2",lvlC:"Level C1",tapWord:"Tap a highlighted word or phrase to see the fix.",download:"Download",dlFormat:"This format can't be downloaded here. Try your iPhone link.",dlNo:"Couldn't download here. Try your iPhone link.",attemptFile:"attempt",keepRule:"We keep your best attempt of each day for 7 days. Your other attempts are deleted after 1 day.",why:"Why",fixT:"The fix",noSound:"No sound? Turn off silent mode on your iPhone and turn the volume up.",fill:"Fill from dictionary",fillNone:"Type the word first.",edit:"Edit",delete:"Delete",fcEditT:"Edit card",fcSaveEdit:"Save changes",fcUpdated:"Card updated",swipeRow:"Swipe a card left to edit or delete it.",select:"Select",cdT:"Card details",back:"Back",practiceOne:"Practise this one",mastery:"Mastery",rev0:"Not reviewed yet",rev1:"Reviewed once",revN:"Reviewed {n} times",origin:"Where it came from",fromCh:"From your challenge on {d}",byYou:"Added by you on {d}",example:"Example",stgT:"How well you know them",stSub:["Not studied yet","Seen a few times","Almost there","In long-term memory"],ovToday:"{n} today",ovRev:"{n} to review",ovNew:"{n} new",ovCards:"in total",stages:["New","Learning","Familiar","Mastered"],stgNote:"Cards move up a stage each time you get them right. Mastered = in your long-term memory (3+ weeks between reviews). Tap a stage to see its cards.",upN:"{n} cards moved up a stage",upOne:"1 card moved up a stage",selN:"{n} selected",selOne:"1 selected",selAll:"Select all",selNone:"Deselect all",selRev:"Review ({n})",selDel:"Delete ({n})",delMany:"{n} cards deleted",fcAdd:"Add cards",modeOne:"One card",modeImp:"Import",impT:"Import cards",impHelp:"Paste your list: one card per line, the word and its meaning separated.",impPh:"break the ice - start a conversation\nget the hang of it - learn how to do it",impBetween:"Between word and meaning",impRows:"Between cards",sepCustom:"Custom",customPh:"Type the symbol",sepComma:"Comma ( , )",sepDash:"Dash ( - )",sepColon:"Colon ( : )",rowNl:"New line",rowSemi:"Semicolon ( ; )",impReady:"{n} cards ready",impReady1:"1 card ready",impSkip:"{n} skipped (no meaning or already there)",impGo:"Import {n} cards",impGo1:"Import 1 card",impNone:"Paste at least one line with a word and its meaning.",impDone:"{n} cards added",impDone1:"1 card added",impAs:"Card type",impPrev:"Preview",fcAddT:"New card",fcW:"Words",fcTypes:["Mistake","Pronunciation","Expression","Word"],lx:["What you said","Natural form","Why (optional)"],lp:["Word","How it sounds","IPA (optional)","Tip (optional)"],lu:["What you said","More natural","Note (optional)"],lw:["Word or phrase","Meaning","Example (optional)"],fcSave:"Save card",fcCancel:"Cancel",fcReq:"Fill in the first two fields.",fcDup:"You already have that card.",fcSaved:"Card added",fcDel:"Card deleted",fcUndo:"Undo",fcDelL:"Delete card",fcQW:"What does it mean?",meaning:"Meaning",fcSwipe:"Swipe: ← again · good →",pb:"New record!",cats:{story:"Tell me a story",opinion:"Give your opinion",life:"Your life and work"},
 score:"Atomic Score",lv:["Building up","Good rhythm","Fluent","Natural"],yourAudio:"Your audio",
 st:["Duration","Words/min","Fillers","Long pauses"],dimsT:"Your 5 areas",
 dims:{flu:"Fluency",gra:"Grammar",pro:"Pronunciation",nat:"Naturalness",con:"Confidence"},
@@ -679,7 +760,7 @@ nextT:"Your focus for tomorrow",again:"Try again",back:"Back to today",sample:"S
 doneT:"Today's challenge done",seeRes:"See my analysis",
 noMic:"The microphone isn't available here (for example inside claude.ai). Upload an audio of up to {m} min instead.",
 tooShort:"Your audio is {d} long. You need at least 0:30. Try again!",tooLong:"Your audio is {d} long. The maximum is {t}. Trim it or record again.",badFile:"I couldn't read that file. Try an MP3, M4A or WAV.",
-progT:"Your progress",streak:"Streak",best:"Best score",avg:"Average",thisWeek:"This week",calN:"{n} challenges this month",calOne:"1 challenge this month",calPrev:"Previous month",calNext:"Next month",last:"Recent challenges",seeHist:"See history ({n})",histT:"History",
+progT:"Your progress",streak:"Streak",best:"Best score",avg:"Average",thisWeek:"This week",calN:"{n} challenges this month",calOne:"1 challenge this month",calPrev:"Previous month",calNext:"Next month",last:"Recent challenges",seeHist:"See history ({n})",backS:"Back",sayIt:"Say it",sayT:"Say it out loud",sayLead:"Say this",sayTap:"Tap the mic and say it",sayListening:"Listening... tap to stop",sayCheck:"Checking your pronunciation...",sayDemo:"Demo: there's no microphone here, so this is a sample score.",sayNote:"Sample score: the real app scores every sound.",sayQuiet:"I couldn't hear you. Try again a little closer.",sayGreat:"Great, that sounds natural!",sayAlmost:"Almost, repeat the marked word",sayAgainV:"Let's try that again",sayWatch:"Watch",sayYou:"Your try",sayRetry:"Try again",sayMicL:"Record",sayStopL:"Stop",sayBest:"Best: {b} · {n} tries",sayBest1:"Best: {b} · 1 try",sayPract:"Practised: best {b}",sayFirst:"Say it out loud to move on",pracT:"Pronunciation practice",pracAna:"Your analysis",pracSounds:"Sounds",pracStress:"Stress",pracStressOk:"The strong syllable is in the right place: {s}.",pracStressBad:"You stressed {w}. Make {s} stronger and longer.",pracSound:"The sound {p}",pracLike:"like in \"{e}\"",pracTry:"Try {n}",pracDone:"Done",pracS1:"Say it",pracS2:"Use it",pracNext:"Next: Use it",fbG:"Great job!",fbO:"Almost",fbB:"Practise this sound",fbBw:"Practise this word",pxTap:"Tap the mic and say the word",pxTap2:"Tap the mic and say the sentence",pxClose:"Close",pxIn:"Use it in this sentence",pracLead1:"Step 1: say the word on its own",pracLead2:"Step 2: say it in a sentence",pracFromYou:"This is the sentence you used in your challenge.",pracWordIn:"\"{w}\" in the sentence",pracWords:"Words",lgS:"Spanish",spanT:"Said in Spanish",saidEs:"You said it in Spanish",inEn:"In English",patT:"Your patterns",patIntro:"The mistakes that keep coming back in your challenges. Tackle one a week.",patSee:"See all patterns ({n})",patNone:"When a mistake shows up in 2 or more challenges, you'll see it here.",patCount:"{n} times in {c} challenges",patLast:"Last seen: {d}",patWhat:"What's happening",patWhere:"Where you said it",patHow:"How to improve it",patStudy:"Study",patPractise:"Practise",tries:"{n} attempts",try1:"1 attempt",noRec:"The recording for this challenge isn't saved on this device.",sampleRec:"Sample challenge: there's no recording.",openDay:"See analysis",histT:"History",
 days:["M","T","W","T","F","S","S"],sampleHist:"Sample history for the prototype.",reset:"Start from scratch",restart:"Restart demo (like day one)",restartNow:"Restart now",empty:"No challenges yet. Do today's!",
 fillerTop:"most used"}};
 
@@ -710,7 +791,7 @@ const TOPICS=[
 /* ---------- sample analyses (one per category) ---------- */
 const SAMPLES={
 story:{wpm:112,fillers:7,ftop:"eh",pauses:3,dims:{flu:71,gra:63,pro:76,nat:74,con:82},
-text:"Okay, so... ~eh~ the trip that changed me was Lisbon, two years ago. I went with my sister and [[x0:it was the first time that I travel]] without my parents, you know? ~Eh~ the first day we were [[x1:very much lost]] because the streets are like, up and down all the time. But the [[p0:people]] there were super nice. One old man, he [[x2:explained us the way]] to the castle. He was talking in Portuguese, I was talking in Spanish and [[x3:somehow we understand each other]]. [[o0:That moment stuck with me]]. ~Eh...~ I think the trip changed me because I realised that [[x4:I don't need to be perfect for communicate]]. Before, I was always ~eh~ afraid to [[p1:speak]] with strangers. Now I [[o1:give it a go]], even in English. Also we ate a lot of [[p2:pastries]], the famous pastéis de nata, and ~eh~ yeah, I want to go back [[x5:the next year]].",
+text:"Okay, so... ~eh~ the trip that changed me was Lisbon, two years ago. I went with my sister and [[x0:it was the first time that I travel]] without my parents, you know? ~Eh~ the first day we were [[x1:very much lost]] because the streets are like, up and down all the time. My sister was [[s0:agobiada]] but I loved it. But the [[p0:people]] there were super nice. One old man, he [[x2:explained us the way]] to the castle. He was talking in Portuguese, I was talking in Spanish and [[x3:somehow we understand each other]]. [[o0:That moment stuck with me]]. ~Eh...~ I think the trip changed me because I realised that [[x4:I don't need to be perfect for communicate]]. Before, I was always ~eh~ afraid to [[p1:speak]] with strangers. Now I [[o1:give it a go]], even in English. Also we ate a lot of [[p2:pastries]], the famous pastéis de nata, and ~eh~ yeah, I want to go back [[x5:the next year]].",
 x:[["it was the first time that I travel","it was the first time I'd travelled","Después de \"the first time\" no va presente: usa present perfect o past perfect.","After \"the first time\" don't use the present: use present perfect or past perfect."],
 ["very much lost","completely lost","\"Very much\" no acompaña a adjetivos así. Usa completely, totally o really.","\"Very much\" doesn't go with adjectives like this. Use completely, totally or really."],
 ["explained us the way","explained the way to us","\"Explain\" no lleva a la persona justo detrás. Explain something TO someone.","\"Explain\" can't take the person straight after it. Explain something TO someone."],
@@ -725,9 +806,10 @@ o:[["That moment stuck with me","Expresión muy natural para algo que no olvidas
 u:[["the streets are like, up and down all the time","the streets are really steep","Una palabra precisa vale más que una explicación larga.","One precise word beats a long explanation."],
 ["One old man, he explained","An old man explained","En inglés no repetimos el sujeto con \"he\".","In English we don't repeat the subject with \"he\"."],
 ["I was always afraid to speak with strangers","I used to be scared of talking to strangers","\"Used to\" es la forma natural para hábitos del pasado.","\"Used to\" is the natural form for past habits."]],
+s:[["agobiada","stressed out","Cuando te falte una palabra, descríbela en inglés (\"she was really stressed\") en vez de cambiar al español.","When you're missing a word, describe it in English (\"she was really stressed\") instead of switching to Spanish."]],
 next:["Cada vez que digas \"the first time\", sigue con present perfect: \"It's the first time I've...\". Di 3 frases así en voz alta antes del reto.","Every time you say \"the first time\", follow with present perfect: \"It's the first time I've...\". Say 3 sentences like that out loud before the challenge."]},
 opinion:{wpm:121,fillers:5,ftop:"eh",pauses:2,dims:{flu:76,gra:66,pro:72,nat:79,con:75},
-text:"~Eh~ I think yes and no. [[o0:On the one hand]], social media helps you to stay in touch with people [[x0:who lives far]], like my cousins in Argentina. But [[o1:on the other hand]], ~eh~ when I take the metro [[x1:everybody are looking]] at their phones and nobody talks. ~Eh...~ [[x2:it's depend]] on how you use it. My [[p0:daughter]] is fourteen and she spends hours watching girls with perfect lives, and then she [[x3:feels bad with herself]]. That is the problem for me, the [[p1:comparison]]. ~Eh~ but I also met my best friend from the gym on Instagram, so... I think the [[p2:answer]] is to use it with limits. [[x4:I would like that the schools teach]] this, how to use it in a healthy way.",
+text:"~Eh~ I think yes and no. [[o0:On the one hand]], social media helps you to stay in touch with people [[x0:who lives far]], like my cousins in Argentina. But [[o1:on the other hand]], ~eh~ when I take the metro [[x1:everybody are looking]] at their phones and nobody talks. ~Eh...~ [[x2:it's depend]] on how you use it. My [[p0:daughter]] is fourteen and she spends hours [[s0:enganchada al móvil]] watching girls with perfect lives, and then she [[x3:feels bad with herself]]. That is the problem for me, the [[p1:comparison]]. ~Eh~ but I also met my best friend from the gym on Instagram, so... I think the [[p2:answer]] is to use it with limits. [[x4:I would like that the schools teach]] this, how to use it in a healthy way.",
 x:[["who lives far","who live far away","\"People\" es plural: live, sin s. Y \"far away\" al final de la frase.","\"People\" is plural: live, no s. And \"far away\" at the end of the sentence."],
 ["everybody are looking","everybody is looking","Everybody, nobody y somebody van siempre en singular.","Everybody, nobody and somebody always take the singular."],
 ["it's depend","it depends","No mezcles \"is\" con otro verbo. It depends, y listo.","Don't mix \"is\" with another verb. It depends, that's it."],
@@ -740,9 +822,10 @@ o:[["On the one hand","Conector perfecto para opinar.","Perfect linker for givin
 u:[["I think yes and no","I'd say it's a bit of both","Suena más natural y menos traducido.","Sounds more natural and less translated."],
 ["That is the problem for me","For me, the real issue is...","Empieza con tu punto de vista y suena más fluido.","Lead with your point of view and it flows better."],
 ["use it with limits","set some boundaries","Chunk muy usado al hablar de pantallas.","A very common chunk when talking about screens."]],
+s:[["enganchada al móvil","glued to her phone","\"Glued to her phone\" es justo lo que querías decir. Apréndelo como bloque.","\"Glued to her phone\" is exactly what you meant. Learn it as one chunk."]],
 next:["Everybody, nobody, somebody = singular. Antes del reto, di 3 frases con \"everybody is...\" y \"nobody knows...\".","Everybody, nobody, somebody = singular. Before the challenge, say 3 sentences with \"everybody is...\" and \"nobody knows...\"."]},
 life:{wpm:116,fillers:6,ftop:"eh",pauses:3,dims:{flu:74,gra:60,pro:80,nat:77,con:84},
-text:"So, ~eh~ I work at a [[p0:hotel]] reception in Málaga. Last summer [[x0:the system fell down]] and we couldn't check in the guests. There were like twenty people waiting and some of them were [[o0:getting really impatient]]. ~Eh...~ my manager wasn't there, so [[x1:I must to decide]] what to do. I [[x2:took a paper]] and wrote all the names and room numbers by hand, and I gave them the keys. Then I offered them a drink [[x3:for to wait more relaxed]]. ~Eh~ after two hours the system [[x4:returned to work]] and I put all the [[p1:data]] in. My manager was very happy and [[x5:she said me]] that I [[o1:handled it really well]]. I learned that [[o2:staying calm]] is the most important thing, more than the [[p2:technology]].",
+text:"So, ~eh~ I work at a [[p0:hotel]] reception in Málaga. Last summer [[x0:the system fell down]] and we couldn't check in the guests. There were like twenty people waiting and some of them were [[o0:getting really impatient]]. ~Eh...~ my manager wasn't there, so [[x1:I must to decide]] what to do. I [[x2:took a paper]] and wrote all the names and room numbers [[s0:a mano]], and I gave them the keys. Then I offered them a drink [[x3:for to wait more relaxed]]. ~Eh~ after two hours the system [[x4:returned to work]] and I put all the [[p1:data]] in. My manager was very happy and [[x5:she said me]] that I [[o1:handled it really well]]. I learned that [[o2:staying calm]] is the most important thing, more than the [[p2:technology]].",
 x:[["the system fell down","the system went down","Los sistemas \"go down\" o \"crash\". \"Fall down\" es para personas y cosas.","Systems \"go down\" or \"crash\". \"Fall down\" is for people and objects."],
 ["I must to decide","I had to decide","\"Must\" nunca lleva \"to\". Y en pasado se dice had to.","\"Must\" never takes \"to\". And in the past it's had to."],
 ["took a paper","grabbed a piece of paper","\"Paper\" (material) es incontable: a piece of paper.","\"Paper\" (the material) is uncountable: a piece of paper."],
@@ -756,6 +839,7 @@ o:[["getting really impatient","Chunk natural para describir a gente que espera.
 u:[["There were like twenty people waiting","There were about twenty people queuing","\"About\" es más claro que \"like\" para números.","\"About\" is clearer than \"like\" for numbers."],
 ["I put all the data in","I entered all the data","Más preciso en un contexto de trabajo.","More precise in a work context."],
 ["My manager was very happy","My manager was really pleased","\"Pleased\" suena más natural cuando alguien valora tu trabajo.","\"Pleased\" sounds more natural when someone values your work."]],
+s:[["a mano","by hand","Muy común: write it by hand, made by hand.","Very common: write it by hand, made by hand."]],
 next:["Practica \"say\" vs \"tell\": tell + persona (told me), say + lo que dijo (said that...). Usa los dos en tu próximo reto.","Practise \"say\" vs \"tell\": tell + person (told me), say + what was said (said that...). Use both in your next challenge."]}};
 
 const DIMNOTE={flu:["Pocas pausas largas, pero las muletillas cortan el ritmo.","Few long pauses, but fillers break your rhythm."],
@@ -767,7 +851,7 @@ con:["Hablas sin frenarte, aunque no sepas una palabra. Eso es fluidez.","You ke
 /* ---------- state ---------- */
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let lang=store.get("asc.lang","en"),view="today",lastResult=null,audioUrl=null;
+let lang=store.get("asc.lang","en"),view="today",lastResult=null,audioUrl=null,audioBlob=null;
 const t=k=>T[lang][k];
 const pad=n=>String(n).padStart(2,"0");
 const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
@@ -780,7 +864,7 @@ const dayNum=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getD
 function order(seed){const a=TOPICS.map((_,i)=>i);let s=seed;for(let i=a.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const topicFor=n=>order(Math.floor(n/TOPICS.length)+7)[n%TOPICS.length];
 const SPINS=5;
-if(location.hash==="#reset"){store.set("asc.hist",{sample:false,items:[]});try{localStorage.removeItem("asc.spin");localStorage.removeItem("asc.deck");localStorage.removeItem("asc.fcday");localStorage.removeItem("asc.decksample")}catch(e){}
+if(location.hash==="#reset"){store.set("asc.hist",{sample:false,items:[]});recDB.clear();try{localStorage.removeItem("asc.spin");localStorage.removeItem("asc.deck");localStorage.removeItem("asc.fcday");localStorage.removeItem("asc.decksample")}catch(e){}
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}}
 let spinSt=store.get("asc.spin",null);
 if(!spinSt||spinSt.d!==todayKey)spinSt={d:todayKey,n:0,seen:[topicFor(dayNum)]};
@@ -831,10 +915,10 @@ function applyLang(){
 function selBarOut(){const b=$("selBar");if(!b||b._out)return;b._out=true;b.id="";const p=b.firstElementChild;
   if(calm||!p||!p.animate){b.remove();return}p.style.animation="none";p.animate([{transform:"none",opacity:1},{transform:"translateY(24px)",opacity:0}],{duration:200,easing:"cubic-bezier(.3,.6,.4,1)",fill:"forwards"}).onfinish=()=>b.remove();setTimeout(()=>b.remove(),320)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selMode&&view==="cards"){const d=$("selDone");d&&d.click()}});
-function show(v){view=v;if(v!=="cards")selBarOut();document.body.classList.add("onToday");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vRec","rec"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"]])$(id).hidden=k!==v;
+function show(v){if(sayS&&sayS.page){sayAbort();pracId=null}view=v;if(v!=="cards")selBarOut();document.body.classList.add("onToday");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vRec","rec"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"]])$(id).hidden=k!==v;
   const tabOf={prog:"nProg",cards:"nCards",friends:"nFriends",set:"nSet"},cur=tabOf[v]||"nToday";
   for(const n of["nToday","nCards","nProg","nFriends","nSet"])$(n).setAttribute("aria-current",n===cur?"page":"false");
-  if(v==="prog"){calOff=0;calSel=null;histOpen=false;renderProg()}if(v==="cards")renderCards();if(v==="friends")renderFriends();window.scrollTo(0,0)}
+  if(v==="prog"){calOff=0;calSel=null;pStack=[];snaps.vProg.length=0;dropRec();renderProg()}if(v==="cards")renderCards();if(v==="friends")renderFriends();window.scrollTo(0,0)}
 const MAX=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=()=>MAX-((todayItem()||{}).n||0);
 const leftTxt=n=>n===1?t("left1"):t("leftN").replace("{n}",n);
 const band=s=>s>=75?"var(--green)":s>=60?"var(--blue)":"var(--orange)";
@@ -923,7 +1007,7 @@ async function startRec(){
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){err(t("noMic").replace("{m}",maxMin));return}
   chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   rec.onstop=()=>{const dur=(performance.now()-t0)/1000;cleanup();if(rec._cancel)return;
-    const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});setAudio(URL.createObjectURL(blob),false,extOf(blob.type));analyse(dur)};
+    const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});setAudio(URL.createObjectURL(blob),false,extOf(blob.type),blob);analyse(dur)};
   try{actx=new(window.AudioContext||window.webkitAudioContext)();const src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=64;src.connect(an)}catch(e){an=null}
   rec.start();rec._min=false;document.querySelector(".ring").classList.remove("ok");t0=performance.now();$("stopBtn").disabled=true;show("rec");loop();
 }
@@ -952,11 +1036,15 @@ $("fileIn").onchange=e=>{
   a.onloadedmetadata=()=>{let d=a.duration;if(!isFinite(d)){d=90}
     if(d<MINS-2){err(t("tooShort").replace("{d}",fmt(d)));return}
     if(d>MAXS()+5){err(t("tooLong").replace("{t}",fmt(MAXS())).replace("{d}",fmt(d)));return}
-    setAudio(url,false,(/\.([a-z0-9]{2,4})$/i.exec(f.name)||[,extOf(f.type)])[1].toLowerCase());analyse(d)};
+    setAudio(url,false,(/\.([a-z0-9]{2,4})$/i.exec(f.name)||[,extOf(f.type)])[1].toLowerCase(),f);analyse(d)};
   a.onerror=()=>err(t("badFile"));a.src=url;
 };
 let audioExt="webm";
-function setAudio(u,fromVid,ext){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=u;audioFromVideo=!!fromVid;audioExt=ext||(fromVid?"wav":"webm")}
+function setAudio(u,fromVid,ext,blob){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=u;audioBlob=blob||null;audioFromVideo=!!fromVid;audioExt=ext||(fromVid?"wav":"webm")}
+/* saved recordings: one per day (the day's best attempt), kept in IndexedDB on this device */
+const recDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open("asc",1);r.onupgradeneeded=()=>r.result.createObjectStore("rec");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  const run=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const tx=db.transaction("rec",mode),q=fn(tx.objectStore("rec"));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}));
+  return{put:(k,v)=>run("readwrite",st=>st.put(v,k)).catch(()=>{}),get:k=>run("readonly",st=>st.get(k)).catch(()=>null),clear:()=>run("readwrite",st=>st.clear()).catch(()=>{})}})();
 /* Download: a normal link on the iPhone site; inside claude.ai the viewer blocks links, so save through its downloads capability */
 let dlNs=null;try{if(window.claude&&claude.use)claude.use("downloads").then(n=>{dlNs=n}).catch(()=>{})}catch(e){}
 document.addEventListener("click",e=>{const a=e.target.closest(".keepRow a[download]");if(!a||!dlNs)return;e.preventDefault();
@@ -997,7 +1085,7 @@ $("vidIn").onchange=async e=>{
     $("vToday").classList.remove("busy");$("todayErr").innerHTML="";
     if(dur<MINS-2){err(t("tooShort").replace("{d}",fmt(dur)));return}
     if(dur>MAXS()+5){err(t("tooLong").replace("{t}",fmt(MAXS())).replace("{d}",fmt(dur)));return}
-    setAudio(URL.createObjectURL(blob),true);analyse(dur);
+    setAudio(URL.createObjectURL(blob),true,"wav",blob);analyse(dur);
   }catch(x){$("vToday").classList.remove("busy");err(t("badVideo"))}
 };
 
@@ -1010,7 +1098,8 @@ function analyse(dur){
     const allBest=hist.items.length?Math.max(...hist.items.map(x=>x.s)):0,st0=streak();
     lastResult=build(dur);lastResult.pb=hist.items.length>0&&lastResult.score>allBest;
     const prev=todayItem(),sc=lastResult.score,n=(prev?prev.n||1:0)+1;
-    const it=prev&&prev.s>=sc?Object.assign({},prev,{n,last:sc}):{d:todayKey,t:topicIdx,s:sc,dur:Math.round(dur),n,last:sc};
+    const isBest=!(prev&&prev.s>=sc),it=isBest?{d:todayKey,t:topicIdx,s:sc,dur:Math.round(dur),n,last:sc,dims:lastResult.dims}:Object.assign({},prev,{n,last:sc});
+    if(isBest&&audioBlob)recDB.put(todayKey,{blob:audioBlob,ext:audioExt,vid:audioFromVideo});
     lastResult.attempt=n;lastResult.added=addCards(lastResult.S);
     hist.items=hist.items.filter(x=>x.d!==todayKey);hist.items.unshift(it);saveHist();
     $("streakN").textContent=streak();renderDone();renderResult(lastResult);show("res");
@@ -1028,27 +1117,28 @@ function build(dur,ti=topicIdx){
 let tab=0;
 function transcriptHTML(S){
   let tx=S.text;(S.u||[]).forEach((r,i)=>{const j=tx.indexOf(r[0]);if(j<0||tx.lastIndexOf("[[",j)>tx.lastIndexOf("]]",j))return;tx=tx.slice(0,j)+`[[u${i}:${r[0]}]]`+tx.slice(j+r[0].length)});
-  return esc(tx).replace(/\[\[([xpou])(\d+):(.+?)\]\]/g,(m,k,i,w)=>`<span class="${k==="o"?"ok":k} mk" data-k="${k}" data-i="${i}" role="button" tabindex="0">${w}</span>`)
+  return esc(tx).replace(/\[\[([xpous])(\d+):(.+?)\]\]/g,(m,k,i,w)=>`<span class="${k==="o"?"ok":k==="s"?"es":k} mk" data-k="${k}" data-i="${i}" role="button" tabindex="0">${w}</span>`)
     .replace(/~(.+?)~/g,'<span class="f">$1</span>');
 }
 function tabBody(S){
   const L=lang==="es"?0:1;
-  if(tab===0)return`<div class="card" style="margin-top:0"><div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span>${(S.u||[]).length?`<span class="lu">${esc(t("tabs")[4])}</span>`:""}</div><p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p></div>`;
-  if(tab===1)return S.x.map(r=>`<div class="item"><span class="tag tx">X</span><span class="lab">${esc(t("said"))}</span><div class="said">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("");
-  if(tab===2)return S.p.map(r=>`<div class="item"><span class="tag tp">P</span><span class="fix">${esc(r[0])}</span><button class="listenBtn" data-say="${esc(r[0])}" aria-label="${esc(t("listen"))}: ${esc(r[0])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div style="margin-top:6px"><span class="lab">${esc(t("sounds"))}:</span> <b>${esc(r[1])}</b> · <span class="ipa">${esc(r[2])}</span></div><p class="why">${esc(r[3+L])}</p></div>`).join("");
+  if(tab===0)return`<div class="card" style="margin-top:0"><div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span>${(S.u||[]).length?`<span class="lu">${esc(t("tabs")[4])}</span>`:""}${(S.s||[]).length?`<span class="ls">${esc(t("lgS"))}</span>`:""}</div><p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p></div>`;
+  if(tab===1)return(S.s||[]).map(r=>`<div class="item"><span class="tag tes">ES</span><span class="lab">${esc(t("saidEs"))}</span><div class="said">${esc(r[0])}</div><span class="lab">${esc(t("inEn"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("")+S.x.map(r=>`<div class="item"><span class="tag tx">X</span><span class="lab">${esc(t("said"))}</span><div class="said">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("");
+  if(tab===2)return S.p.map(r=>`<div class="item"><span class="tag tp">P</span><span class="fix">${esc(r[0])}</span>${sayBtnHTML(r[0],"listenBtn")}<button class="listenBtn" data-say="${esc(r[0])}" aria-label="${esc(t("listen"))}: ${esc(r[0])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div style="margin-top:6px"><span class="lab">${esc(t("sounds"))}:</span> <b>${esc(r[1])}</b> · <span class="ipa">${esc(r[2])}</span></div><p class="why">${esc(r[3+L])}</p></div>`).join("");
   if(tab===3)return S.o.map(r=>`<div class="item"><span class="tag to">OK</span><span class="fix">${esc(r[0])}</span><p class="why">${esc(r[1+L])}</p></div>`).join("");
   return S.u.map(r=>`<div class="item"><span class="lab">${esc(t("said"))}</span><div>${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("");
 }
-function renderResult(R){
+function renderResult(R,root,past){root=root||$("vRes");const V=root,q=id=>V.querySelector("#"+id);
   const S=R.S,L=lang==="es"?0:1,lv=t("lv")[R.score>=90?3:R.score>=75?2:R.score>=60?1:0];
-  const counts=[S.x.length,S.p.length,S.o.length,S.u.length];
-  $("vRes").innerHTML=`
+  const aUrl=past?past.url:audioUrl,aVid=past?past.vid:audioFromVideo,aExt=past?past.ext:audioExt,aDay=past?past.d:todayKey;
+  const counts=[S.x.length+(S.s||[]).length,S.p.length,S.o.length,S.u.length];
+  V.innerHTML=`${past?`<div class="cdTop"><button class="rbtn" id="pastBack" aria-label="${esc(t("backS"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>${esc(past.date)}</h2><span style="width:44px"></span></div>`:""}
   <div class="scorehead">
     <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${band(R.score)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" class="arc" data-to="${326.7*(1-R.score/100)}"/></svg><b data-count="${R.score}">0</b><small>/ 100</small></div>
-    <div><div class="note" style="margin:0;font-weight:700">${esc(t("score"))}</div><div class="lvl">${esc(lv)}</div>${R.pb?`<span class="pb">${esc(t("pb"))}</span>`:""}<div class="note" style="margin:2px 0 0;font-weight:600">${esc(t("attempt").replace("{n}",R.attempt||1))}${todayItem()?` · ${esc(t("bestToday"))}: ${todayItem().s}`:""}</div><div class="serif" style="margin-top:4px">${esc(TOPICS[R.ti!=null?R.ti:topicIdx][1])}</div></div>
+    <div><div class="note" style="margin:0;font-weight:700">${esc(t("score"))}</div><div class="lvl">${esc(lv)}</div>${past?`<div class="pastMeta">${esc(past.n===1?t("try1"):t("tries").replace("{n}",past.n))}</div>`:`${R.pb?`<span class="pb">${esc(t("pb"))}</span>`:""}<div class="note" style="margin:2px 0 0;font-weight:600">${esc(t("attempt").replace("{n}",R.attempt||1))}${todayItem()?` · ${esc(t("bestToday"))}: ${todayItem().s}`:""}</div>`}<div class="serif" style="margin-top:4px">${esc(TOPICS[R.ti!=null?R.ti:topicIdx][1])}</div></div>
   </div>
-  ${audioUrl?`<audio controls src="${audioUrl}" aria-label="${esc(t("yourAudio"))}"></audio>${audioFromVideo?`<p class="note" style="margin-top:4px">${esc(t("fromVideo"))} · WAV 16 kHz</p>`:""}
-  <div class="keepRow"><a class="listenBtn" href="${audioUrl}" download="atomic-speaking-${todayKey}-${esc(t("attemptFile"))}-${R.attempt||1}.${audioExt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>${esc(t("download"))}</a><p class="note">${esc(t("keepRule"))}</p></div>`:""}
+  ${aUrl?`<audio controls src="${aUrl}" aria-label="${esc(t("yourAudio"))}"></audio>${aVid?`<p class="note" style="margin-top:4px">${esc(t("fromVideo"))} · WAV 16 kHz</p>`:""}
+  <div class="keepRow"><a class="listenBtn" href="${aUrl}" download="atomic-speaking-${aDay}${past?"":`-${esc(t("attemptFile"))}-${R.attempt||1}`}.${aExt}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>${esc(t("download"))}</a>${past?"":`<p class="note">${esc(t("keepRule"))}</p>`}</div>`:past?`<p class="note pastNo">${esc(t(past.sample?"sampleRec":"noRec"))}</p>`:""}
   <div class="stats stag">
     <div class="stat"><b>${fmt(R.dur)}</b><span>${esc(t("st")[0])}</span></div>
     <div class="stat"><b data-count="${S.wpm}">0</b><span>${esc(t("st")[1])}</span></div>
@@ -1060,28 +1150,336 @@ function renderResult(R){
   </div></div>
   <div class="tabs" role="tablist">${t("tabs").map((n,i)=>`<button role="tab" aria-selected="${i===tab}" data-tab="${i}">${esc(n)}${i?` · ${counts[i-1]}`:""}</button>`).join("")}</div>
   <div id="tabBody" class="stag" style="margin-top:12px">${tabBody(S)}</div>
-  ${R.added?`<div class="fcAdded"><span>${esc(t("fcAdded").replace("{n}",R.added))}</span><button id="goCards">${esc(t("fcGo"))}</button></div>`:""}
+  ${R.added&&!past?`<div class="fcAdded"><span>${esc(t("fcAdded").replace("{n}",R.added))}</span><button id="goCards">${esc(t("fcGo"))}</button></div>`:""}
   <div class="next"><h2 class="sm">${esc(t("nextT"))}</h2><p>${esc(S.next[L])}</p></div>
-  <div class="actions">${leftToday()>0?`<button class="btn primary" id="againBtn">${esc(t("againN").replace("{n}",leftToday()))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("noLeft"))}</p>`}<button class="btn ghost" id="backBtn">${esc(t("back"))}</button></div>`;
-  $("vRes").querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;$("vRes").querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));const tb=$("tabBody");tb.innerHTML=tabBody(S);tb.classList.remove("stag");void tb.offsetWidth;tb.classList.add("stag");prefetchSounds(S)});
+  ${past?"":`<div class="actions">${leftToday()>0?`<button class="btn primary" id="againBtn">${esc(t("againN").replace("{n}",leftToday()))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("noLeft"))}</p>`}<button class="btn ghost" id="backBtn">${esc(t("back"))}</button></div>`}`;
+  V.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;V.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));const tb=q("tabBody");tb.innerHTML=tabBody(S);tb.classList.remove("stag");void tb.offsetWidth;tb.classList.add("stag");prefetchSounds(S)});
   prefetchSounds(S);
-  $("tabBody").onclick=e=>{const m=e.target.closest(".mk");if(m){openFix(S,m.dataset.k,+m.dataset.i);return}const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)};
-  $("tabBody").onkeydown=e=>{const m=e.target.closest(".mk");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openFix(S,m.dataset.k,+m.dataset.i)}};
-  countUp($("vRes"));setTimeout(()=>{const a=$("vRes").querySelector(".arc");if(a)a.style.strokeDashoffset=a.dataset.to},40);
+  q("tabBody").onclick=e=>{const m=e.target.closest(".mk");if(m){openFix(S,m.dataset.k,+m.dataset.i);return}const si=e.target.closest("[data-sayit]");if(si){openSay(si.dataset.sayit);return}const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)};
+  q("tabBody").onkeydown=e=>{const m=e.target.closest(".mk");if(m&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openFix(S,m.dataset.k,+m.dataset.i)}};
+  countUp(V);setTimeout(()=>{const a=V.querySelector(".arc");if(a)a.style.strokeDashoffset=a.dataset.to},40);
+  if(past){q("pastBack").onclick=closePast;return}
   const ab=$("againBtn");if(ab)ab.onclick=()=>{show("today");startRec()};
   $("backBtn").onclick=()=>show("today");
   const gc=$("goCards");if(gc)gc.onclick=()=>{show("cards");startStudy()};
 }
 
 /* ---------- progress ---------- */
-let histOpen=false,progY=0;
-const histLi=(x,loc)=>`<li><div><strong>${esc(TOPICS[x.t][1])}</strong><small>${esc(new Date(x.d+"T12:00").toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"}))} · ${fmt(x.dur)}</small></div><b>${x.s}</b></li>`;
+/* ---------- Say it: practise a phrase out loud (scoring is simulated in the prototype) ---------- */
+const MIC_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',STOP_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>';
+const SPK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let sayS=null,sayLog=store.get("asc.say",{});
+const sayKey=p=>String(p).trim().toLowerCase(),sayWords=p=>String(p).split(/\s+/).filter(Boolean),bare=w=>w.replace(/[^A-Za-z']/g,"");
+const sayBtnHTML=(ph,cls)=>`<button class="${cls||"listenBtn"}" data-sayit="${esc(ph)}">${MIC_SVG}${esc(t("sayIt"))}</button>`;
+function sayHash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+const sylls=w=>(w.toLowerCase().match(/[aeiouy]+/g)||[]).length;
+function sayHard(ws){let bi=0,bs=-1;ws.forEach((w,i)=>{const x=bare(w).toLowerCase();const sc=sylls(x)+(/th/.test(x)?3:0)+(/^s[ptkcmnlw]/.test(x)?2:0)+(/ed$/.test(x)?1:0);if(sc>bs){bs=sc;bi=i}});return bi}
+function sayTip(w){const x=bare(w).toLowerCase(),L=lang==="es"?0:1;
+  if(/th/.test(x))return["TH: pon la lengua entre los dientes y sopla suave. No es una t ni una d.","TH: put your tongue between your teeth and blow softly. It's not a t or a d."][L];
+  if(/^s[ptkcmnlw]/.test(x))return["Empieza directo con la s, sin una \"e\" delante: sss... y la palabra.","Start straight on the s, with no \"e\" in front: sss... then the word."][L];
+  if(/ed$/.test(x)&&x.length>4)return["La -ed: después de t o d suena /ɪd/; si no, solo /t/ o /d/ (worked suena \"workt\").","The -ed: after t or d it's /ɪd/; otherwise just /t/ or /d/ (worked sounds like \"workt\")."][L];
+  if(sylls(x)>=3)return["Palabra larga: busca la sílaba fuerte y dila más alta y más larga.","Long word: find the strong syllable and say it louder and longer."][L];
+  return["Escúchala despacio y copia el sonido de la vocal.","Listen to it slowly and copy the vowel sound."][L]}
+function sayAbort(){if(!sayS)return;clearTimeout(sayS.timer);const r=sayS.rec;if(r&&r.state==="recording"){r._cancel=true;r.stop()}if(sayS.stream)sayS.stream.getTracks().forEach(x=>x.stop());sayS=null}
+function openSay(phrase){sayAbort();const sh=$("dict");
+  if(sh.hidden||sh._out){dictRet=document.activeElement;sheetShow(sh);document.body.style.overflow="hidden";$("dictClose").setAttribute("aria-label",t("close"))}
+  $("dictT").textContent=t("sayT");$("dictForm").hidden=true;sayS={phrase:String(phrase).trim(),q:id=>$("dictBody").querySelector("#"+id),render:renderSay};renderSay();setTimeout(()=>{const m=$("sayMic");if(m)m.focus()},60)}
+function renderSay(res){const ph=sayS.phrase,ws=sayWords(ph),lg=sayLog[sayKey(ph)];
+  const cls=v=>v>=85?"g":v>=70?"o":"b";
+  let rh="";if(res){const hw=ws[res.hard],hv=res.w[res.hard],v=res.score>=85?t("sayGreat"):res.score>=70?t("sayAlmost"):t("sayAgainV");
+    rh=`<div class="sayScore" style="--c:${band(res.score)}"><b>${res.score}</b><div><strong>${esc(v)}</strong></div></div>
+    ${hv<85?`<div class="sayTip"><span class="lab" style="margin-top:0">${esc(t("sayWatch"))}: <b style="color:var(--ink)">${esc(bare(hw))}</b></span><p>${esc(sayTip(hw))}</p><button class="listenBtn" data-say="${esc(bare(hw))}">${SPK_SVG}${esc(bare(hw))}</button></div>`:""}
+    ${res.url?`<span class="lab">${esc(t("sayYou"))}</span><audio controls src="${res.url}"></audio>`:""}
+    <p class="note">${esc(t(res.demo?"sayDemo":"sayNote"))}</p>`}
+  $("dictBody").innerHTML=`<div class="say"><span class="lab" style="margin-top:0">${esc(t("sayLead"))}</span>
+    <div class="sayTarget">${ws.map((w,i)=>`<span${res?` class="${cls(res.w[i])}"`:""}>${esc(w)}</span>`).join(" ")}</div>
+    <div class="listenRow" style="justify-content:flex-start"><button class="listenBtn" data-say="${esc(ph)}">${SPK_SVG}${esc(t("listen"))}</button></div>
+    ${rh}
+    <button class="sayMic" id="sayMic" aria-label="${esc(res?t("sayRetry"):t("sayMicL"))}">${MIC_SVG}</button>
+    <p class="note" id="sayStatus" role="status">${esc(res?t("sayRetry"):t("sayTap"))}</p>
+    ${lg?`<p class="note sayBest">${esc((lg.n===1?t("sayBest1"):t("sayBest")).replace("{b}",lg.best).replace("{n}",lg.n))}</p>`:""}</div>`;
+  $("dictBody").querySelector("#sayMic").onclick=sayToggle}
+async function sayToggle(){if(!sayS)return;const m=sayS.q("sayMic");
+  if(sayS.rec&&sayS.rec.state==="recording"){sayS.rec.stop();return}
+  if(sayS.busy)return;sayS.busy=true;const S0=sayS;
+  const lim=Math.min(15,Math.max(3,1.5+sayWords(S0.phrase).length*0.8))*1000;
+  m.classList.add("rec");m.innerHTML=STOP_SVG;m.setAttribute("aria-label",t("sayStopL"));sayS.q("sayStatus").textContent=t("sayListening");
+  let stream=null;try{if(navigator.mediaDevices&&window.MediaRecorder)stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){stream=null}
+  if(sayS!==S0){stream&&stream.getTracks().forEach(x=>x.stop());return}
+  if(!stream){S0.demo=true;S0.timer=setTimeout(()=>sayFinish(S0,null,null),2200);m.onclick=()=>{clearTimeout(S0.timer);sayFinish(S0,null,null)};return}
+  S0.stream=stream;const ch=[],rec=new MediaRecorder(stream);S0.rec=rec;rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+  rec.onstop=()=>{clearTimeout(S0.timer);stream.getTracks().forEach(x=>x.stop());if(rec._cancel)return;const dur=(performance.now()-S0.t0)/1000;
+    sayFinish(S0,dur,URL.createObjectURL(new Blob(ch,{type:rec.mimeType||"audio/webm"})))};
+  rec.start();S0.t0=performance.now();S0.timer=setTimeout(()=>rec.state==="recording"&&rec.stop(),lim)}
+function sayFinish(S0,dur,url){if(sayS!==S0)return;const m=S0.q("sayMic");
+  if(dur!=null&&dur<0.6){S0.busy=false;S0.rec=null;S0.render(S0.last);S0.q("sayStatus").textContent=t("sayQuiet");return}
+  m.classList.remove("rec");m.innerHTML=MIC_SVG;m.disabled=true;S0.q("sayStatus").textContent=t("sayCheck");
+  setTimeout(()=>{if(sayS!==S0)return;const k=sayKey(S0.phrase),ws=sayWords(S0.phrase),lg=sayLog[k]||{n:0,best:0},n=lg.n,h=sayHash(k),hard=sayHard(ws);
+    if(S0.scoreFn){const R=S0.scoreFn(n,h);sayLog[k]={n:n+1,best:Math.max(lg.best||0,R.score),last:R.score,d:todayKey};store.set("asc.say",sayLog);
+      S0.busy=false;S0.rec=null;S0.last=Object.assign(R,{url,demo:!!S0.demo,n:n+1});S0.render(S0.last);return}
+    const w=ws.map((x,i)=>{const r=((h>>>(i%16))+i*37+n*11)%100/100;return i===hard?Math.min(96,Math.round(52+r*14+n*13)):Math.min(99,Math.round(82+r*17))});
+    const score=Math.round(w.reduce((a,b)=>a+b,0)/w.length);
+    sayLog[k]={n:n+1,best:Math.max(lg.best||0,score),last:score,d:todayKey};store.set("asc.say",sayLog);
+    S0.busy=false;S0.rec=null;renderSay({w,score,hard,url,demo:!!S0.demo});
+    if(view==="cards"&&study&&study.i<study.q.length){const c=deck.find(x=>x.id===study.q[study.i]);if(c&&c.k==="p"&&sayKey(c.r[0])===k){study.saidI=study.i;syncGate()}}if(score>=85)try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}},700)}
+
+/* ---------- pronunciation practice page (from a card's "Practise this one") ---------- */
+let pracId=null,pracY=0;
+const PH_RE=/tʃ|dʒ|eɪ|aɪ|ɔɪ|oʊ|aʊ|əʊ|ɪə|eə|ʊə|iː|uː|ɑː|ɔː|ɜː|ər|[a-zæɑɒɔəɛɜɪʊʌθðʃʒŋɹɾ]/g;
+const phonemes=ipa=>String(ipa||"").replace(/[\/ˈˌ.\s]/g,"").match(PH_RE)||[];
+const PH_EX={"θ":"think","ð":"this","iː":"see","ɪ":"sit","eɪ":"day","æ":"cat","ə":"about","ʌ":"cup","ɑː":"father","ɒ":"hot","ɔː":"law","oʊ":"go","əʊ":"go","ʊ":"book","uː":"food","aɪ":"my","aʊ":"now","ɜː":"bird","ər":"teacher","v":"very","b":"boy","z":"zoo","ʃ":"she","ʒ":"vision","dʒ":"job","tʃ":"chair","h":"hat","ɹ":"red","r":"red","ŋ":"sing","j":"yes","w":"we","s":"sun","p":"pen","t":"top","d":"dog","k":"cat","g":"go","f":"fish","l":"leg","m":"man","n":"no","e":"bed","ɛ":"bed"};
+const PH_TIP={"θ":["Lengua entre los dientes y sopla suave. No es una t ni una s.","Tongue between your teeth and blow softly. It's not a t or an s."],
+"ð":["Como la θ pero con voz: lengua entre los dientes y haz vibrar la garganta.","Like θ but voiced: tongue between your teeth and let your throat buzz."],
+"iː":["Larga, con los labios estirados como en una sonrisa.","Long, with your lips stretched like a smile."],
+"ɪ":["Corta y relajada, entre la i y la e del español.","Short and relaxed, between the Spanish i and e."],
+"eɪ":["Dos sonidos: empieza en e y desliza hacia i: \"ei\".","Two sounds: start on e and glide to i: \"ay\"."],
+"æ":["Abre mucho la boca, entre la a y la e.","Open your mouth wide, between a and e."],
+"ə":["La schwa: una vocal relajada y corta, sin fuerza. Casi no se oye.","The schwa: a short, relaxed vowel with no force. You barely hear it."],
+"ʌ":["Una a corta y relajada, con la boca medio abierta.","A short, relaxed a, with your mouth half open."],
+"ɔː":["Una o larga con los labios redondeados.","A long o with rounded lips."],
+"oʊ":["Empieza en o y cierra los labios hacia u: \"ou\".","Start on o and close your lips toward u: \"oh-oo\"."],
+"ər":["Vocal relajada con la lengua hacia atrás, sin tocar el paladar.","A relaxed vowel with your tongue pulled back, not touching the roof of your mouth."],
+"v":["Dientes de arriba sobre el labio de abajo y haz vibrar. No es una b.","Top teeth on your bottom lip and buzz. It's not a b."],
+"z":["Como una s pero con voz, que zumbe como una abeja.","Like an s but voiced, buzzing like a bee."],
+"h":["Solo aire, suave, como empañar un cristal. No es una j española.","Just air, soft, like fogging up a window. It's not a Spanish j."],
+"ɹ":["La lengua no toca nada: se curva hacia atrás. No es una r vibrante.","Your tongue doesn't touch anything: it curls back. It's not a rolled r."],
+"dʒ":["Como \"ch\" pero con voz: job, just.","Like \"ch\" but voiced: job, just."],
+"ʃ":["Labios hacia fuera y sopla: \"sh\", como pedir silencio.","Lips forward and blow: \"sh\", like asking for quiet."],
+"ŋ":["Sonido nasal al fondo de la boca, sin decir la g.","A nasal sound at the back of your mouth, without saying the g."]};
+const PH_PRI=["θ","ð","æ","eɪ","iː","ɪ","ʌ","ə","oʊ","ɔː","ər","v","z","dʒ","ʃ","h","ɹ","ŋ"];
+function pracScore(c,n,h){const P=phonemes(c.r[2]);let hard=-1;for(const x of PH_PRI){const i=P.indexOf(x);if(i>=0){hard=i;break}}
+  if(hard<0&&P.length)hard=P.length-1;
+  const pw=P.map((x,i)=>{const r=((h>>>(i%16))+i*29+n*7)%100/100;return i===hard?Math.min(96,Math.round(50+r*15+n*14)):Math.min(99,Math.round(80+r*19))});
+  const syl=String(c.r[1]||"").split("-").filter(Boolean),strong=Math.max(0,syl.findIndex(x=>/[A-Z]/.test(x)&&x===x.toUpperCase()));
+  const stressOk=syl.length<2||n>0||((h>>>3)%3)!==0,wrong=stressOk?-1:(strong+1)%syl.length;
+  const base=pw.length?pw.reduce((a,b)=>a+b,0)/pw.length:80;
+  return{pw,hard,syl,strong,stressOk,wrong,score:Math.max(30,Math.round(base-(stressOk?0:8)))}}
+function pracSentence(c){const w=String(c.r[0]).toLowerCase();
+  for(const S of Object.values(SAMPLES)){if(!(S.p||[]).some(r=>r[0].toLowerCase()===w))continue;
+    /* use the corrected version of the sentence: mistakes, Spanish words and translated phrases fixed */
+    let tx=S.text.replace(/\[\[([xpous])(\d+):(.+?)\]\]/g,(m,k,i,w)=>k==="x"&&S.x[i]?S.x[i][1]:k==="s"&&S.s&&S.s[i]?S.s[i][1]:w);
+    tx=tx.replace(/~(.+?)~/g,"").replace(/\s+,/g,",").replace(/\s{2,}/g," ");
+    (S.u||[]).forEach(r=>{const lw=x=>x.toLowerCase().includes(w);if(r[1].includes("...")||(lw(r[0])&&!lw(r[1])))return;tx=tx.replace(r[0],r[1])});
+    const parts=tx.match(/[^.?!]+[.?!]+/g)||[tx],hit=parts.find(x=>new RegExp("\\b"+w+"\\b","i").test(x));
+    if(hit){let t0=hit.trim().replace(/^(so|okay|ok|eh|and|but),?\s+/i,"").replace(/^[,.\s]+/,"");
+      if(sayWords(t0).length>14){const cl=t0.split(/,\s+/).find(x=>new RegExp("\\b"+w+"\\b","i").test(x));if(cl){t0=cl.trim().replace(/^(and|but|so)\s+/i,"");if(!/[.?!]$/.test(t0))t0+="."}}return{t:t0.charAt(0).toUpperCase()+t0.slice(1),own:true}}}
+  return{t:(lang==="es"?"I want to say ":"I want to say ")+c.r[0]+" clearly.",own:false}}
+function sentScore(c,sent,n,h){const ws=sayWords(sent),wi=Math.max(0,ws.findIndex(x=>bare(x).toLowerCase()===String(c.r[0]).toLowerCase())),R=pracScore(c,n,(h^sayHash(sayKey(c.r[0])))>>>0);
+  const w=ws.map((x,i)=>i===wi?R.score:Math.min(99,Math.round(80+((h>>>(i%16))+i*37+n*11)%100/100*19)));
+  return Object.assign(R,{w,wi,score:Math.round((w.reduce((a,b)=>a+b,0)/w.length+R.score)/2)})}
+function ipaSpans(ipa,P,cl){const raw=String(ipa||"").replace(/[\/\s]/g,"");let pos=0,o="";
+  P.forEach((x,i)=>{const k=raw.indexOf(x,pos);if(k<0){o+=`<tspan class="${cl?cl(i):""}">${esc(x)}</tspan>`;return}o+=k>pos?`<tspan class="m">${esc(raw.slice(pos,k))}</tspan>`:"";o+=`<tspan class="${cl?cl(i):""}">${esc(x)}</tspan>`;pos=k+x.length});
+  return`<tspan class="m">/</tspan>${o}<tspan class="m">/</tspan>`}
+function gaugeSVG(v,ipa,P,cl){const c=v==null?"var(--muted)":v>=85?"var(--green)":v>=70?"var(--orange)":"var(--red)",n=(String(ipa||"").length||1),fs=n>9?Math.max(16,Math.round(22*9/n)):22,has=!!ipa;
+  return`<svg class="gauge" viewBox="0 0 200 200" style="--gc:${c}" role="img" aria-label="${v==null?"":v+"%"} ${esc(ipa||"")}"><circle class="tr" cx="100" cy="100" r="84"/>${v==null?"":`<circle class="vl" cx="100" cy="100" r="84" pathLength="100" stroke-dasharray="100 100" style="stroke-dashoffset:${100-v}"/>`}
+    ${v==null?"":`<text class="sc" x="100" y="${has?100:114}">${v}%</text>`}${has?`<text class="ip" x="100" y="${v==null?107:136}" style="font-size:${v==null?Math.round(fs*1.3):fs}px">${ipaSpans(ipa,P,cl)}</text>`:""}</svg>`}
+function pracHTML(c,res){const ph=c.r[0],ipa=c.r[2]||"",sl=c.r[1]||"",P=phonemes(ipa),lg=sayLog[sayKey(sayS.phrase)],L=lang==="es"?0:1;
+  const cls=v=>v>=85?"g":v>=70?"o":"b",st=sayS.step,se=sayS.sent,done1=!!sayS.res[1],ws=sayWords(se.t);
+  const fb=(v,w)=>esc(v>=85?t("fbG"):v>=70?t("fbO"):t(w?"fbBw":"fbB"));
+  const tipHTML=()=>{const hp=P[res.hard],hv=res.pw[res.hard],ex=PH_EX[hp];if(!hp||hv>=85)return"";
+    return`<p class="pxMore">${ex?esc(t("pracLike").replace("{e}",ex))+". ":""}${esc((PH_TIP[hp]||["Escúchalo despacio y copia el sonido, primero solo y luego en la palabra.","Listen to it slowly and copy the sound, first on its own and then in the word."])[L])}</p>
+      <div class="listenRow">${ex?`<button class="listenBtn" data-say="${esc(ex)}">${SPK_SVG}${esc(ex)}</button>`:""}<button class="listenBtn" data-say="${esc(ph)}">${SPK_SVG}${esc(ph)}</button></div>`};
+  const stress=()=>res&&res.syl.length>1?`<div class="pxSec"><span class="lab">${esc(t("pracStress"))}</span><div class="snds">${res.syl.map((x,i)=>`<span class="syl${i===res.strong?" st":""}${i===res.wrong?" wr":""}">${esc(x.toLowerCase())}</span>`).join("")}</div>
+      <p class="note" style="margin:8px 0 0">${esc(res.stressOk?t("pracStressOk").replace("{s}",res.syl[res.strong].toUpperCase()):t("pracStressBad").replace("{w}",res.syl[res.wrong].toUpperCase()).replace("{s}",res.syl[res.strong].toUpperCase()))}</p></div>`:"";
+  const steps=`<div class="pxSteps" role="list"><button data-st="1"${st===1?' aria-current="step"':""}${done1?' class="done"':""}>${esc(t("pracS1"))}</button><button data-st="2"${st===2?' aria-current="step"':""}${done1?"":" disabled"}>${esc(t("pracS2"))}</button></div>`;
+  let head,body;
+  if(st===1){
+    head=`<div class="pxWord"><h1>${esc(ph)}</h1><button class="pxL" data-say="${esc(ph)}" aria-label="${esc(t("listen"))}">${SPK_SVG}</button></div>
+      ${sl?`<p class="pxSub">${esc(t("sounds"))}: <b>${esc(sl)}</b></p>`:`<p class="pxSub"></p>`}`;
+    body=res?`${gaugeSVG(res.score,ipa,P,i=>cls(res.pw[i]))}<ul class="pxRows">${P.map((x,i)=>{const v=res.pw[i];return`<li class="pxRow"><span class="pxTile ipa">/${esc(x)}/</span><span class="pxPill ${cls(v)}"><span class="${cls(v)}">${v}%</span></span><div><span class="fb ${cls(v)}">${fb(v)}</span></div>${i===res.hard&&tipHTML()?`<div class="pxX">${tipHTML()}</div>`:""}</li>`}).join("")}</ul>${stress()}`
+      :`${gaugeSVG(null,ipa,P)}<p class="pxEmpty">${esc(t("pxTap"))}</p>`;
+  }else{
+    head=`<div class="pxCard" style="margin-bottom:14px;padding-bottom:16px"><span class="lab" style="margin-top:0">${esc(t("pxIn"))}</span>
+      <p class="pxSent">${ws.map((x,i)=>{const isW=bare(x).toLowerCase()===String(ph).toLowerCase(),inner=esc(x);return res?`<span class="${cls(res.w[i])}">${inner}</span>`:isW?`<mark>${inner}</mark>`:inner}).join(" ")}</p>
+      ${se.own?`<p class="pxSub" style="margin-top:-10px">${esc(t("pracFromYou"))}</p>`:""}
+      <div class="listenRow" style="justify-content:flex-start;margin:-6px 0 0"><button class="listenBtn" data-say="${esc(se.t)}">${SPK_SVG}${esc(t("listen"))}</button><button class="listenBtn" data-say="${esc(ph)}">${SPK_SVG}${esc(ph)}</button></div></div>`;
+    body=res?`${gaugeSVG(res.score,ipa,P,i=>cls(res.pw[i]))}<ul class="pxRows" style="margin-top:10px">${ws.map((x,i)=>{const v=res.w[i],isW=i===res.wi;return`<li class="pxRow"><span class="pxTile">${esc(bare(x))}</span><span class="pxPill ${cls(v)}"><span class="${cls(v)}">${v}%</span></span><div><span class="fb ${cls(v)}">${fb(v,1)}</span></div>${isW&&tipHTML()?`<div class="pxX">${tipHTML()}</div>`:""}</li>`}).join("")}</ul>${stress()}`
+      :`${gaugeSVG(null,ipa,P)}<p class="pxEmpty">${esc(t("pxTap2"))}</p>`;
+  }
+  const btn=st===1?`<button id="pracNext"${res?"":" disabled"}>${esc(t("pracNext"))}</button>`:`<button id="pracDone"${res?"":" disabled"}>${esc(t("pracDone"))}</button>`;
+  return`<div class="px"><div class="pxTop"><button class="rbtn" id="pracBack" aria-label="${esc(t("pxClose"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>${steps}</div>
+  ${head}<div class="pxCard">${body}</div>
+  <button class="sayMic" id="sayMic" aria-label="${esc(res?t("sayRetry"):t("sayMicL"))}">${MIC_SVG}</button>
+  <p class="note" id="sayStatus" role="status">${esc(res?t("sayRetry"):t("sayTap"))}</p>
+  ${lg?`<p class="note sayBest">${esc((lg.n===1?t("sayBest1"):t("sayBest")).replace("{b}",lg.best).replace("{n}",lg.n))}</p>`:""}
+  ${res&&res.url?`<div class="card"><span class="lab" style="margin-top:0">${esc(t("sayYou"))}</span><audio controls src="${res.url}" style="width:100%;margin-top:6px"></audio></div>`:""}
+  ${res?`<p class="note">${esc(t(res.demo?"sayDemo":"sayNote"))}</p>`:""}
+  </div>`+`<template id="pxBtn">${btn}</template>`}
+function renderPrac(){const c=deck.find(x=>x.id===pracId);if(!c){pracId=null;return false}const V=$("vCards");
+  if(!sayS||sayS.pracId!==pracId){sayAbort();const se=pracSentence(c);
+    sayS={phrase:c.r[0],pracId,page:true,step:1,sent:se,res:{},q:id=>V.querySelector("#"+id),render:r=>{if(r)sayS.res[sayS.step]=r;renderPrac()},
+      scoreFn:(n,h)=>sayS.step===1?pracScore(c,n,h):sentScore(c,se.t,n,h)}}
+  V.innerHTML=pracHTML(c,sayS.res[sayS.step]);
+  let bar=document.getElementById("pxBar");if(!bar){bar=document.createElement("div");bar.id="pxBar";bar.className="pxBar";document.body.appendChild(bar)}
+  const tp=V.querySelector("#pxBtn");bar.innerHTML=tp.innerHTML;tp.remove();
+  const go=st=>{if(!sayS||sayS.busy)return;sayS.step=st;sayS.phrase=st===1?c.r[0]:sayS.sent.t;sayS.last=sayS.res[st];renderPrac();window.scrollTo(0,0)};
+  V.querySelectorAll(".pxSteps [data-st]").forEach(b=>b.onclick=()=>go(+b.dataset.st));const nx=bar.querySelector("#pracNext");if(nx)nx.onclick=()=>go(2);
+  V.querySelector("#sayMic").onclick=sayToggle;V.querySelector("#pracBack").onclick=closePrac;const d=bar.querySelector("#pracDone");if(d)d.onclick=closePrac;
+  V.querySelectorAll("[data-say]").forEach(b=>b.onclick=()=>speak(b.dataset.say));return true}
+function openPrac(id){snapPush("vCards");pracY=scrollY;pracId=id;renderCards({quiet:true});window.scrollTo(0,0);slide("pushIn")}
+function closePrac(){if(!pracId)return;snapPop("vCards");sayAbort();pracId=null;renderCards({quiet:true});window.scrollTo(0,pracY);slide("popIn")}
+
+/* ---------- progress pages: a small stack (history, patterns, one pattern, a past challenge) ---------- */
+let pStack=[],pRec=null,pTok=0;
+const pTop=()=>pStack[pStack.length-1];
+const dayLbl=(d,loc,o)=>new Date(d+"T12:00").toLocaleDateString(loc,o||{weekday:"short",day:"numeric",month:"short"});
+const chev='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+const topBar=(title,id)=>`<div class="cdTop"><button class="rbtn" id="${id||"pBack"}" aria-label="${esc(t("backS"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>${esc(title)}</h2><span style="width:44px"></span></div>`;
+const histLi=(x,loc)=>`<li class="go"><button class="histBtn" data-d="${x.d}" aria-label="${esc(t("openDay"))}: ${esc(TOPICS[x.t][1])}, ${esc(dayLbl(x.d,loc))}, ${x.s}"><div><strong>${esc(TOPICS[x.t][1])}</strong><small>${esc(dayLbl(x.d,loc))} · ${fmt(x.dur)}</small></div><b>${x.s}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></li>`;
+function pastResult(x){const R=build(x.dur,x.t);if(x.dims){R.dims=x.dims}R.score=x.s;return R}
+function dropRec(){pTok++;if(pRec&&pRec.url)URL.revokeObjectURL(pRec.url);pRec=null}
+function progPush(e){snapPush("vProg");e.from=window.scrollY;pStack.push(e);renderProg();window.scrollTo(0,0);slide("pushIn","vProg")}
+function progBack(){if(!pStack.length)return;snapPop("vProg");const e=pStack.pop();if(e.k==="past")dropRec();renderProg();window.scrollTo(0,e.from||0);slide("popIn","vProg")}
+const closePast=progBack,openHist=()=>progPush({k:"hist"}),closeHist=progBack;
+function openPast(d){dropRec();const tok=pTok;
+  /* load the saved recording first (it takes a few ms) so the page renders once, with its audio */
+  const got=recDB.get(d),use=v=>{if(v&&v.blob&&!pRec)pRec={url:URL.createObjectURL(v.blob),ext:v.ext||"webm",vid:!!v.vid}};
+  Promise.race([got,new Promise(r=>setTimeout(r,400))]).then(v=>{if(tok!==pTok||view!=="prog")return;
+    use(v);tab=0;progPush({k:"past",d});
+    /* slow device: the recording arrived after the page was drawn, so add it now */
+    if(!pRec)got.then(v=>{const e=pTop();if(tok!==pTok||!e||e.k!=="past"||e.d!==d||!v||!v.blob)return;use(v);const y=window.scrollY;renderProg();window.scrollTo(0,y)})})}
+function renderPast(d){const x=hist.items.find(i=>i.d===d);if(!x){pStack.pop();return renderProg()}
+  const loc=lang==="es"?"es-ES":"en-GB",r=pRec;
+  renderResult(pastResult(x),$("vProg"),{d:x.d,n:x.n||1,date:dayLbl(x.d,loc,{weekday:"long",day:"numeric",month:"long"}),url:r&&r.url,ext:r&&r.ext,vid:r&&r.vid,sample:hist.sample})}
+
+/* ---------- patterns: mistakes that repeat across the saved analyses ---------- */
+const PKIND={g:["Gramática","Grammar","var(--red)"],o:["Orden de palabras","Word order","var(--red)"],p:["Pronunciación","Pronunciation","var(--blue)"],n:["Naturalidad","Naturalness","var(--orange)"],h:["Hábito","Habit","var(--gold)"]};
+/* which pattern each mistake in each analysis belongs to (x: mistakes, p: pronunciation, u: more natural) */
+const PTAG={story:{x:["perfect","colloc","verbPat","pastStory","toPurpose","article"],p:["longEE","sCluster","aEI"],u:["translated","subjRepeat","usedTo"],s:["spanish"]},
+opinion:{x:["agree","agree","auxMix","prep","verbPat"],p:["silent","stress","silent"],u:["translated","translated","translated"],s:["spanish"]},
+life:{x:["colloc","pastStory","article","toPurpose","colloc","verbPat"],p:["stress","aEI","stress"],u:[null,"translated","translated"],s:["spanish"]}};
+const PATS={
+verbPat:{k:"g",n:["Qué va detrás del verbo","What comes after the verb"],
+ w:["Pones a la persona justo detrás de verbos que no lo permiten: \"explained us\", \"said me\", \"I would like that...\". Es la estructura del español pasada al inglés.","You put the person straight after verbs that don't allow it: \"explained us\", \"said me\", \"I would like that...\". It's the Spanish structure carried into English."],
+ st:["Patrones verbales: explain something TO someone; tell + persona, say + lo que se dijo; would like / want + persona + to + verbo.","Verb patterns: explain something TO someone; tell + person, say + what was said; would like / want + person + to + verb."],
+ pr:["Di en voz alta 5 frases: \"She told me that...\", \"He explained the plan to us\", \"I'd like you to...\". Usa una en tu próximo reto.","Say 5 sentences out loud: \"She told me that...\", \"He explained the plan to us\", \"I'd like you to...\". Use one in your next challenge."]},
+toPurpose:{k:"g",n:["Para + verbo: to, no for","Purpose: to, not for"],
+ w:["Cuando explicas para qué haces algo, dices \"for\" + verbo (\"for communicate\", \"for to wait\"). En inglés el propósito es to + verbo, o so that + sujeto + can/could.","When you explain why you do something, you say \"for\" + verb (\"for communicate\", \"for to wait\"). In English, purpose is to + verb, or so that + subject + can/could."],
+ st:["El infinitivo de propósito: to + verbo, in order to, so that. \"For\" solo va delante de un sustantivo (for work, for my kids).","The infinitive of purpose: to + verb, in order to, so that. \"For\" only goes before a noun (for work, for my kids)."],
+ pr:["Termina en voz alta 5 frases: \"I study English to...\", \"I left early so that I could...\". Sin pensar en español.","Finish 5 sentences out loud: \"I study English to...\", \"I left early so that I could...\". Don't think in Spanish first."]},
+pastStory:{k:"g",n:["Mantener el pasado al contar","Keeping a story in the past"],
+ w:["Empiezas la historia en pasado y vuelves al presente a mitad (\"we understand\", \"I must decide\").","You start the story in the past and slip back into the present halfway (\"we understand\", \"I must decide\")."],
+ st:["El past simple de los verbos irregulares más usados y el pasado de los modales: must → had to, can → could.","The past simple of the most common irregular verbs, and the past of modals: must → had to, can → could."],
+ pr:["Cuenta tu día de ayer en 6 frases en voz alta, solo en past simple. Grábate y revisa cada verbo.","Tell yesterday in 6 sentences out loud, only past simple. Record yourself and check every verb."]},
+perfect:{k:"g",n:["\"The first time\" + present perfect","\"The first time\" + present perfect"],
+ w:["Después de \"it's the first time\" usas el presente. En inglés va present perfect (o past perfect si hablas del pasado).","After \"it's the first time\" you use the present. English needs the present perfect (or past perfect when it's in the past)."],
+ st:["Present perfect con experiencias: it's the first time I've..., it was the first time I'd...","Present perfect for experiences: it's the first time I've..., it was the first time I'd..."],
+ pr:["Di 3 frases con \"It's the first time I've...\" y 3 con \"It was the first time I'd...\" antes de tu próximo reto.","Say 3 sentences with \"It's the first time I've...\" and 3 with \"It was the first time I'd...\" before your next challenge."]},
+agree:{k:"g",n:["Concordancia sujeto y verbo","Subject and verb agreement"],
+ w:["El verbo no coincide con el sujeto: \"people who lives\", \"everybody are\".","The verb doesn't match the subject: \"people who lives\", \"everybody are\"."],
+ st:["People = plural (people live). Everybody, nobody, somebody = singular (everybody is).","People is plural (people live). Everybody, nobody and somebody are singular (everybody is)."],
+ pr:["Di 3 frases con \"everybody is...\" y 3 con \"people think...\". Repite hasta que salgan sin pensar.","Say 3 sentences with \"everybody is...\" and 3 with \"people think...\". Repeat until they come out without thinking."]},
+auxMix:{k:"g",n:["\"Is\" + otro verbo","\"Is\" + another verb"],
+ w:["Mezclas \"is\" con otro verbo en presente: \"it's depend\".","You mix \"is\" with another present verb: \"it's depend\"."],
+ st:["Present simple: it depends, she works. El verbo to be no va delante de otro verbo en presente.","Present simple: it depends, she works. \"Be\" doesn't go in front of another present verb."],
+ pr:["Di 5 frases en present simple con he, she o it, marcando la -s: \"It depends\", \"She works\".","Say 5 present simple sentences with he, she or it, stressing the -s: \"It depends\", \"She works\"."]},
+prep:{k:"g",n:["La preposición que va con cada palabra","The preposition each word takes"],
+ w:["Traduces la preposición del español: \"feel bad with\" en vez de \"feel bad about\".","You translate the preposition from Spanish: \"feel bad with\" instead of \"feel bad about\"."],
+ st:["Preposiciones dependientes: aprende cada adjetivo o verbo con su preposición como un bloque (feel bad about, good at, depend on).","Dependent prepositions: learn each adjective or verb with its preposition as one chunk (feel bad about, good at, depend on)."],
+ pr:["Haz tarjetas con el bloque entero, no la palabra sola, y di una frase con cada una.","Make cards with the whole chunk, not the word alone, and say a sentence with each."]},
+article:{k:"g",n:["Artículos y sustantivos contables","Articles and countable nouns"],
+ w:["Pones \"the\" donde el inglés no lo lleva (\"the next year\") o usas \"a\" con algo incontable (\"a paper\").","You add \"the\" where English doesn't use it (\"the next year\") or use \"a\" with something uncountable (\"a paper\")."],
+ st:["Sin \"the\" con next/last + tiempo y al hablar en general. Incontables con \"a piece of\": a piece of paper, a piece of advice.","No \"the\" with next/last + time or when you speak in general. Uncountables take \"a piece of\": a piece of paper, a piece of advice."],
+ pr:["Di 5 planes con \"next week / next year\" y 3 frases con \"a piece of...\".","Say 5 plans with \"next week / next year\" and 3 sentences with \"a piece of...\"."]},
+colloc:{k:"n",n:["La palabra que va con cada palabra","Words that go together"],
+ w:["Usas la palabra que tiene sentido en español, pero no es la que dice un nativo: \"very much lost\", \"the system fell down\".","You use the word that makes sense in Spanish, but not the one a native would say: \"very much lost\", \"the system fell down\"."],
+ st:["Collocations: completely lost, the system went down, was back up. Apunta el bloque entero cuando lo oigas.","Collocations: completely lost, the system went down, was back up. Write down the whole chunk when you hear it."],
+ pr:["Cada día, apunta 3 bloques de una serie o podcast y úsalos en voz alta en una frase tuya.","Every day, write down 3 chunks from a series or podcast and use them out loud in a sentence of your own."]},
+translated:{k:"n",n:["Frases traducidas del español","Sentences translated from Spanish"],
+ w:["Construyes la frase en español y la traduces. Se entiende, pero suena raro y te frena.","You build the sentence in Spanish and translate it. It's understood, but it sounds odd and slows you down."],
+ st:["Chunks para opinar y describir: I'd say it's a bit of both, the real issue is, set boundaries.","Chunks for giving opinions and describing: I'd say it's a bit of both, the real issue is, set boundaries."],
+ pr:["Antes del reto, elige 2 chunks de tu tarjeta de \"Más natural\" y oblígate a usarlos.","Before the challenge, pick 2 chunks from your \"More natural\" cards and make yourself use them."]},
+subjRepeat:{k:"o",n:["Repetir el sujeto","Repeating the subject"],
+ w:["Nombras al sujeto y lo repites con un pronombre: \"One old man, he explained\".","You name the subject and then repeat it with a pronoun: \"One old man, he explained\"."],
+ st:["Orden básico: sujeto + verbo, una sola vez. An old man explained...","Basic order: subject + verb, once. An old man explained..."],
+ pr:["Describe a 3 personas que conoces en una frase cada una, sin repetir he o she.","Describe 3 people you know in one sentence each, without repeating he or she."]},
+usedTo:{k:"g",n:["Hábitos del pasado: used to","Past habits: used to"],
+ w:["Para algo que hacías antes y ya no, usas \"I was always\". Lo natural es \"used to\".","For something you did before and don't any more, you use \"I was always\". The natural form is \"used to\"."],
+ st:["Used to + verbo para hábitos y estados del pasado: I used to be scared of...","Used to + verb for past habits and states: I used to be scared of..."],
+ pr:["Di 5 cosas que hacías de pequeño con \"I used to...\".","Say 5 things you did as a kid with \"I used to...\"."]},
+spanish:{k:"h",n:["Cambiar al español","Switching to Spanish"],
+ w:["Cuando no sabes una palabra en inglés, la dices en español. Pasa con palabras concretas: son huecos de vocabulario que puedes cerrar.","When you don't know a word in English, you say it in Spanish. It happens with specific words: they're vocabulary gaps you can close."],
+ st:["Las palabras que te faltaron (están abajo y ya en tus tarjetas). Y frases para salir del paso en inglés: \"I don't know the word, but it's like...\", \"the thing you use to...\".","The words you were missing (they're below and already in your cards). And phrases to get around a gap in English: \"I don't know the word, but it's like...\", \"the thing you use to...\"."],
+ pr:["Juego de describir: elige 5 palabras en español y explícalas en inglés sin decirlas, 20 segundos cada una. Así entrenas a no cambiar de idioma.","Describe game: pick 5 Spanish words and explain them in English without saying them, 20 seconds each. It trains you not to switch languages."]},
+filler:{k:"h",n:["La muletilla \"eh\"","The filler \"eh\""],
+ w:["Rellenas los silencios con \"eh\". Unas pocas no pasan nada, pero muchas cortan tu ritmo y suenan a duda.","You fill silences with \"eh\". A few are fine, but many break your rhythm and sound unsure."],
+ st:["Muletillas naturales en inglés: well, let me think, the thing is, you know. Y la pausa en silencio, que suena segura.","Natural English fillers: well, let me think, the thing is, you know. And the silent pause, which sounds confident."],
+ pr:["Habla 1 minuto sobre tu día y cada vez que vaya a salir \"eh\", haz una pausa en silencio. Grábate y cuenta.","Talk for 1 minute about your day and every time an \"eh\" is coming, pause in silence instead. Record yourself and count."]},
+stress:{k:"p",ipa:"ˈ",n:["El acento de palabra","Word stress"],
+ w:["Pones la fuerza en la sílaba equivocada en palabras largas (comparison, technology, hotel). Aunque cada sonido esté bien, así cuesta entenderte.","You put the stress on the wrong syllable in long words (comparison, technology, hotel). Even with every sound right, it makes you harder to understand."],
+ st:["Las terminaciones -tion, -sion, -ity, -ogy llevan el acento justo antes: techNOlogy, comPArison. Aprende cada palabra nueva con su acento.","Endings like -tion, -sion, -ity and -ogy put the stress just before them: techNOlogy, comPArison. Learn every new word with its stress."],
+ pr:["Da una palmada por sílaba y di la fuerte más alta y más larga: tech NO lo gy, 5 veces. Luego dentro de una frase.","Clap once per syllable and say the strong one louder and longer: tech NO lo gy, 5 times. Then inside a sentence."]},
+silent:{k:"p",ipa:"∅",n:["Letras mudas","Silent letters"],
+ w:["Pronuncias letras que en inglés no suenan: la gh de daughter, la w de answer.","You pronounce letters that are silent in English: the gh in daughter, the w in answer."],
+ st:["Letras mudas frecuentes: gh (daughter, night), w (answer, write), k (know), b (climb), l (walk).","Common silent letters: gh (daughter, night), w (answer, write), k (know), b (climb), l (walk)."],
+ pr:["Lee en voz alta: daughter, answer, write, know, walk. Tapa la letra muda con el dedo la primera vez.","Read out loud: daughter, answer, write, know, walk. Cover the silent letter with your finger the first time."]},
+aEI:{k:"p",ipa:"/eɪ/",n:["La a que suena \"ei\"","The a that sounds like \"ay\""],
+ w:["Lees la a como en español en palabras donde suena /eɪ/: data, pastries.","You read the a the Spanish way in words where it sounds /eɪ/: data, pastries."],
+ st:["La a en sílaba abierta o con e final suena /eɪ/: data, paper, basic, pastry, make.","An a in an open syllable or before a final e sounds /eɪ/: data, paper, basic, pastry, make."],
+ pr:["Pares mínimos en voz alta: pan / pain, mad / made, hat / hate. Exagera la \"ei\".","Minimal pairs out loud: pan / pain, mad / made, hat / hate. Exaggerate the \"ay\"."]},
+longEE:{k:"p",ipa:"/iː/",n:["La i larga /iː/","The long ee /iː/"],
+ w:["Haces corta la i larga: \"pipol\" en vez de people.","You make the long ee short: \"pipol\" instead of people."],
+ st:["/iː/ (sheep, people) es larga y con los labios estirados. /ɪ/ (ship) es corta y relajada.","/iː/ (sheep, people) is long with spread lips. /ɪ/ (ship) is short and relaxed."],
+ pr:["Pares mínimos: sheep / ship, leave / live, feet / fit. Sonríe en la larga.","Minimal pairs: sheep / ship, leave / live, feet / fit. Smile on the long one."]},
+sCluster:{k:"p",ipa:"/sp/ /st/",n:["S + consonante al empezar","S + consonant at the start"],
+ w:["Añades una e delante: \"espeak\", \"estudent\".","You add an e in front: \"espeak\", \"estudent\"."],
+ st:["En inglés la palabra puede empezar por s + consonante: speak, student, Spain, stop.","In English a word can start with s + consonant: speak, student, Spain, stop."],
+ pr:["Alarga la s como una serpiente y luego la palabra: sssspeak, ssstudent. Acórtala poco a poco.","Stretch the s like a snake, then the word: sssspeak, ssstudent. Shorten it little by little."]}};
+/* the sentence around a mistake, with the mistake highlighted */
+function ctxHTML(S,k,i,phrase){
+  let tx=S.text.replace(/\[\[([xpous])(\d+):(.+?)\]\]/g,(m,kk,ii,w)=>kk===k&&+ii===i?"\u0001"+w+"\u0002":w);
+  tx=k==="f"?tx.replace(/~(.+?)~/g,"\u0001$1\u0002"):tx.replace(/~(.+?)~/g,"$1");
+  if(k==="u")tx=tx.replace(phrase,"\u0001"+phrase+"\u0002");
+  const a=tx.indexOf("\u0001");if(a<0)return esc(phrase||"");
+  const st=Math.max(tx.lastIndexOf(". ",a),tx.lastIndexOf("? ",a),tx.lastIndexOf("! ",a));
+  const z=tx.indexOf("\u0002",a),ends=[".","?","!"].map(c=>tx.indexOf(c,z)).filter(n=>n>=0);
+  let sn=tx.slice(st<0?0:st+2,ends.length?Math.min(...ends)+1:tx.length).trim();
+  return esc(sn).replace(/\u0001/g,"<mark>").replace(/\u0002/g,"</mark>");
+}
+function patterns(){
+  const m={};
+  for(const x of hist.items){const cat=TOPICS[x.t][0],S=SAMPLES[cat],tg=PTAG[cat];if(!S||!tg)continue;
+    const add=(id,o)=>{if(!id||!PATS[id])return;const P=m[id]||(m[id]={id,occ:[],days:new Set(),n:0,last:""});P.occ.push(Object.assign({d:x.d,t:x.t},o));P.days.add(x.d);P.n+=o.w||1;if(x.d>P.last)P.last=x.d};
+    (tg.x||[]).forEach((id,i)=>S.x[i]&&add(id,{k:"x",i,said:S.x[i][0],fix:S.x[i][1]}));
+    (tg.p||[]).forEach((id,i)=>S.p[i]&&add(id,{k:"p",i,said:S.p[i][0],snd:S.p[i][1],ipa:S.p[i][2]}));
+    (tg.u||[]).forEach((id,i)=>S.u[i]&&add(id,{k:"u",i,said:S.u[i][0],fix:S.u[i][1]}));
+    (tg.s||[]).forEach((id,i)=>S.s&&S.s[i]&&add(id,{k:"s",i,said:S.s[i][0],fix:S.s[i][1]}));
+    if(S.fillers>=3)add("filler",{k:"f",i:0,said:S.ftop,w:S.fillers});
+  }
+  return Object.values(m).filter(P=>P.days.size>=2).sort((a,b)=>b.days.size-a.days.size||b.n-a.n);
+}
+const kName=k=>PKIND[k][lang==="es"?0:1];
+const patLi=P=>{const D=PATS[P.id],L=lang==="es"?0:1;return`<li class="go"><button class="histBtn" data-pat="${P.id}"><span class="patDot" style="--c:${PKIND[D.k][2]}"></span><div><strong>${esc(D.n[L])}</strong><small>${esc(kName(D.k))} · ${esc(t("patCount").replace("{n}",P.n).replace("{c}",P.days.size))}</small></div>${chev}</button></li>`};
+function patCardHTML(){const ps=patterns();
+  return`<div class="card"><h2 class="sm">${esc(t("patT"))}</h2>${ps.length?`<p class="note" style="margin:4px 0 2px">${esc(t("patIntro"))}</p><ul class="hist patList stag">${ps.slice(0,3).map(patLi).join("")}</ul>${ps.length>3?`<button class="linkBtn" id="seePats">${esc(t("patSee").replace("{n}",ps.length))}</button>`:""}`:`<p class="note">${esc(t("patNone"))}</p>`}</div>`}
+function renderPats(){const ps=patterns();
+  $("vProg").innerHTML=topBar(t("patT"))+`<p class="note" style="margin:0 4px 12px">${esc(t("patIntro"))}</p><div class="card" style="margin-top:0">${ps.length?`<ul class="hist patList">${ps.map(patLi).join("")}</ul>`:`<p class="note">${esc(t("patNone"))}</p>`}</div>`}
+function renderPat(id){const P=patterns().find(p=>p.id===id),D=PATS[id];if(!P||!D){pStack.pop();return renderProg()}
+  const L=lang==="es"?0:1,loc=lang==="es"?"es-ES":"en-GB",c=PKIND[D.k][2];
+  const grp=new Map();P.occ.forEach(o=>{if(!grp.has(o.d))grp.set(o.d,[]);grp.get(o.d).push(o)});
+  const days=[...grp.keys()].sort((a,b)=>a<b?1:-1);
+  const occHTML=o=>{const S=SAMPLES[TOPICS[o.t][0]];
+    return`<div class="occ"><p class="occQ">${ctxHTML(S,o.k,o.i,o.said)}</p>${
+      o.k==="p"?`<p class="occFix"><span class="lab" style="display:inline;margin:0">${esc(t("sounds"))}:</span> <b>${esc(o.snd)}</b> · <span class="ipa">${esc(o.ipa)}</span></p>`:
+      o.k==="f"?`<p class="occFix"><b style="color:var(--muted)">"${esc(o.said)}" × ${o.w}</b></p>`:
+      `<p class="occFix"><span class="lab" style="display:inline;margin:0">${esc(t(o.k==="s"?"inEn":"natural"))}:</span> <b>${esc(o.fix)}</b></p>`}${o.k!=="p"?"":(()=>{const ph=o.said,lg=sayLog[sayKey(ph)];return sayBtnHTML(ph,"linkBtn sayLink")+(lg?` <small class="note" style="margin:0">${esc(t("sayPract").replace("{b}",lg.best))}</small>`:"")})()}</div>`};
+  $("vProg").innerHTML=topBar(kName(D.k))+`
+  <div class="card patHead" style="margin-top:0;--c:${c}"><span class="kTag">${esc(kName(D.k))}</span><h3>${esc(D.n[L])}</h3>${D.ipa?`<span class="ipa">${esc(D.ipa)}</span>`:""}
+    <small class="note" style="display:block;margin:0">${esc(t("patCount").replace("{n}",P.n).replace("{c}",P.days.size))} · ${esc(t("patLast").replace("{d}",dayLbl(P.last,loc)))}</small>
+    <h2 class="sm" style="margin-top:16px">${esc(t("patWhat"))}</h2><p style="margin-top:4px">${esc(D.w[L])}</p></div>
+  <h2 class="patSec">${esc(t("patWhere"))}</h2>
+  ${days.map(d=>{const x=hist.items.find(i=>i.d===d);return`<div class="card patGrp" style="--c:${c}"><button class="histBtn" data-d="${d}" aria-label="${esc(t("openDay"))}: ${esc(TOPICS[x.t][1])}, ${esc(dayLbl(d,loc))}"><div><strong>${esc(TOPICS[x.t][1])}</strong><small>${esc(dayLbl(d,loc))} · ${x.s}</small></div>${chev}</button>${grp.get(d).map(occHTML).join("")}</div>`}).join("")}
+  <div class="next"><h2 class="sm" style="color:#fff">${esc(t("patHow"))}</h2><h3>${esc(t("patStudy"))}</h3><p>${esc(D.st[L])}</p><h3>${esc(t("patPractise"))}</h3><p>${esc(D.pr[L])}</p></div>`}
+
 function renderProg(){
+  const e=pTop();
+  if(e&&e.k==="past")return renderPast(e.d);
   const it=hist.items.slice().sort((a,b)=>a.d<b.d?1:-1);
-  if(histOpen){const loc=lang==="es"?"es-ES":"en-GB";
-    $("vProg").innerHTML=`<div class="cdTop"><button class="rbtn" id="histBack" aria-label="${esc(t("back"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>${esc(t("histT"))}</h2><span style="width:44px"></span></div>
-    <div class="card"><ul class="hist">${it.map(x=>histLi(x,loc)).join("")}</ul></div>`;
-    $("histBack").onclick=closeHist;return}
+  if(e){const loc=lang==="es"?"es-ES":"en-GB";
+    if(e.k==="hist")$("vProg").innerHTML=topBar(t("histT"))+`<div class="card" style="margin-top:0"><ul class="hist">${it.map(x=>histLi(x,loc)).join("")}</ul></div>`;
+    else if(e.k==="pats")renderPats();
+    else if(e.k==="pat")renderPat(e.id);
+    const b=$("pBack");if(b)b.onclick=progBack;wireHist();$("vProg").querySelectorAll("[data-sayit]").forEach(x=>x.onclick=()=>openSay(x.dataset.sayit));return}
   const best=it.length?Math.max(...it.map(x=>x.s)):0,avg=it.length?Math.round(it.reduce((a,b)=>a+b.s,0)/it.length):0;
   const loc=lang==="es"?"es-ES":"en-GB";
   const trend=it.slice(0,10).reverse();
@@ -1093,14 +1491,14 @@ function renderProg(){
   </div>
   <div class="card"><h2 class="sm">${esc(t("thisWeek"))}</h2><div class="week">${weekHTML()}</div></div>
   ${trend.length?`<div class="card"><h2 class="sm">${esc(t("score"))}</h2><div class="trend">${trend.map(x=>`<div>${x.s}<i style="height:${Math.max(8,x.s)}%;background:${band(x.s)}"></i></div>`).join("")}</div></div>`:""}
+  ${patCardHTML(loc)}
   <div class="card"><h2 class="sm">${esc(t("last"))}</h2>${it.length?`<ul class="hist stag">${it.slice(0,3).map(x=>histLi(x,loc)).join("")}</ul>${it.length>3?`<button class="linkBtn" id="seeHist">${esc(t("seeHist").replace("{n}",it.length))}</button>`:""}`:`<p class="note">${esc(t("empty"))}</p>`}
   ${hist.sample?`<p class="note">${esc(t("sampleHist"))}</p>`:""}</div>
   <div class="card" id="calCard">${calHTML()}</div>`;
-  wireCal();const sh=$("seeHist");if(sh)sh.onclick=openHist;
+  wireCal();wireHist();const sh=$("seeHist");if(sh)sh.onclick=openHist;const sp=$("seePats");if(sp)sp.onclick=()=>progPush({k:"pats"});
 }
-function openHist(){progY=window.scrollY;histOpen=true;renderProg();window.scrollTo(0,0);slide("pushIn","vProg")}
-function closeHist(){if(!histOpen)return;histOpen=false;renderProg();window.scrollTo(0,progY);slide("popIn","vProg")}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&histOpen&&view==="prog")closeHist()});
+function wireHist(){$("vProg").querySelectorAll(".histBtn").forEach(b=>b.onclick=()=>b.dataset.pat?progPush({k:"pat",id:b.dataset.pat}):openPast(b.dataset.d))}
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||view!=="prog"||document.querySelector(".sheet:not([hidden])"))return;progBack()});
 
 let calOff=0,calSel=null;
 function calHTML(){
@@ -1135,12 +1533,12 @@ const stPill=c=>{const g=stageOf(c);return`<span class="stPill s${g}">${ring(g,1
 /* stage ring: empty, a third, two thirds, then a full ring with a tick */
 const ring=(g,sz=22)=>`<svg class="ring3 s${g}" width="${sz}" height="${sz}" viewBox="0 0 26 26" aria-hidden="true"><circle class="rb" cx="13" cy="13" r="10"/>${g===3?`<circle class="rf" cx="13" cy="13" r="10"/><path class="rt" d="m8.5 13 3 3 6-6"/>`:g?`<circle class="rf" cx="13" cy="13" r="10" stroke-dasharray="${g===1?20.9:41.9} 62.8" transform="rotate(-90 13 13)"/>`:""}</svg>`;
 let newPerDay=store.get("asc.newper",10);
-let deck=store.get("asc.deck",null),fcDay=store.get("asc.fcday",null),study=null,fcFilter="all",selMode=false,stFilter=null;const sel=new Set();
+let deck=store.get("asc.deck",null),fcDay=store.get("asc.fcday",null),study=null,fcFilter="all",selMode=false,stFilter=null,cardsAll=false;const sel=new Set();
 if(!fcDay||fcDay.d!==todayKey)fcDay={d:todayKey,n:0};
 const saveDeck=()=>store.set("asc.deck",deck);
 function addCards(S){
   let n=0;
-  for(const[k,rows]of[["x",S.x],["p",S.p],["u",S.u]])for(const r of rows){const id=k+":"+r[0].toLowerCase();
+  for(const[k,rows]of[["x",S.x],["p",S.p],["u",S.u],["u",S.s||[]]])for(const r of rows){const id=k+":"+r[0].toLowerCase();
     if(!deck.some(c=>c.id===id)){deck.push({id,k,r,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey});n++}}
   saveDeck();updBadge();return n;
 }
@@ -1291,9 +1689,13 @@ function closeEdit(v){const sh=$("edSh");editId=null;draft=[];autoVals={};if(sh.
   if(edRet&&edRet.isConnected)edRet.focus({preventScroll:true})}
 /* ---------- card details (tap a card in the list) ---------- */
 let detailId=null,listY=0;
-function slide(cls,v){const V=$(v||"vCards");if(calm)return;V.classList.remove("pushIn","popIn");void V.offsetWidth;V.classList.add(cls);setTimeout(()=>V.classList.remove(cls),400)}
-function openDetail(id){listY=scrollY;detailId=id;renderCards({quiet:true});window.scrollTo(0,0);slide("pushIn")}
-function closeDetail(noAnim){if(!detailId)return;detailId=null;renderCards({quiet:true});window.scrollTo(0,listY);if(!noAnim)slide("popIn")}
+let noSlide=false;const snaps={vCards:[],vProg:[]};
+/* a static copy of the page you are leaving, shown underneath while swiping back from the left edge */
+function snapPush(v){const V=$(v);snaps[v].push({node:V.cloneNode(true),y:scrollY,top:V.getBoundingClientRect().top+scrollY});if(snaps[v].length>6)snaps[v].shift()}
+const snapPop=v=>{snaps[v].pop()};
+function slide(cls,v){const V=$(v||"vCards");if(calm||noSlide)return;V.classList.remove("pushIn","popIn");void V.offsetWidth;V.classList.add(cls);setTimeout(()=>V.classList.remove(cls),400)}
+function openDetail(id){snapPush("vCards");listY=scrollY;detailId=id;renderCards({quiet:true});window.scrollTo(0,0);slide("pushIn")}
+function closeDetail(noAnim){if(!detailId)return;snapPop("vCards");detailId=null;renderCards({quiet:true});window.scrollTo(0,listY);if(!noAnim)slide("popIn")}
 function detailHTML(c){
   const L=lang==="es"?0:1,r=c.r,g=stageOf(c),loc=lang==="es"?"es-ES":"en-GB",typ=t("fcTypes")[{x:0,p:1,u:2,w:3}[c.k]];
   const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -1320,9 +1722,9 @@ function wireDetail(c){
   $("cdEdit").onclick=$("cdEdit2").onclick=()=>editCard(c.id);
   $("cdSay").onclick=()=>speak(sayOf(c));
   $("cdDel").onclick=()=>delCard(c.id);
-  $("cdPractice").onclick=()=>{detailId=null;study={q:[c.id],i:0,flipped:false,done:0};renderCards();window.scrollTo(0,0)};
+  $("cdPractice").onclick=()=>{if(c.k==="p"){openPrac(c.id);return}detailId=null;study={q:[c.id],i:0,flipped:false,done:0};renderCards();window.scrollTo(0,0)};
 }
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&detailId&&view==="cards"&&$("edSh").hidden&&$("dict").hidden)closeDetail()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&detailId&&view==="cards"&&$("edSh").hidden&&$("dict").hidden){if(pracId)closePrac();else closeDetail()}});
 /* swipe a row left to reveal Edit and Delete (works with touch, mouse and keyboard focus) */
 function rowSwipe(ul){
   const W=170;let row=null,fg=null,x0=0,y0=0,base=0,dx=0,mode=null,s=[];
@@ -1393,21 +1795,23 @@ function openDict(word){
   if(word)runDict(word);else{$("dictBody").innerHTML="";setTimeout(()=>q.focus(),60)}
 }
 /* tap a marked word or phrase in the transcript: the fix, the reason, and how it sounds */
-function openFix(S,k,i){
+function openFix(S,k,i){sayAbort();
   const L=lang==="es"?0:1,r=(S[k]||[])[i];if(!r)return;
-  const lis=w=>`<div class="listenRow" style="justify-content:flex-start"><button class="listenBtn" data-say="${esc(w)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("listen"))}</button></div>`;
+  const lis=(w,sy)=>`<div class="listenRow" style="justify-content:flex-start"><button class="listenBtn" data-say="${esc(w)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("listen"))}</button>${sy?sayBtnHTML(w):""}</div>`;
   const why=w=>w?`<span class="lab">${esc(t("why"))}</span><p class="fxWhy">${esc(w)}</p>`:"";
   let h="",tag="";
   if(k==="x"||k==="u"){tag=k==="x"?`<span class="tag tx">X</span>`:`<span class="tag to">+</span>`;
     h=`<span class="lab">${esc(t("said"))}</span><div class="fxSaid">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fxFix">${esc(r[1])}</div>${lis(r[1])}${why(r[2+L])}`}
+  else if(k==="s"){tag=`<span class="tag tes">ES</span>`;
+    h=`<span class="lab">${esc(t("saidEs"))}</span><div class="fxSaid">${esc(r[0])}</div><span class="lab">${esc(t("inEn"))}</span><div class="fxFix">${esc(r[1])}</div>${lis(r[1])}${why(r[2+L])}`}
   else if(k==="p"){tag=`<span class="tag tp">P</span>`;
-    h=`<div class="fxFix">${esc(r[0])}</div><div class="fxIpa">${esc(r[2])}</div>${lis(r[0])}<span class="lab">${esc(t("sounds"))}</span><p class="fxWhy"><b>${esc(r[1])}</b></p>${why(r[3+L])}`}
+    h=`<div class="fxFix">${esc(r[0])}</div><div class="fxIpa">${esc(r[2])}</div>${lis(r[0],1)}<span class="lab">${esc(t("sounds"))}</span><p class="fxWhy"><b>${esc(r[1])}</b></p>${why(r[3+L])}`}
   else{tag=`<span class="tag to">OK</span>`;h=`<div class="fxFix">${esc(r[0])}</div>${lis(r[0])}${why(r[1+L])}`}
-  $("dictT").textContent=k==="x"?t("lgX"):k==="p"?t("lgP"):k==="o"?t("lgO"):t("tabs")[4];
+  $("dictT").textContent=k==="s"?t("spanT"):k==="x"?t("lgX"):k==="p"?t("lgP"):k==="o"?t("lgO"):t("tabs")[4];
   $("dictForm").hidden=true;$("dictBody").innerHTML=`<div class="fx">${tag}${h}</div>`;
   dictRet=document.activeElement;sheetShow($("dict"));document.body.style.overflow="hidden";$("dictClose").setAttribute("aria-label",t("close"));setTimeout(()=>$("dictClose").focus(),60);
 }
-function closeDict(v){const sh=$("dict");if(sh.hidden||sh._out)return;document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}
+function closeDict(v){const sh=$("dict");if(sh.hidden||sh._out)return;sayAbort();document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}
   sheetOut(sh,typeof v==="number"?v:0);if(dictRet&&dictRet.isConnected)dictRet.focus({preventScroll:true});dictRet=null}
 async function runDict(word){
   const B=$("dictBody");B.innerHTML=`<p class="dMsg note">${esc(t("dictLoad"))}</p>`;
@@ -1424,7 +1828,8 @@ async function runDict(word){
     ab.disabled=true;ab.textContent=t("dictHave");toast(t("dictAdded"));if(view==="cards"&&!study)renderCards({quiet:true});
   };
 }
-$("dictBody").onclick=e=>{const a=e.target.closest("[data-audio]");if(a&&dictLast&&dictLast.audio){try{new Audio(dictLast.audio[+a.dataset.audio].url).play().catch(()=>say(dictLast.w))}catch(x){say(dictLast.w)}return}
+$("dictBody").onclick=e=>{const si=e.target.closest("[data-sayit]");if(si){openSay(si.dataset.sayit);return}
+  const a=e.target.closest("[data-audio]");if(a&&dictLast&&dictLast.audio){try{new Audio(dictLast.audio[+a.dataset.audio].url).play().catch(()=>say(dictLast.w))}catch(x){say(dictLast.w)}return}
   const v=e.target.closest("[data-say]");if(v)speak(v.dataset.say)};
 $("dictForm").onsubmit=e=>{e.preventDefault();const w=$("dictQ").value.trim();if(w)runDict(w)};
 $("dictClose").onclick=closeDict;$("dictBg").onclick=closeDict;sheetDrag($("dict"),closeDict);
@@ -1435,10 +1840,10 @@ function wrapWords(root){
   for(const n of ns){if(n.parentNode.closest(".f"))continue;const parts=n.textContent.split(/([A-Za-z][A-Za-z'\u2019-]*)/);if(parts.length<2)continue;
     const fr=document.createDocumentFragment();parts.forEach((x,i)=>{if(i%2){const sp=document.createElement("span");sp.className="wd";sp.textContent=x;fr.appendChild(sp)}else if(x)fr.appendChild(document.createTextNode(x))});n.replaceWith(fr)}
 }
-function startStudy(){const q=queue();if(!q.length)return;study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
+function startStudy(){const q=queue();if(!q.length)return;snapPush("vCards");study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
 function renderCards(o={}){
   const V=$("vCards"),stg=o.quiet?"":" stag";V.classList.toggle("fromStudy",!!pausedStudy);
-  if(!o.quiet||study){selMode=false;sel.clear()}if(!o.quiet&&!study){stFilter=null;if(!o.keepDetail)detailId=null}
+  if(!o.quiet||study){selMode=false;sel.clear()}if(!o.quiet&&!study){stFilter=null;cardsAll=false;if(!o.keepDetail){snaps.vCards.length=0;detailId=null;if(pracId){sayAbort();pracId=null}}}
   for(const id of[...sel])if(!deck.some(c=>c.id===id))sel.delete(id);
   V.classList.toggle("selecting",selMode);if(!selMode)selBarOut();
   if(study){
@@ -1451,24 +1856,29 @@ function renderCards(o={}){
       <div class="face front">${F.tag}${F.f}<span class="tap">${esc(t("fcTap"))}</span></div>
       <div class="face back">${F.b}</div></div></button>
     <div class="rate" id="rateBox"${study.flipped?"":" hidden"}>${t("fcR").map((n,q)=>`<button class="r${q}" data-q="${q}">${esc(n)}<small>${esc(ivLabel(schedule(c,q)))}</small></button>`).join("")}</div>
-    <div class="listenRow"><button class="listenBtn" id="listenBtn"${c.k!=="w"&&!study.flipped?" hidden":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("listen"))}</button></div>
+    <div class="listenRow"><button class="listenBtn" id="listenBtn"${c.k!=="w"&&!study.flipped?" hidden":""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("listen"))}</button>${c.k==="p"?`<button class="listenBtn" id="sayBtn"${!study.flipped?" hidden":""}>${MIC_SVG}${esc(t("sayIt"))}</button>`:""}</div>
+    ${c.k==="p"?`<p class="sayGate" id="sayGate" hidden>${esc(t("sayFirst"))}</p>`:""}
     <p class="swipeHint">${esc(t("fcSwipe"))}</p>`;
-    $("listenBtn").onclick=()=>speak(c.k==="x"||c.k==="u"?c.r[1]:c.r[0]);
-    $("fcQuit").onclick=()=>{study=null;renderCards()};
+    $("listenBtn").onclick=()=>speak(c.k==="x"||c.k==="u"?c.r[1]:c.r[0]);const sB=$("sayBtn");if(sB)sB.onclick=()=>openSay(c.r[0]);syncGate();
+    $("fcQuit").onclick=()=>{study=null;snapPop("vCards");renderCards()};
     $("fcEditBtn").onclick=()=>editCard(c.id);
     swipe($("flash"));
     V.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>rate(+b.dataset.q));
     return;
   }
+  if(pracId&&renderPrac())return;
   if(detailId){const c=deck.find(x=>x.id===detailId);if(c){V.innerHTML=detailHTML(c);wireDetail(c);return}detailId=null}
   const due=deck.filter(isDue).length,nw=Math.min(newLeft(),deck.filter(c=>!c.seen).length),known=deck.filter(c=>c.seen&&c.due>Date.now()).length,q=due+nw;
-  const rows=()=>deck.filter(c=>(fcFilter==="all"||c.k===fcFilter)&&(stFilter==null||stageOf(c)===stFilter)).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).map(c=>`<li data-id="${esc(c.id)}"${sel.has(c.id)?' class="on"':""}><div class="acts"><button class="actE" data-edit="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" data-del="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div><div class="fg" tabindex="0" data-open="${esc(c.id)}"${selMode?` role="checkbox" aria-checked="${sel.has(c.id)}"`:""}><div class="fgTop"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>${faces(c).tag}<span class="sp"></span><button class="ib" data-say="${esc(sayOf(c))}" tabindex="-1" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>${stPill(c)}</div><div class="fgF">${esc(front(c))}</div><div class="fgB">${esc(sub(c))}</div></div></li>`).join("");
-  const stgHTML=()=>{const n=[0,0,0,0];deck.forEach(c=>n[stageOf(c)]++);
-    return`<div class="card stgCard${stg}" id="stgCard"><h2 class="sm">${esc(t("stgT"))}</h2>
-    <div class="stgBar" role="img" aria-label="${esc(t("stages").map((l,i)=>n[i]+" "+l).join(", "))}">${n.map((v,i)=>v?`<i class="s${i}" style="flex:${v}"></i>`:"").join("")}</div>
-    <div class="stg">${t("stages").map((l,i)=>`<button class="s${i}" data-st="${i}" aria-pressed="${stFilter===i}"><b>${n[i]}</b>${ring(i,24)}${esc(l)}</button>`).join("")}</div>
-    <p class="note">${esc(t("stgNote"))}</p></div>`};
+  const CAP=5,capped=()=>fcFilter==="all"&&!cardsAll&&!selMode;
+  const rows=()=>deck.filter(c=>(fcFilter==="all"||c.k===fcFilter)&&(stFilter==null||stageOf(c)===stFilter)).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).slice(0,capped()?CAP:1e9).map(c=>`<li data-id="${esc(c.id)}"${sel.has(c.id)?' class="on"':""}><div class="acts"><button class="actE" data-edit="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" data-del="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div><div class="fg" tabindex="0" data-open="${esc(c.id)}"${selMode?` role="checkbox" aria-checked="${sel.has(c.id)}"`:""}><div class="fgTop"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>${faces(c).tag}<span class="sp"></span><button class="ib" data-say="${esc(sayOf(c))}" tabindex="-1" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>${stPill(c)}</div><div class="fgF">${esc(front(c))}</div><div class="fgB">${esc(sub(c))}</div></div></li>`).join("");
+  const ovHTML=()=>{const n=[0,0,0,0];deck.forEach(c=>n[stageOf(c)]++);const tot=deck.length||1;let pos=0;
+    const arcs=n.map((v,i)=>{if(!v)return"";const ln=v/tot*100,a=`<circle class="s${i}" cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="${ln.toFixed(2)} ${(100-ln).toFixed(2)}" stroke-dashoffset="${(-pos).toFixed(2)}" transform="rotate(-90 60 60)"/>`;pos+=ln;return a}).join("");
+    return`<div class="card ov${stg}" id="stgCard"><div class="ovTop"><svg class="ovRing" viewBox="0 0 120 120" role="img" aria-label="${esc(t("stages").map((l,i)=>n[i]+" "+l).join(", "))}"><circle class="tr" cx="60" cy="60" r="46"/>${arcs}<text class="n${deck.length>999&&deck.length<1e4?" d4":""}" x="60" y="64">${deck.length<1e4?deck.length:Math.floor(deck.length/1e3)+"k"}</text><text class="u" x="60" y="80">${esc(t("ovCards"))}</text></svg>
+      <div><p class="ovBig">${esc(t("ovToday").replace("{n}",q))}</p><div class="ovPills">${due?`<span class="r">${esc(t("ovRev").replace("{n}",due))}</span>`:""}${nw?`<span class="b">${esc(t("ovNew").replace("{n}",nw))}</span>`:""}</div></div></div>
+      <div class="ovRows">${t("stages").map((l,i)=>`<button class="s${i}" data-st="${i}" aria-pressed="${stFilter===i}"><span class="d"></span><span><strong>${esc(l)}</strong><small>${esc(t("stSub")[i])}</small></span><span class="v">${n[i]}</span></button>`).join("")}</div></div>`};
   const shown=()=>deck.filter(c=>(fcFilter==="all"||c.k===fcFilter)&&(stFilter==null||stageOf(c)===stFilter));
+  const more=()=>{const n=shown().length;return capped()&&n>CAP?`<button class="seeAll" id="seeAll">${esc(t("seeAll").replace("{n}",n))}</button>`:""};
+  const relist=()=>{const d=$("deckList");if(d)d.innerHTML=rows();const m=$("deckMore");if(m){m.innerHTML=more();const b=$("seeAll");if(b)b.onclick=()=>{cardsAll=true;relist()}}};
   const listHd=()=>selMode?`<p class="note rowHint" aria-live="polite" style="font-weight:700;color:var(--ink)">${esc(t(sel.size===1?"selOne":"selN").replace("{n}",sel.size))}</p><div class="tools"><button class="linkBtn" id="selAll">${esc(t(shown().length&&shown().every(c=>sel.has(c.id))?"selNone":"selAll"))}</button><button class="linkBtn" id="selDone">${esc(t("fcCancel"))}</button></div>`
     :`<p class="note rowHint">${esc(t("swipeRow"))}</p><button class="linkBtn" id="selStart">${esc(t("select"))}</button>`;
   const meter=c=>{const g=stageOf(c);return`<span role="img" aria-label="${esc(t("stages")[g])}" title="${esc(t("stages")[g])}">${ring(g)}</span>`};
@@ -1477,18 +1887,17 @@ function renderCards(o={}){
   const form=addOpen&&!editId?formHTML():"";
   V.innerHTML=`<div class="fcHead"><h2>${esc(t("fcT"))}</h2><div class="tools"><button class="iconBtn" id="dictBtn" aria-label="${esc(t("dict"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${addOpen?"":`<button class="addBtn" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${esc(t("fcAdd"))}</button>`}</div></div><p class="note" style="font-size:1rem;margin-top:6px">${esc(t("fcSub"))}</p>
   ${form}
-  ${deck.length?`<div class="fcStats${stg}"><div class="stat due"><b>${due}</b><span>${esc(t("fcDue"))}</span></div><div class="stat new"><b>${nw}</b><span>${esc(t("fcNew"))}</span></div><div class="stat"><b>${known}</b><span>${esc(t("fcKnown"))}</span></div></div>
+  ${deck.length?`${ovHTML()}
   <div class="actions">${q?`<button class="btn primary" id="fcStartBtn">${esc(t("fcStart").replace("{n}",q))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("fcNone"))}</p>`}</div>
-  ${stgHTML()}
   <div class="chips">${[["all","fcAll"],["x","fcX"],["p","fcP"],["u","fcU"],["w","fcW"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${fcFilter===k}">${esc(t(l))} · ${k==="all"?deck.length:deck.filter(c=>c.k===k).length}</button>`).join("")}</div>
-  <div class="listHd" id="listHd">${listHd()}</div><ul class="deck tiles${stg}${selMode?" sel":""}" id="deckList">${rows()}</ul>
+  <div class="listHd" id="listHd">${listHd()}</div><ul class="deck tiles${stg}${selMode?" sel":""}" id="deckList">${rows()}</ul><div id="deckMore">${more()}</div>
   ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}`
   :`<div class="card"><p style="margin:0">${esc(t("fcEmpty"))}</p></div>`}`;
   const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;
   $("dictBtn").onclick=()=>openDict("");
   const ab=$("addBtn");if(ab)ab.onclick=()=>{addOpen=true;editId=null;draft=[];autoVals={};renderCards({quiet:true});setTimeout(()=>{const i=$("af0");i&&i.focus()},50)};
   wireForm();
-  const dl=$("deckList");if(dl)rowSwipe(dl);
+  const dl=$("deckList");if(dl)rowSwipe(dl);{const b=$("seeAll");if(b)b.onclick=()=>{cardsAll=true;relist()}}
   const selUI=()=>{const h=$("listHd");if(!h)return;h.innerHTML=listHd();wireHd();
     let bar=$("selBar");if(selMode){if(!bar){bar=document.createElement("div");bar.className="selBar";bar.id="selBar";document.body.appendChild(bar)}
       bar.innerHTML=`<div><button class="sR" id="selRev"${sel.size?"":" disabled"}>${esc(t("selRev").replace("{n}",sel.size))}</button><button class="sD" id="selDel"${sel.size?"":" disabled"}>${esc(t("selDel").replace("{n}",sel.size))}</button></div>`;
@@ -1496,16 +1905,19 @@ function renderCards(o={}){
       $("selDel").onclick=()=>{const n=sel.size;if(!n)return;const before=deck.slice();deck=deck.filter(c=>!sel.has(c.id));saveDeck();updBadge();selBarOut();selMode=false;sel.clear();renderCards({quiet:true});
         toast(t(n===1?"fcDel":"delMany").replace("{n}",n),()=>{deck=before;saveDeck();updBadge();renderCards({quiet:true})})}}
     else selBarOut()};
-  const setMode=on=>{selMode=on;if(!on)sel.clear();V.classList.toggle("selecting",on);dl.querySelectorAll("li.open").forEach(li=>li.classList.remove("open"));dl.innerHTML=rows();dl.classList.toggle("sel",on);selUI()};
+  const setMode=on=>{selMode=on;if(!on)sel.clear();V.classList.toggle("selecting",on);dl.querySelectorAll("li.open").forEach(li=>li.classList.remove("open"));relist();dl.classList.toggle("sel",on);selUI()};
   const wireHd=()=>{const a=$("selStart");if(a)a.onclick=()=>setMode(true);const d=$("selDone");if(d)d.onclick=()=>setMode(false);
-    const al=$("selAll");if(al)al.onclick=()=>{const v=shown(),all=v.length&&v.every(c=>sel.has(c.id));v.forEach(c=>all?sel.delete(c.id):sel.add(c.id));dl.innerHTML=rows();selUI()}};
+    const al=$("selAll");if(al)al.onclick=()=>{const v=shown(),all=v.length&&v.every(c=>sel.has(c.id));v.forEach(c=>all?sel.delete(c.id):sel.add(c.id));relist();selUI()}};
   if(dl){wireHd();if(selMode)selUI();
     dl._toggle=li=>{const id=li.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);li.classList.toggle("on",sel.has(id));const f=li.querySelector(".fg");f&&f.setAttribute("aria-checked",sel.has(id));selUI()}}
-  V.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const v=+b.dataset.st;stFilter=stFilter===v?null:v;V.querySelectorAll("[data-st]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.st===stFilter));$("deckList").innerHTML=rows();if(selMode)selUI()});
-  V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{if(fcFilter===b.dataset.f)return;fcFilter=b.dataset.f;V.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));$("deckList").innerHTML=rows();if(selMode)selUI()});
+  V.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{const v=+b.dataset.st;stFilter=stFilter===v?null:v;V.querySelectorAll("[data-st]").forEach(x=>x.setAttribute("aria-pressed",+x.dataset.st===stFilter));relist();if(selMode)selUI()});
+  V.querySelectorAll("[data-f]").forEach(b=>b.onclick=()=>{if(fcFilter===b.dataset.f)return;fcFilter=b.dataset.f;cardsAll=false;V.querySelectorAll("[data-f]").forEach(x=>x.setAttribute("aria-pressed",x===b));relist();if(selMode)selUI()});
 }
 function flipCard(){const fl=$("flash");if(!fl||study.busy)return;study.flipped=!study.flipped;fl.classList.toggle("flipped",study.flipped);$("rateBox").hidden=!study.flipped;
-  const c=deck.find(x=>x.id===study.q[study.i]),lb=$("listenBtn");if(c&&lb&&c.k!=="w")lb.hidden=!study.flipped}
+  const c=deck.find(x=>x.id===study.q[study.i]),lb=$("listenBtn");if(c&&lb&&c.k!=="w")lb.hidden=!study.flipped;const sb=$("sayBtn");if(c&&sb)sb.hidden=!study.flipped;syncGate()}
+/* pronunciation cards: the student has to say it before rating and moving on */
+function gated(){if(!study||study.i>=study.q.length)return false;const c=deck.find(x=>x.id===study.q[study.i]);return!!c&&c.k==="p"&&study.saidI!==study.i}
+function syncGate(){const rb=$("rateBox");if(!rb)return;const g=gated();rb.classList.toggle("locked",g);rb.querySelectorAll("button").forEach(b=>b.setAttribute("aria-disabled",g));const h=$("sayGate");if(h)h.hidden=!g||!study.flipped}
 /* drag the card: right = Good, left = Again (flipped or not); a tap flips.
    A quick flick counts even when short: the release speed is projected to where the card would land.
    Let go short and it springs back; grab it again mid-way and it stops under your finger. */
@@ -1532,6 +1944,7 @@ function flyOut(el,dir,v,x){
   g.animate([{transform:`translateX(${x}px) rotate(${x/18}deg)`,opacity:1},{transform:`translateX(${end}px) rotate(${dir*16}deg)`,opacity:0}],{duration:d,easing:"cubic-bezier(.25,.5,.35,1)",fill:"forwards"}).onfinish=()=>g.remove();
 }
 function rate(q,v=0,x){
+  if(gated()){const fl=$("flash");if(fl){fl.style.transform="";fl._pos=0}if(!study.flipped)flipCard();const h=$("sayGate");if(h){h.hidden=false;bumpEl(h)}const sb=$("sayBtn");if(sb)bumpEl(sb);return}
   const fl=$("flash");if(fl&&!calm)flyOut(fl,q===0?-1:1,v,x!=null?x:fl._pos||0);
   doRate(q);
 }
@@ -1726,10 +2139,38 @@ const navTo=v=>()=>{if(view==="rec"||view==="ana"){toast(t(view==="rec"?"navRec"
 $("nToday").onclick=navTo("today");$("nProg").onclick=navTo("prog");$("nCards").onclick=()=>{if(view==="rec"||view==="ana"){toast(t(view==="rec"?"navRec":"navAna"));return}
   /* the Cards tab always goes back to the main cards list (like re-tapping a tab on iPhone) */
   if(!$("edSh").hidden)closeEdit();const inStudy=!!study;study=null;pausedStudy=null;addOpen=false;editId=null;draft=[];autoVals={};
-  if(view==="cards"&&detailId&&!inStudy){closeDetail();return}detailId=null;show("cards")};$("nSet").onclick=navTo("set");$("nFriends").onclick=navTo("friends");
+  if(view==="cards"&&pracId){sayAbort();pracId=null}if(view==="cards"&&detailId&&!inStudy){closeDetail();return}detailId=null;show("cards")};$("nSet").onclick=navTo("set");$("nFriends").onclick=navTo("friends");
 document.querySelectorAll("#privSeg button").forEach(b=>b.onclick=()=>{soc.share=b.dataset.v==="1";saveSoc();syncPriv()});
 $("restartBtn").onclick=restartDemo;
 document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{newPerDay=+b.dataset.n;store.set("asc.newper",newPerDay);applyLang()});
+/* swipe right from the left edge to go back, like iPhone: the page follows the finger 1:1 with the previous page
+   underneath (shifted left and dimmed), then a critically damped spring carries the release velocity to the end */
+(()=>{const EDGE=24,BACKS="#pracBack,#cdBack,#pastBack,#pBack,#fcQuit";let g=null,busy=false;
+  const target=()=>{if(busy||[...document.querySelectorAll(".sheet")].some(s=>!s.hidden))return null;const V=[...document.querySelectorAll("main>section")].find(x=>!x.hidden);if(!V)return null;const b=V.querySelector(BACKS);return b&&!b.disabled?{V,b}:null};
+  const strip=n=>{n.removeAttribute("id");n.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));n.hidden=false;return n};
+  const build=s=>{const r=s.V.getBoundingClientRect(),st=document.createElement("div");st.className="swStage";
+    const un=document.createElement("div");un.className="swUnder";const snap=(snaps[s.V.id]||[]).at(-1);
+    if(snap){const c=strip(snap.node.cloneNode(true));c.style.cssText=`position:absolute;left:${r.left}px;width:${r.width}px;top:${snap.top-snap.y}px`;un.appendChild(c)}
+    const dim=document.createElement("div");dim.className="swDim";un.appendChild(dim);
+    const tp=document.createElement("div");tp.className="swTop";const c2=strip(s.V.cloneNode(true));c2.style.cssText=`position:absolute;left:${r.left}px;width:${r.width}px;top:${r.top}px`;tp.appendChild(c2);
+    st.append(un,tp);document.body.appendChild(st);document.body.classList.add("swiping");s.V.style.visibility="hidden";
+    s.st=st;s.un=un;s.dim=dim;s.tp=tp;s.bar=document.querySelector("#pxBar")};
+  const paint=(s,x)=>{const w=innerWidth,p=Math.min(1,Math.max(0,x/w));s.tp.style.transform=`translate3d(${x}px,0,0)`;
+    s.un.style.transform=calm?"":`translate3d(${-0.3*w*(1-p)}px,0,0)`;s.dim.style.opacity=String(1-p);if(s.bar)s.bar.style.transform=`translate3d(${x}px,0,0)`};
+  const teardown=s=>{s.st.remove();document.body.classList.remove("swiping");s.V.style.visibility="";if(s.bar)s.bar.style.transform=""};
+  /* critically damped spring (damping 1, response .35 s) from the current position, starting at the finger's velocity */
+  const spring=(s,from,to,v0,done)=>{const w=2*Math.PI/0.35,A=from-to,B=v0+w*A,t0=performance.now();
+    const f=now=>{const t=(now-t0)/1000,e=Math.exp(-w*t),x=to+(A+B*t)*e,v=(B-w*(A+B*t))*e;paint(s,x);if(Math.abs(x-to)<0.5&&Math.abs(v)<10){paint(s,to);done();return}requestAnimationFrame(f)};requestAnimationFrame(f)};
+  addEventListener("touchstart",e=>{g=null;if(busy||e.touches.length!==1)return;const p=e.touches[0];if(p.clientX>EDGE||e.target.closest("#flash"))return;const tg=target();if(!tg)return;
+    g={...tg,x0:p.clientX,y0:p.clientY,dx:0,on:false,off:false,pts:[[performance.now(),p.clientX]]}},{passive:true});
+  addEventListener("touchmove",e=>{if(!g||g.off)return;const p=e.touches[0],dx=p.clientX-g.x0,dy=p.clientY-g.y0;
+    if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g.off=true;return}if(dx<10)return;g.on=true;g.x0=p.clientX-0.001;build(g)}
+    e.preventDefault();g.dx=Math.max(0,p.clientX-g.x0);g.pts.push([performance.now(),p.clientX]);if(g.pts.length>6)g.pts.shift();paint(g,g.dx)},{passive:false});
+  const end=()=>{if(!g)return;const s=g;g=null;if(!s.on)return;busy=true;
+    const a=s.pts[0],b=s.pts[s.pts.length-1],v=b[0]>a[0]?(b[1]-a[1])/((b[0]-a[0])/1000):0,w=innerWidth;
+    const projected=s.dx+(v/1000)*0.998/(1-0.998);const go=projected>w/2;
+    spring(s,s.dx,go?w:0,v,()=>{if(go){noSlide=true;try{s.b.click()}finally{noSlide=false}}teardown(s);busy=false})};
+  addEventListener("touchend",end);addEventListener("touchcancel",end)})();
 applyLang();
 }
 </script>
