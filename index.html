@@ -1167,11 +1167,13 @@ function renderTasks(){
     if(tc.dataset.h!==th){tc.dataset.h=th;tc.innerHTML=th;const b=$("tcBtn");if(b)b.onclick=()=>{show("cards");if(cd)openRv();else startStudy()}}}
   if(box.dataset.h===h)return;box.dataset.h=h;box.innerHTML=h;
   $("tkRecBtn").onclick=()=>tkJump(sp?$("doneBox"):document.querySelector("#vToday .hero"),sp?null:$("startBtn"));
-  $("tkRevBtn").onclick=()=>tkJump($("tdCards"),$("tcBtn"));
+  $("tkRevBtn").onclick=()=>tkJump($("tdCards"));
 }
 function scrollUnder(el){if(!el)return;
-  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,hd=document.querySelector(".top"),top=el.getBoundingClientRect().top+scrollY-(hd?hd.getBoundingClientRect().height:0)-12;
-  scrollTo({top,behavior:calm?"auto":"smooth"});}
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,hd=document.querySelector(".top"),top=el.getBoundingClientRect().top+scrollY-(hd?hd.getBoundingClientRect().height:0)-12,
+    /* never past the end of the page: a box near the bottom just brings the page to its last screen */
+    max=Math.max(0,document.documentElement.scrollHeight-(window.visualViewport?visualViewport.height:innerHeight));
+  scrollTo({top:Math.max(0,Math.min(top,max)),behavior:calm?"auto":"smooth"});}
 function tkJump(el,ping){if(!el)return;scrollUnder(el);
   const pe=ping||el;pe.classList.remove("tkPing");void pe.offsetWidth;pe.classList.add("tkPing");}
 function renderDone(){
