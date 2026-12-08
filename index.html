@@ -227,13 +227,8 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .nav button[aria-current=page]{color:var(--blue);background:var(--soft)}
 .info{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:0.9375rem;display:flex;gap:10px;align-items:center}
 .info i{width:18px;height:18px;border-radius:50%;border:2px solid var(--blue);border-top-color:transparent;animation:spin .8s linear infinite;flex:none}
-.spent #vToday>.actions{display:none}
-.hero .heroRec{all:unset;box-sizing:border-box;margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:16px;background:#fff;color:#BC1823;font-weight:700;font-size:1.0625rem;position:relative;z-index:2;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
-.hero .heroRec svg{width:22px;height:22px}
-.hero .heroRec:active{transform:scale(.97);transition-duration:.06s}
-.hero .heroRec:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.spent .hero .heroRec{display:none}
-.busy .heroRec{opacity:.5;pointer-events:none}
+.spent #todayActs{display:none}
+#todayActs{margin-top:18px}
 .tkH{margin:4px 0 10px}
 .chkC{margin:0 0 14px;padding:2px 14px}
 .chkC .chHd{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px}
@@ -250,11 +245,12 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .chkC li.ok strong{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
 .chkC small{font-size:.75rem;color:var(--muted)}
 .chkC li{padding:0;border-top:1px solid var(--line)}
-.chkC .tkRow{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:10px;padding:9px 0;cursor:pointer;border-radius:12px;transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .2s}
-.chkC .tkRow:active{transform:scale(.98);background:color-mix(in srgb,var(--ink) 5%,transparent);transition-duration:.06s}
-.chkC .tkRow:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.chkC .tkRow{all:unset;box-sizing:border-box;width:calc(100% + 28px);margin:0 -14px;display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .2s}
+.chkC{overflow:hidden}
+.chkC .tkRow:active{background:color-mix(in srgb,var(--ink) 6%,transparent);transition-duration:.06s}
+.chkC .tkRow:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .chkC .tkChev{flex:none;width:18px;height:18px;color:var(--muted)}
-@keyframes tkPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 45%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+@keyframes tkPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
 .tkPing{animation:tkPing .9s ease-out .35s}
 @media (prefers-reduced-motion:reduce){.tkPing{animation:none}}
 .chkC .go{flex:none;border:0;border-radius:99px;background:var(--blue);color:var(--onAcc);font:700 .8125rem/1 Montserrat,sans-serif;padding:8px 14px;min-height:32px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
@@ -598,7 +594,7 @@ body.locked .nav button{opacity:.4}
 @media(prefers-reduced-transparency:reduce){.top,.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-contrast:more){.top,.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.top{border-bottom:1px solid var(--ink)}.nav{box-shadow:0 -1px 0 var(--ink)}.top:after{display:none}}
 @media(max-width:380px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.scorehead{grid-template-columns:1fr;justify-items:center;text-align:center}}
-/* Beige rule: only black text and strong colours sit on beige; pale tints live inside white boxes */.big,.fcStats{background:var(--card);border-radius:18px;padding:8px}.weekToday{background:var(--card);border-radius:18px;padding:12px 10px}.deck.tiles .acts{background:var(--card);border-radius:18px;padding:6px}.deck.tiles .acts button{border-radius:14px}.top .pill,.fcHead .iconBtn,#vToday>.actions .btn.sky{background:var(--card)}.nav button[aria-current=page]{background:var(--card)}
+/* Beige rule: only black text and strong colours sit on beige; pale tints live inside white boxes */.big,.fcStats{background:var(--card);border-radius:18px;padding:8px}.weekToday{background:var(--card);border-radius:18px;padding:12px 10px}.deck.tiles .acts{background:var(--card);border-radius:18px;padding:6px}.deck.tiles .acts button{border-radius:14px}.top .pill,.fcHead .iconBtn,#todayActs .btn{min-height:52px}.nav button[aria-current=page]{background:var(--card)}
 </style>
 </head>
 <body class="onToday">
@@ -622,7 +618,6 @@ body.locked .nav button{opacity:.4}
         <button class="navBtn" id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="spinBtn" id="spinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg><span id="spinTxt"></span></button>
         </div>
-        <button class="heroRec" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="record"></span></button>
       </div>
       <div class="card">
         <h2 class="sm" data-i="ideas"></h2>
@@ -630,14 +625,15 @@ body.locked .nav button{opacity:.4}
         <div class="rules">
           <span class="chip c-r" id="ruleMax"></span><span class="chip c-y" data-i="ruleOne"></span>
         </div>
-      </div>
-      <div id="doneBox"></div>
-      <div class="actions">
+        <div class="actions" id="todayActs">
+          <button class="btn primary" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="record"></span></button>
         <label class="btn yel" for="fileIn" tabindex="0" id="upLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg><span data-i="upload"></span></label>
         <input type="file" id="fileIn" accept="audio/*" class="vh">
         <label class="btn sky" for="vidIn" tabindex="0" id="vidLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><span data-i="uploadVid"></span></label>
         <input type="file" id="vidIn" accept="video/*,.mp4,.mov,.m4v,.webm" class="vh">
       </div>
+      </div>
+      <div id="doneBox"></div>
       <div id="todayErr"></div>
       <p class="note" data-i="demoNote"></p>
     </section>
@@ -984,13 +980,13 @@ function renderTasks(){
     row(sp,t("tkSpeak"),sp?t("tkSpeakD").replace("{s}",it.s):t("tkSpeakS").replace("{m}",maxMin),t("tkRec"),"tkRecBtn","r")+
     row(cd,t("tkCards"),cd?(deck.length?t("fcDone"):t("tkCardsNone")):t("tkCardsS").replace("{n}",q).replace("{m}",Math.max(1,Math.round(q*20/60))),t("fcGo"),"tkRevBtn","")+`</ul>`;
   if(box.dataset.h===h)return;box.dataset.h=h;box.innerHTML=h;
-  $("tkRecBtn").onclick=()=>tkJump(sp?$("doneBox"):document.querySelector("#vToday .hero"));
+  $("tkRecBtn").onclick=()=>tkJump(sp?$("doneBox"):document.querySelector("#vToday .hero"),sp?null:$("startBtn"));
   $("tkRevBtn").onclick=()=>{show("cards");if(!cd)startStudy()};
 }
-function tkJump(el){if(!el)return;
+function tkJump(el,ping){if(!el)return;
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,hd=document.querySelector(".top"),top=el.getBoundingClientRect().top+scrollY-(hd?hd.getBoundingClientRect().height:0)-12;
   scrollTo({top,behavior:calm?"auto":"smooth"});
-  el.classList.remove("tkPing");void el.offsetWidth;el.classList.add("tkPing");}
+  const pe=ping||el;pe.classList.remove("tkPing");void pe.offsetWidth;pe.classList.add("tkPing");}
 function renderDone(){
   const wh=weekHTML(),wt=$("weekToday");if(wt.dataset.h!==wh){wt.innerHTML=wh;wt.dataset.h=wh}
   const it=todayItem(),left=leftToday();renderTasks();
