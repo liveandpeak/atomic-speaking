@@ -477,6 +477,13 @@ body.wTyping .wForm textarea{min-height:52px}
 .wActs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .wNote{text-align:center;font-size:.8125rem;color:var(--muted);margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){.wPrompt,.wRes{animation:none}}
+.toTop{position:fixed;z-index:6;right:max(18px,calc((100vw - 560px)/2 + 18px));bottom:calc(92px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:var(--blue);
+  background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 8px 22px rgba(0,0,0,.16),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent);
+  opacity:0;transform:translateY(14px) scale(.8);visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s linear .35s;-webkit-tap-highlight-color:transparent}
+.toTop.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.toTop.on:active{transform:scale(.9);transition-duration:.1s}.toTop svg{width:22px;height:22px}
+@media (prefers-reduced-transparency:reduce){.toTop{background:var(--card)}}
+@media (prefers-reduced-motion:reduce){.toTop,.toTop.on{transform:none;transition:opacity .2s,visibility 0s}}
 .swipeHint{text-align:center;font-size:0.8125rem;font-weight:600;color:var(--muted);margin:10px 0 0}
 .fcHead{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .addBtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--blue);color:var(--onAcc);font-weight:700;font-size:0.9375rem;flex:none}
@@ -2204,6 +2211,13 @@ function wireW(c){const R=study.res;
 function ovSweep(){const m=document.querySelector("#ovM circle");if(!m)return;const t0=performance.now()+140,d=1100,e=k=>1-Math.pow(1-k,3);
   const f=n=>{if(!m.isConnected)return;const k=Math.max(0,Math.min(1,(n-t0)/d));m.setAttribute("stroke-dashoffset",(100*(1-e(k))).toFixed(2));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f);
   setTimeout(()=>{if(m.isConnected)m.setAttribute("stroke-dashoffset","0")},d+400);const r=m.closest("svg");if(r)setTimeout(()=>countUp(r),140)}
+/* back to top: a floating round button on the Cards page once the list is longer than 5 cards and you've scrolled down */
+const toTopB=document.createElement("button");toTopB.className="toTop";toTopB.id="toTop";toTopB.tabIndex=-1;toTopB.setAttribute("aria-hidden","true");
+toTopB.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';document.body.appendChild(toTopB);
+function syncTop(){const dl=$("deckList"),on=view==="cards"&&!study&&!detailId&&!selMode&&!!dl&&!$("vCards").hidden&&dl.children.length>5&&scrollY>300;
+  if(toTopB.classList.contains("on")===on)return;toTopB.classList.toggle("on",on);toTopB.tabIndex=on?0:-1;toTopB.setAttribute("aria-hidden",String(!on));toTopB.setAttribute("aria-label",X2("Back to top","Volver arriba"))}
+toTopB.onclick=()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+addEventListener("scroll",syncTop,{passive:true});{const _rc=renderCards;renderCards=function(o){const r=_rc(o);syncTop();return r}}{const _sh=show;show=function(v){const r=_sh(v);syncTop();return r}}
 function startStudy(){const q=queue();if(!q.length)return;snapPush("vCards");study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
 /* ---------- "i" pages: the method behind each part of the app, told mostly with animated diagrams ---------- */
 const X2=(en,es)=>lang==="es"?es:en;
