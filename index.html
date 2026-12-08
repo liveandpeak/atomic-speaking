@@ -228,6 +228,30 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .info{background:var(--soft);border-radius:14px;padding:12px 14px;margin-top:14px;font-weight:600;font-size:0.9375rem;display:flex;gap:10px;align-items:center}
 .info i{width:18px;height:18px;border-radius:50%;border:2px solid var(--blue);border-top-color:transparent;animation:spin .8s linear infinite;flex:none}
 .spent #vToday>.actions{display:none}
+.hero .heroRec{all:unset;box-sizing:border-box;margin-top:14px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:16px;background:#fff;color:#BC1823;font-weight:700;font-size:1.0625rem;position:relative;z-index:2;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.hero .heroRec svg{width:22px;height:22px}
+.hero .heroRec:active{transform:scale(.97);transition-duration:.06s}
+.hero .heroRec:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.spent .hero .heroRec{display:none}
+.busy .heroRec{opacity:.5;pointer-events:none}
+.chkC{margin:0 0 14px;padding:4px 14px}
+.chkC .chHd{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px}
+.chkC .chHd b{font:400 1.125rem/1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.chkC .chHd span{font-size:.8125rem;font-weight:700;color:var(--muted)}
+.chkC ul{list-style:none;margin:0;padding:0}
+.chkC li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.chkC .tkRing{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--lineCtl);display:grid;place-items:center;box-sizing:border-box;transition:background-color .25s,border-color .25s}
+.chkC li.ok .tkRing{background:var(--green);border-color:var(--green)}
+.chkC .tkRing svg{width:13px;height:13px;color:var(--onAcc)}
+.chkC .tkTx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.chkC strong{font-size:.9375rem}
+.chkC li.ok strong{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.chkC small{font-size:.75rem;color:var(--muted)}
+.chkC .go{flex:none;border:0;border-radius:99px;background:var(--blue);color:var(--onAcc);font:700 .8125rem/1 Montserrat,sans-serif;padding:8px 14px;min-height:32px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.chkC .go.r{background:var(--red)}
+.chkC .go:active{transform:scale(.94);transition-duration:.06s}
+.chkC .go[disabled]{background:var(--tGreen);color:var(--green);cursor:default}
+
 .busy .actions{opacity:.5;pointer-events:none}
 .weekToday{margin:0 0 14px}
 .weekToday i{width:34px;height:34px}
@@ -578,6 +602,7 @@ body.locked .nav button{opacity:.4}
     <!-- TODAY -->
     <section id="vToday">
       <div class="week weekToday" id="weekToday" aria-label="Semana"></div>
+      <div class="card chk chkC" id="tasks" aria-labelledby="tasksT"></div>
       <div class="hero">
         <div class="meta"><span data-i="todayChallenge"></span><span id="dateLbl"></span></div>
         <h1 id="topicTitle"></h1>
@@ -586,6 +611,7 @@ body.locked .nav button{opacity:.4}
         <button class="navBtn" id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="spinBtn" id="spinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg><span id="spinTxt"></span></button>
         </div>
+        <button class="heroRec" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="record"></span></button>
       </div>
       <div class="card">
         <h2 class="sm" data-i="ideas"></h2>
@@ -596,7 +622,6 @@ body.locked .nav button{opacity:.4}
       </div>
       <div id="doneBox"></div>
       <div class="actions">
-        <button class="btn primary" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="record"></span></button>
         <label class="btn yel" for="fileIn" tabindex="0" id="upLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg><span data-i="upload"></span></label>
         <input type="file" id="fileIn" accept="audio/*" class="vh">
         <label class="btn sky" for="vidIn" tabindex="0" id="vidLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><span data-i="uploadVid"></span></label>
@@ -703,7 +728,7 @@ body.locked .nav button{opacity:.4}
 {
 /* ---------- copy ---------- */
 const T={
-es:{missed:"Día perdido",setDark:"Modo oscuro",setDarkD:"Auto sigue el ajuste de tu móvil.",thAuto:"Auto",thOn:"Sí",thOff:"No",todayChallenge:"Reto del día",ideas:"Ideas para tu respuesta",ruleMax:"Máx. {m} min",setMax:"Duración máxima",setMaxD:"Cuánto puede durar cada respuesta. Empieza con 1 minuto y sube cuando te sientas cómodo.",minU:"{m} min",ruleOne:"3 intentos",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Mejor de hoy",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Has usado tus 3 intentos de hoy. Vuelve mañana con un tema nuevo.",againN:"Otro intento ({n} restantes)",
+es:{missed:"Día perdido",setDark:"Modo oscuro",setDarkD:"Auto sigue el ajuste de tu móvil.",thAuto:"Auto",thOn:"Sí",thOff:"No",todayChallenge:"Reto del día",tasksT:"Tareas de hoy",tasksAll:"¡Todo hecho por hoy!",tasksN:"{d} de {n} hechas",tkSpeak:"Reto de speaking",tkSpeakS:"{m} min · aquí abajo",tkSpeakD:"Hecho · mejor nota {s}",tkCards:"Repasa tus tarjetas",tkCardsS:"{n} tarjetas · unos {m} min",tkCardsNone:"No tienes tarjetas para repasar",tkRec:"Grabar",tkDone:"Hecho",ideas:"Ideas para tu respuesta",ruleMax:"Máx. {m} min",setMax:"Duración máxima",setMaxD:"Cuánto puede durar cada respuesta. Empieza con 1 minuto y sube cuando te sientas cómodo.",minU:"{m} min",ruleOne:"3 intentos",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Mejor de hoy",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Has usado tus 3 intentos de hoy. Vuelve mañana con un tema nuevo.",againN:"Otro intento ({n} restantes)",
 record:"Grabar mi respuesta",upload:"Subir un audio",uploadVid:"Subir un vídeo",extracting:"Sacando el audio de tu vídeo...",badVideo:"No pude sacar el audio de ese vídeo. Prueba con un MP4 o MOV.",fromVideo:"Audio extraído de tu vídeo",demoNote:"Prototipo: la grabación es real, el análisis es un ejemplo simulado.",
 speakNow:"Habla ahora",of3:"de {t}",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Sigue, llega a 0:30",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
 analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando errores y palabras clave",s3:"Midiendo fluidez y muletillas",s4:"Preparando tu foco para mañana",
@@ -737,7 +762,7 @@ tooShort:"Tu audio dura {d}. Necesitas al menos 0:30. ¡Vuelve a intentarlo!",to
 progT:"Tu progreso",streak:"Racha",best:"Mejor score",avg:"Media",thisWeek:"Esta semana",calN:"{n} retos este mes",calOne:"1 reto este mes",calPrev:"Mes anterior",calNext:"Mes siguiente",last:"Últimos retos",seeHist:"Ver historial ({n})",backS:"Volver",sayIt:"Dilo",sayT:"Dilo en voz alta",sayLead:"Di esta frase",sayTap:"Toca el micro y dilo",sayListening:"Escuchando... toca para parar",sayCheck:"Revisando tu pronunciación...",sayDemo:"Demo: aquí no hay micrófono, así que es una nota de ejemplo.",sayNote:"Nota de ejemplo: en la app real se puntúa sonido a sonido.",sayQuiet:"No te he oído. Prueba otra vez un poco más cerca.",sayGreat:"¡Genial, suena natural!",sayAlmost:"Casi, repite la palabra marcada",sayAgainV:"Vamos a repetirlo",sayWatch:"Ojo con",sayYou:"Tu intento",sayRetry:"Otra vez",sayMicL:"Grabar",sayStopL:"Parar",sayBest:"Mejor: {b} · {n} intentos",sayBest1:"Mejor: {b} · 1 intento",sayPract:"Practicado: mejor {b}",sayFirst:"Dilo en voz alta para pasar a la siguiente",pracT:"Práctica de pronunciación",pracAna:"Tu análisis",pracSounds:"Sonidos",pracStress:"Acento",pracStressOk:"La sílaba fuerte está en su sitio: {s}.",pracStressBad:"Has hecho fuerte {w}. Haz {s} más fuerte y más larga.",pracSound:"El sonido {p}",pracLike:"como en \"{e}\"",pracTry:"Intento {n}",pracDone:"Listo",pracS1:"Dilo",pracS2:"Úsalo",pracNext:"Siguiente: úsalo",fbG:"¡Muy bien!",fbO:"Casi",fbB:"Practica este sonido",fbBw:"Practica esta palabra",pxTap:"Toca el micro y di la palabra",pxTap2:"Toca el micro y di la frase",pxClose:"Cerrar",pxIn:"Úsala en esta frase",pracLead1:"Paso 1: di solo la palabra",pracLead2:"Paso 2: dila dentro de una frase",pracFromYou:"Es la frase que usaste en tu reto.",pracWordIn:"\"{w}\" dentro de la frase",pracWords:"Palabras",lgS:"Español",spanT:"Dicho en español",saidEs:"Lo dijiste en español",inEn:"En inglés",patT:"Tus patrones",patIntro:"Los errores que se repiten en tus retos. Ataca uno por semana.",patSee:"Ver todos los patrones ({n})",patNone:"Cuando un error aparezca en 2 retos o más, lo verás aquí.",patCount:"{n} veces en {c} retos",patLast:"Última vez: {d}",patWhat:"Qué está pasando",patWhere:"Dónde lo dijiste",patHow:"Cómo mejorarlo",patStudy:"Estudia",patPractise:"Practica",tries:"{n} intentos",try1:"1 intento",noRec:"La grabación de este reto no está guardada en este dispositivo.",sampleRec:"Reto de ejemplo: no tiene grabación.",openDay:"Ver análisis",histT:"Historial",
 days:["L","M","X","J","V","S","D"],sampleHist:"Historial de ejemplo para el prototipo.",reset:"Empezar de cero",restart:"Reiniciar demo (como el primer día)",restartNow:"Reiniciar ahora",empty:"Aún no hay retos. ¡Haz el de hoy!",
 fillerTop:"más usada"},
-en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each answer can be. Start with 1 minute and go up when you feel ready.",minU:"{m} min",ruleOne:"3 attempts",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Best today",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've used your 3 attempts today. Come back tomorrow for a new topic.",againN:"Try again ({n} left)",
+en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",tasksT:"Today's tasks",tasksAll:"All done for today",tasksN:"{d} of {n} done",tkSpeak:"Speaking challenge",tkSpeakS:"{m} min · below",tkSpeakD:"Done · best score {s}",tkCards:"Review your flashcards",tkCardsS:"{n} cards · about {m} min",tkCardsNone:"No cards to review",tkRec:"Record",tkDone:"Done",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each answer can be. Start with 1 minute and go up when you feel ready.",minU:"{m} min",ruleOne:"3 attempts",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Best today",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've used your 3 attempts today. Come back tomorrow for a new topic.",againN:"Try again ({n} left)",
 record:"Record my answer",upload:"Upload an audio",uploadVid:"Upload a video",extracting:"Pulling the audio out of your video...",badVideo:"I couldn't get the audio out of that video. Try an MP4 or MOV.",fromVideo:"Audio extracted from your video",demoNote:"Prototype: recording is real, the analysis is a simulated sample.",
 speakNow:"Speak now",of3:"of {t}",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Keep going, reach 0:30",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
 analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mistakes and focus words",s3:"Measuring fluency and fillers",s4:"Preparing tomorrow's focus",
@@ -938,9 +963,21 @@ function weekHTML(){
   return t("days").map((n,i)=>{const d=ymd(addDays(mon,i)),x=set.get(d);const miss=!x&&d<todayKey;
     return`<div>${n}<i class="${x?"y":miss?"m":""} ${d===todayKey?"td":""}"${x?` style="background:${band(x.s)}"`:""}${miss?` aria-label="${esc(t("missed"))}"`:""}>${x?x.s:miss?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>':""}</i></div>`}).join("");
 }
+function renderTasks(){
+  const box=$("tasks");if(!box)return;
+  const it=todayItem(),q=queue().length,sp=!!it,cd=q===0,d=(sp?1:0)+(cd?1:0);
+  const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const row=(ok,name,sub,btn,id,cls)=>`<li class="${ok?"ok":""}"><span class="tkRing">${ok?tick:""}</span><span class="tkTx"><strong>${esc(name)}</strong><small>${esc(sub)}</small></span><button class="go ${cls}" id="${id}"${ok?" disabled":""}>${esc(ok?t("tkDone"):btn)}</button></li>`;
+  const h=`<div class="chHd"><b id="tasksT">${esc(d===2?t("tasksAll"):t("tasksT"))}</b><span>${esc(t("tasksN").replace("{d}",d).replace("{n}",2))}</span></div><ul>`+
+    row(sp,t("tkSpeak"),sp?t("tkSpeakD").replace("{s}",it.s):t("tkSpeakS").replace("{m}",maxMin),t("tkRec"),"tkRecBtn","r")+
+    row(cd,t("tkCards"),cd?(deck.length?t("fcDone"):t("tkCardsNone")):t("tkCardsS").replace("{n}",q).replace("{m}",Math.max(1,Math.round(q*20/60))),t("fcGo"),"tkRevBtn","")+`</ul>`;
+  if(box.dataset.h===h)return;box.dataset.h=h;box.innerHTML=h;
+  const r=$("tkRecBtn");if(r&&!sp)r.onclick=startRec;
+  const v=$("tkRevBtn");if(v&&!cd)v.onclick=()=>{show("cards");startStudy()};
+}
 function renderDone(){
   const wh=weekHTML(),wt=$("weekToday");if(wt.dataset.h!==wh){wt.innerHTML=wh;wt.dataset.h=wh}
-  const it=todayItem(),left=leftToday();
+  const it=todayItem(),left=leftToday();renderTasks();
   document.body.classList.toggle("spent",left<=0);
   $("doneBox").innerHTML=it?`<div class="card done"><h2 class="sm">${esc(t("doneT"))}</h2><p class="note" style="margin-top:4px">${esc(t("bestToday"))}: <b>${it.s}</b> · ${esc(t("attempt").replace("{n}",it.n||1))}</p><p class="note" style="margin-top:2px;font-weight:700;color:var(--ink)">${esc(left>0?leftTxt(left)+" "+t("bestCounts"):t("noLeft"))}</p><div class="actions" style="margin-top:12px"><button class="btn secondary" id="seeBtn">${esc(t("seeRes"))}</button></div></div>`:"";
   if(it)$("seeBtn").onclick=()=>{lastResult=lastResult||Object.assign(build(it.dur,it.t),{attempt:it.n||1});renderResult(lastResult);show("res")};
@@ -1604,7 +1641,7 @@ function addCards(S){
 const isDue=c=>c.seen&&c.due<=Date.now();
 const newLeft=()=>Math.max(0,newPerDay-fcDay.n);
 function queue(){return deck.filter(isDue).concat(deck.filter(c=>!c.seen).slice(0,newLeft()))}
-function updBadge(){const n=queue().length,b=$("cardBadge"),v=n>99?"99+":String(n);b.hidden=!n;if(b.textContent!==v){b.textContent=v;bumpEl(b)}}
+function updBadge(){const n=queue().length,b=$("cardBadge"),v=n>99?"99+":String(n);b.hidden=!n;renderTasks();if(b.textContent!==v){b.textContent=v;bumpEl(b)}}
 /* sample cards for the prototype, spread across the stages (only cards not already in the deck are added) */
 function seedSampleCards(){const before=new Set(deck.map(c=>c.id));addCards(SAMPLES.story);addCards(SAMPLES.opinion);const now=Date.now();
   deck.filter(c=>!before.has(c.id)).forEach((c,i)=>{if(i<6){Object.assign(c,{seen:true,reps:1,iv:1,due:now-36e5})}else if(i<10){Object.assign(c,{seen:true,reps:2,iv:4,due:now+2*DAY})}else if(i<13){Object.assign(c,{seen:true,reps:5,iv:26,ef:2.7,due:now+12*DAY})}});
