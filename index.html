@@ -667,6 +667,7 @@ body.locked .nav button{opacity:.4}
 .ifNote{margin:8px 0 0!important;font-size:.75rem!important;color:var(--muted)}
 .ifG{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}
 .ifG text{font:600 10px Montserrat,sans-serif;fill:var(--muted)}
+.ifG text.axN{font-weight:700;fill:var(--ink);font-size:10px}
 .ifG text.lbl{font-weight:700;fill:var(--ink)}
 .ifG .ax{stroke:var(--line);stroke-width:1.5}
 .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1)}
@@ -726,6 +727,17 @@ body.locked .nav button{opacity:.4}
 .ifMeter .dots{display:flex;gap:4px}.ifMeter .dots i{flex:1;height:10px;border-radius:5px}
 .ifMeter i.off{background:color-mix(in srgb,var(--ink) 8%,var(--card))}.ifMeter i.sp{background:var(--orange)}.ifMeter i.dp{background:var(--blue)}
 @media (prefers-reduced-motion:reduce){.ifType .ifTx b,.ifType .ifOkI{opacity:1!important;transform:none!important;animation:none!important}.ifType .cr{animation:none!important}}
+.ifSteps2{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px;position:relative}
+.ifSteps2 li{display:flex;gap:12px;align-items:flex-start}
+.ifSteps2 i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:var(--onAcc);display:grid;place-items:center;font:700 1rem/1 Antonio,Anton,sans-serif;font-style:normal}
+.ifSteps2 b{display:block;font-size:.9375rem}.ifSteps2 small{display:block;font-size:.8125rem;color:var(--muted);line-height:1.4}
+.ifAns{display:grid;gap:8px;margin-top:14px}.ifAns .r{display:grid;grid-template-columns:64px 1fr 48px;align-items:center;gap:8px}
+.ifAns b{font-size:.8125rem;font-weight:800}.ifAns b.r0{color:var(--red);background:none}.ifAns b.r1{color:var(--orange);background:none}.ifAns b.r2{color:var(--blue);background:none}.ifAns b.r3{color:var(--green);background:none}
+.ifAns .trk{height:14px;border-radius:7px;background:color-mix(in srgb,var(--ink) 6%,var(--card));overflow:hidden}.ifAns .trk i{display:block;height:100%;border-radius:7px}
+.ifAns i.r0{background:var(--red)}.ifAns i.r1{background:var(--orange)}.ifAns i.r2{background:var(--blue)}.ifAns i.r3{background:var(--green)}
+.ifAns span{font:700 .9375rem/1 Antonio,Anton,sans-serif;text-align:right}
+.ifJour circle.s0{fill:light-dark(#cfc7bf,#8a847d)}.ifJour circle.s1{fill:var(--orange)}.ifJour circle.s2{fill:var(--blue)}.ifJour circle.s3{fill:var(--green)}
+.ifJour text.lbl.s1{fill:var(--orange)}.ifJour text.lbl.s2{fill:var(--blue)}.ifJour text.lbl.s3{fill:var(--green)}
 .ifKey{display:grid;gap:6px;margin-top:14px;font-size:.8125rem}
 .ifKey span{display:flex;align-items:center;gap:8px}
 .ifKey i{width:10px;height:10px;border-radius:50%}.ifKey .ok{background:var(--green)}.ifKey .ag{background:var(--red)}
@@ -2199,12 +2211,12 @@ const RV_DAYS=[1,3,7],RV_S=[1.1,3,8,25],cx=d=>34+d*13,cy=r=>14+(1-r)*112;
 function rvPath(k){let d="",t0=0;const seg=(a,b,S)=>{for(let t=a;t<=b+1e-9;t+=.25)d+=(d?" L":"M")+cx(t).toFixed(1)+","+cy(Math.exp(-(t-a)/S)).toFixed(1)};
   for(let i=0;i<k;i++){seg(t0,RV_DAYS[i],RV_S[i]);t0=RV_DAYS[i]}seg(t0,21,RV_S[k]);return d}
 const rvLeft=k=>Math.round(100*Math.exp(-(21-(k?RV_DAYS[k-1]:0))/RV_S[k]));
-function axes(yl,xl){return`<line x1="34" y1="14" x2="34" y2="126" class="ax"/><line x1="34" y1="126" x2="310" y2="126" class="ax"/><text x="28" y="18" text-anchor="end">${yl[0]}</text><text x="28" y="129" text-anchor="end">${yl[1]}</text><text x="310" y="142" text-anchor="end">${xl}</text>`}
-function curveG(){return`<svg class="ifG" viewBox="0 0 320 150" aria-hidden="true">${axes(["100%","0"],X2("21 days","21 días"))}
+function axes(yl,xl,nm){return`${nm?`<text class="axN" transform="translate(10 70) rotate(-90)" text-anchor="middle">${nm[0]}</text><text class="axN" x="172" y="142" text-anchor="middle">${nm[1]}</text>`:""}<line x1="34" y1="14" x2="34" y2="126" class="ax"/><line x1="34" y1="126" x2="310" y2="126" class="ax"/><text x="28" y="18" text-anchor="end">${yl[0]}</text><text x="28" y="129" text-anchor="end">${yl[1]}</text><text x="310" y="142" text-anchor="end">${xl}</text>`}
+function curveG(){return`<svg class="ifG" viewBox="0 0 320 152" aria-hidden="true">${axes(["100%","0"],X2("21 days","21 días"),X2(["Retention \u2192","Time \u2192"],["Retención \u2192","Tiempo \u2192"]))}
   <path class="draw" pathLength="1" d="${rvPath(0)}" fill="none" stroke="var(--red)" stroke-width="3"/>
   <circle class="pop" style="--d:1.3s" cx="${cx(1)}" cy="${cy(Math.exp(-1/1.1))}" r="5" fill="var(--red)"/>
   <text class="pop lbl" style="--d:1.4s" x="${cx(1)+10}" y="${cy(Math.exp(-1/1.1))+4}">${X2("Day 1: most of it is gone","Día 1: casi todo se ha ido")}</text></svg>`}
-function revG(){return`<div class="ifRev"><svg class="ifG" viewBox="0 0 320 150" aria-hidden="true">${axes(["100%","0"],X2("21 days","21 días"))}
+function revG(){return`<div class="ifRev"><svg class="ifG" viewBox="0 0 320 152" aria-hidden="true">${axes(["100%","0"],X2("21 days","21 días"),X2(["Retention \u2192","Time \u2192"],["Retención \u2192","Tiempo \u2192"]))}
   <path d="${rvPath(0)}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="4 5" opacity=".6"/>
   <path id="rvLine" class="draw" pathLength="1" d="${rvPath(0)}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>
   <g id="rvDots"></g></svg>
@@ -2220,6 +2232,20 @@ function wireRev(){let k=0;const b=$("rvAdd"),line=$("rvLine");if(!b)return;
 function gapsG(){const D=[0,1,3,7,21],gx=d=>22+Math.sqrt(d)*60.5;return`<svg class="ifG" viewBox="0 0 320 84" aria-hidden="true"><line x1="20" y1="40" x2="300" y2="40" class="ax"/>
   ${D.map((d,i)=>`<circle class="pop" style="--d:${i*.35}s" cx="${gx(d)}" cy="40" r="${i?7:5}" fill="${i?"var(--blue)":"var(--muted)"}"/><text class="pop" style="--d:${i*.35}s" x="${gx(d)}" y="68" text-anchor="middle">${i?X2("day ","día ")+d:X2("learn","aprendes")}</text>`).join("")}
   ${D.slice(1).map((d,i)=>true?`<path class="pop" style="--d:${(i+1)*.35}s" d="M${gx(D[i])+8},32 Q${(gx(D[i])+gx(d))/2},${12} ${gx(d)-8},32" fill="none" stroke="var(--blue)" stroke-width="1.5" opacity=".5"/><text class="pop lbl" style="--d:${(i+1)*.35}s" x="${(gx(D[i])+gx(d))/2}" y="14" text-anchor="middle">+${d-D[i]}</text>`:"").join("")}</svg>`}
+/* how the app runs spaced repetition for the student */
+function appStepsG(){const S=X2([["Turns your mistakes into cards","After every challenge, your mistakes, focus words and better phrases become cards. You don't write them."],["Picks the right day","Every card has its own timer. It comes back just before you'd forget it."],["Listens to your answer","Hard cards come back sooner, easy ones later. Each card moves at its own speed."],["Keeps it short","Only a few new cards a day, so your review stays at about 5 minutes."]],[["Convierte tus errores en tarjetas","Después de cada reto, tus errores, palabras de enfoque y frases mejores se vuelven tarjetas. No las escribes tú."],["Elige el día justo","Cada tarjeta tiene su propio temporizador. Vuelve justo antes de que la olvides."],["Escucha tu respuesta","Las difíciles vuelven antes y las fáciles más tarde. Cada tarjeta va a su ritmo."],["Lo mantiene corto","Solo unas pocas tarjetas nuevas al día, para que tu repaso dure unos 5 minutos."]]);
+  return`<ol class="ifSteps2">${S.map(([h,p],i)=>`<li class="pop" style="--d:${(i*.3).toFixed(1)}s"><i>${i+1}</i><div><b>${esc(h)}</b><small>${esc(p)}</small></div></li>`).join("")}</ol>`}
+function answerG(){const c={seen:true,reps:2,iv:3,ef:2.5},R=t("fcR").map((n,q)=>[n,schedule(c,q)]),mx=Math.max(...R.map(r=>r[1].iv));
+  return`<div class="ifAns">${R.map(([n,x],q)=>`<div class="r"><b class="r${q}">${esc(n)}</b><div class="trk"><i class="grow r${q}" style="width:${Math.max(4,x.iv/mx*100).toFixed(0)}%;--d:${(q*.2).toFixed(1)}s"></i></div><span>${esc(ivLabel(x))}</span></div>`).join("")}
+  <p class="ifNote">${esc(X2("Example: a card you've already got right twice. In Write mode, a right answer counts as Good and a wrong one as Again.","Ejemplo: una tarjeta que ya acertaste dos veces. En modo Escribir, acertar cuenta como Bien y fallar como Otra vez."))}</p></div>`}
+function journeyG(){let c={seen:true,reps:0,iv:0,ef:2.5},d=0,g=0;const P=[[0,0]];while(g<3&&P.length<8){c=schedule(c,2);d+=c.iv;g=stageOf(Object.assign({},c,{seen:true}));P.push([d,g])}
+  /* one dot per review, evenly spaced; the arcs above show the gap growing */
+  const n=P.length-1,gx=i=>26+i*(268/n),st=t("stages");let lastG=-1;
+  return`<svg class="ifG ifJour" viewBox="0 0 320 92" aria-hidden="true"><line x1="20" y1="44" x2="300" y2="44" class="ax"/>
+  ${P.map(([v,g],i)=>{const x=gx(i).toFixed(1),lab=g!==lastG?(lastG=g,`<text class="lbl s${g}" x="${x}" y="86" text-anchor="middle">${esc(st[g])}</text>`):"",
+    arc=i?`<path d="M${(gx(i-1)+9).toFixed(1)},36 Q${((gx(i-1)+gx(i))/2).toFixed(1)},16 ${(gx(i)-9).toFixed(1)},36" fill="none" stroke="var(--blue)" stroke-width="1.5" opacity=".5"/><text class="lbl" x="${((gx(i-1)+gx(i))/2).toFixed(1)}" y="14" text-anchor="middle">+${v-P[i-1][0]}${X2("d","d")}</text>`:"";
+    return`<g class="pop" style="--d:${(i*.3).toFixed(2)}s">${arc}<circle class="s${g}" cx="${x}" cy="44" r="${i?8:6}"/><text x="${x}" y="68" text-anchor="middle">${i?X2("day ","día ")+v:X2("today","hoy")}</text>${lab}</g>`}).join("")}</svg>
+  <p class="ifNote">${esc(X2(`One card answered Good every time: after ${n} reviews it's Mastered, and each review comes further apart.`,`Una tarjeta respondida Bien cada vez: tras ${n} repasos está Dominada, y cada repaso llega más espaciado.`))}</p>`}
 /* write vs flip: a typed answer, a what-each-mode-trains table, and a speed/depth meter */
 function writeG(){const w="I'd travelled",n=[...w].length,tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   const rows=X2([["Remember the meaning",1,1],["Spell it right",0,1],["Catch small mistakes (I'd, -ed)",0,1],["No “I kind of knew it”",0,1]],[["Recordar el significado",1,1],["Escribirlo bien",0,1],["Ver los fallos pequeños (I'd, -ed)",0,1],["Sin “más o menos lo sabía”",0,1]]);
@@ -2264,7 +2290,10 @@ const INFO={
    ifSec(X2("Writing beats flipping","Escribir gana a girar"),X2("When you flip, it's easy to think “I knew that”. Writing makes you produce every word, so it sticks better and you catch the small mistakes.","Al girar es fácil pensar “ya lo sabía”. Escribir te obliga a producir cada palabra, así que se queda mejor y ves los fallos pequeños."),writeG()+`<p class="ifNote">${esc(X2("Producing an answer is remembered better than just recognising it (Slamecka & Graf, 1978; Kang et al., 2007).","Producir la respuesta se recuerda mejor que solo reconocerla (Slamecka y Graf, 1978; Kang et al., 2007)."))}</p>`),
    ifSec(X2("No time? Flip","¿Sin tiempo? Gira"),X2("Flipping is much faster. On a busy day, a quick flip review still keeps your cards fresh. Write when you can, flip when you can't, but don't skip.","Girar es mucho más rápido. En un día con prisa, un repaso rápido girando mantiene tus tarjetas frescas. Escribe cuando puedas, gira cuando no, pero no te lo saltes."),modeG()),
    ifSec(X2("Spread it out","Repártelo"),X2("The same time, split into short daily sessions, is remembered much better than one long session.","El mismo tiempo, en sesiones cortas cada día, se recuerda mucho mejor que en una sesión larga."),weekG([[X2("5 min a day","5 min al día"),[1,1,1,1,1,1,1],"b"],[X2("35 min on Sunday","35 min el domingo"),[0,0,0,0,0,0,1],"m"]])),
-   ifSec(X2("How the app does it for you","Cómo lo hace la app por ti"),"",stagesG())],
+   ifSec(X2("How the app does it for you","Cómo lo hace la app por ti"),X2("You don't have to remember what to review or when. The app does four things for you.","No tienes que acordarte de qué repasar ni cuándo. La app hace cuatro cosas por ti."),appStepsG()),
+   ifSec(X2("Your answer sets the next review","Tu respuesta decide el próximo repaso"),X2("Every time you answer, the app works out when you'll see that card again.","Cada vez que respondes, la app calcula cuándo volverás a ver esa tarjeta."),answerG()),
+   ifSec(X2("One card's journey","El viaje de una tarjeta"),X2("Get it right and the gaps keep growing, so you review less and remember more.","Si la aciertas, los intervalos crecen: repasas menos y recuerdas más."),journeyG()),
+   ifSec(X2("Every card has a stage","Cada tarjeta tiene una etapa"),X2("The ring on your Cards page shows how many cards are in each stage. Your goal: move them all to Mastered.","El anillo de tu página de Tarjetas muestra cuántas hay en cada etapa. Tu objetivo: llevarlas todas a Dominadas."),stagesG())],
   src:["Ebbinghaus, H. (1885). Memory: A Contribution to Experimental Psychology.","Murre, J. & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. PLOS ONE.","Cepeda, N. et al. (2006). Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychological Bulletin.","Roediger, H. & Karpicke, J. (2006). Test-enhanced learning. Psychological Science.","Slamecka, N. & Graf, P. (1978). The generation effect: delineation of a phenomenon. Journal of Experimental Psychology: Human Learning and Memory.","Kang, S., McDermott, K. & Roediger, H. (2007). Test format and corrective feedback modify the effect of testing on long-term retention. European Journal of Cognitive Psychology.","Nakata, T. (2015). Effects of expanding and equal spacing on second language vocabulary learning. Studies in Second Language Acquisition."]}),
  today:()=>({t:X2("Why a daily challenge works","Por qué funciona un reto diario"),lead:X2("One short speaking challenge a day, and the science behind it.","Un reto corto de speaking al día, y la ciencia que hay detrás."),
   s:[ifSec(X2("Practice makes it automatic","La práctica lo vuelve automático"),X2("Speaking is a skill, like driving. Knowing the rule is step one. Using it again and again is what makes it automatic.","Hablar es una habilidad, como conducir. Saber la regla es el primer paso. Usarla una y otra vez es lo que la vuelve automática."),effortG()),
