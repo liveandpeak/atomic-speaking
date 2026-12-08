@@ -745,6 +745,14 @@ body.locked .nav button{opacity:.4}
 .ifAns span{font:700 .9375rem/1 Antonio,Anton,sans-serif;text-align:right}
 .ifJour circle.s0{fill:light-dark(#cfc7bf,#8a847d)}.ifJour circle.s1{fill:var(--orange)}.ifJour circle.s2{fill:var(--blue)}.ifJour circle.s3{fill:var(--green)}
 .ifJour text.lbl.s1{fill:var(--orange)}.ifJour text.lbl.s2{fill:var(--blue)}.ifJour text.lbl.s3{fill:var(--green)}
+.ifSw{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin:10px 0 12px}
+.ifSec .ifSw .seg{background:var(--bg);display:inline-flex;border-radius:999px;padding:3px}
+.ifSw .seg span{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:999px;font-weight:700;font-size:.75rem;color:var(--muted)}
+.ifSw .seg span svg{width:14px;height:14px}.ifSw .seg span.on{background:var(--blue);color:var(--onAcc)}
+.in .ifSw .seg span.on{animation:ifSwPing 1.2s ease-out .6s 2}
+@keyframes ifSwPing{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 50%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.ifSw small{font-size:.75rem;color:var(--muted);font-weight:600}
+@media (prefers-reduced-motion:reduce){.in .ifSw .seg span.on{animation:none}}
 .ifKey{display:grid;gap:6px;margin-top:14px;font-size:.8125rem}
 .ifKey span{display:flex;align-items:center;gap:8px}
 .ifKey i{width:10px;height:10px;border-radius:50%}.ifKey .ok{background:var(--green)}.ifKey .ag{background:var(--red)}
@@ -2221,7 +2229,7 @@ addEventListener("scroll",syncTop,{passive:true});{const _rc=renderCards;renderC
 function startStudy(){const q=queue();if(!q.length)return;snapPush("vCards");study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
 /* ---------- "i" pages: the method behind each part of the app, told mostly with animated diagrams ---------- */
 const X2=(en,es)=>lang==="es"?es:en;
-const ifSec=(h,p,g,cls="")=>`<section class="card ifSec an ${cls}"><h3>${esc(h)}</h3>${p?`<p>${esc(p)}</p>`:""}${g||""}</section>`;
+const ifSec=(h,p,g,cls="",sub="")=>`<section class="card ifSec an ${cls}"><h3>${esc(h)}</h3>${sub}${p?`<p>${esc(p)}</p>`:""}${g||""}</section>`;
 /* forgetting curve maths: memory = e^(-t/S); each review resets memory and makes S bigger */
 const RV_DAYS=[1,3,7],RV_S=[1.1,3,8,25],cx=d=>34+d*13,cy=r=>14+(1-r)*112;
 function rvPath(k){let d="",t0=0;const seg=(a,b,S)=>{for(let t=a;t<=b+1e-9;t+=.25)d+=(d?" L":"M")+cx(t).toFixed(1)+","+cy(Math.exp(-(t-a)/S)).toFixed(1)};
@@ -2263,6 +2271,8 @@ function journeyG(){let c={seen:true,reps:0,iv:0,ef:2.5},d=0,g=0;const P=[[0,0]]
     return`<g class="pop" style="--d:${(i*.3).toFixed(2)}s">${arc}<circle class="s${g}" cx="${x}" cy="44" r="${i?8:6}"/><text x="${x}" y="68" text-anchor="middle">${i?X2("day ","día ")+v:X2("today","hoy")}</text>${lab}</g>`}).join("")}</svg>
   <p class="ifNote">${esc(X2(`One card answered Good every time: after ${n} reviews it's Mastered, and each review comes further apart.`,`Una tarjeta respondida Bien cada vez: tras ${n} repasos está Dominada, y cada repaso llega más espaciado.`))}</p>`}
 /* write vs flip: a typed answer, a what-each-mode-trains table, and a speed/depth meter */
+/* a still copy of the review screen's Write / Flip switch, with the mode to pick lit up */
+const swPrev=m=>`<div class="ifSw" aria-hidden="true"><div class="seg">${[["write",PEN_SVG],["flip",FLIP_SVG]].map(([k,ic])=>`<span class="${k===m?"on":""}">${ic}${esc(t(k==="flip"?"mFlip":"mWrite"))}</span>`).join("")}</div><small>${esc(m==="write"?X2("Pick Write at the top of your review","Elige Escribir arriba en tu repaso"):X2("Pick Flip at the top of your review","Elige Girar arriba en tu repaso"))}</small></div>`;
 function writeG(){const w="I'd travelled",n=[...w].length,tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
   const rows=X2([["Remember the meaning",1,1],["Spell it right",0,1],["Catch small mistakes (I'd, -ed)",0,1],["No “I kind of knew it”",0,1]],[["Recordar el significado",1,1],["Escribirlo bien",0,1],["Ver los fallos pequeños (I'd, -ed)",0,1],["Sin “más o menos lo sabía”",0,1]]);
   const mk=(v,d)=>v?`<i class="pop y" style="--d:${d}s">${tick}</i>`:`<i class="pop n" style="--d:${d}s"></i>`;
@@ -2303,8 +2313,8 @@ const INFO={
    ifSec(X2("Each review resets the curve","Cada repaso reinicia la curva"),X2("Tap to add reviews and watch the memory last longer each time.","Toca para añadir repasos y mira cómo el recuerdo dura más cada vez."),revG()),
    ifSec(X2("The gaps get longer","Los intervalos crecen"),X2("Review just before you forget. Each time, the next review can wait longer. That's spaced repetition.","Repasa justo antes de olvidar. Cada vez, el siguiente repaso puede esperar más. Eso es la repetición espaciada."),gapsG()),
    ifSec(X2("Remembering beats rereading","Recordar es mejor que releer"),X2("Try to recall the answer before you flip the card. It feels harder, and that's why it works.","Intenta recordar la respuesta antes de girar la tarjeta. Cuesta más, y por eso funciona."),barsG([[X2("Reread","Releer"),40,"m"],[X2("Recall","Recordar"),61,"b"]],X2("Remembered one week later (Roediger & Karpicke, 2006).","Recordado una semana después (Roediger y Karpicke, 2006)."))),
-   ifSec(X2("Writing beats flipping","Escribir gana a girar"),X2("When you flip, it's easy to think “I knew that”. Writing makes you produce every word, so it sticks better and you catch the small mistakes.","Al girar es fácil pensar “ya lo sabía”. Escribir te obliga a producir cada palabra, así que se queda mejor y ves los fallos pequeños."),writeG()+`<p class="ifNote">${esc(X2("Producing an answer is remembered better than just recognising it (Slamecka & Graf, 1978; Kang et al., 2007).","Producir la respuesta se recuerda mejor que solo reconocerla (Slamecka y Graf, 1978; Kang et al., 2007)."))}</p>`),
-   ifSec(X2("No time? Flip","¿Sin tiempo? Gira"),X2("Flipping is much faster. On a busy day, a quick flip review still keeps your cards fresh. Write when you can, flip when you can't, but don't skip.","Girar es mucho más rápido. En un día con prisa, un repaso rápido girando mantiene tus tarjetas frescas. Escribe cuando puedas, gira cuando no, pero no te lo saltes."),modeG()),
+   ifSec(X2("Writing beats flipping","Escribir gana a girar"),X2("When you flip, it's easy to think “I knew that”. Writing makes you produce every word, so it sticks better and you catch the small mistakes.","Al girar es fácil pensar “ya lo sabía”. Escribir te obliga a producir cada palabra, así que se queda mejor y ves los fallos pequeños."),writeG()+`<p class="ifNote">${esc(X2("Producing an answer is remembered better than just recognising it (Slamecka & Graf, 1978; Kang et al., 2007).","Producir la respuesta se recuerda mejor que solo reconocerla (Slamecka y Graf, 1978; Kang et al., 2007)."))}</p>`,"",swPrev("write")),
+   ifSec(X2("No time? Flip","¿Sin tiempo? Gira"),X2("Flipping is much faster. On a busy day, a quick flip review still keeps your cards fresh. Write when you can, flip when you can't, but don't skip.","Girar es mucho más rápido. En un día con prisa, un repaso rápido girando mantiene tus tarjetas frescas. Escribe cuando puedas, gira cuando no, pero no te lo saltes."),modeG(),"",swPrev("flip")),
    ifSec(X2("Spread it out","Repártelo"),X2("The same time, split into short daily sessions, is remembered much better than one long session.","El mismo tiempo, en sesiones cortas cada día, se recuerda mucho mejor que en una sesión larga."),weekG([[X2("5 min a day","5 min al día"),[1,1,1,1,1,1,1],"b"],[X2("35 min on Sunday","35 min el domingo"),[0,0,0,0,0,0,1],"m"]])),
    ifSec(X2("How the app does it for you","Cómo lo hace la app por ti"),X2("You don't have to remember what to review or when. The app does four things for you.","No tienes que acordarte de qué repasar ni cuándo. La app hace cuatro cosas por ti."),appStepsG()),
    ifSec(X2("Your answer sets the next review","Tu respuesta decide el próximo repaso"),X2("Every time you answer, the app works out when you'll see that card again.","Cada vez que respondes, la app calcula cuándo volverás a ver esa tarjeta."),answerG()),
