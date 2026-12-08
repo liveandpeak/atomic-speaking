@@ -234,7 +234,8 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .hero .heroRec:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .spent .hero .heroRec{display:none}
 .busy .heroRec{opacity:.5;pointer-events:none}
-.chkC{margin:0 0 14px;padding:4px 14px}
+.tkH{margin:4px 0 10px}
+.chkC{margin:0 0 14px;padding:2px 14px}
 .chkC .chHd{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px}
 .chkC .chHd b{font:700 1.1875rem/1 Antonio,Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase}
 .chkC .chHd span{font:700 .9375rem/1 Antonio,Anton,Impact,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
@@ -611,6 +612,7 @@ body.locked .nav button{opacity:.4}
     <!-- TODAY -->
     <section id="vToday">
       <div class="week weekToday" id="weekToday" aria-label="Semana"></div>
+      <h2 class="tkH" id="tasksT" data-i="tasksT"></h2>
       <div class="card chk chkC" id="tasks" aria-labelledby="tasksT"></div>
       <div class="hero">
         <div class="meta"><span data-i="todayChallenge"></span><span id="dateLbl"></span></div>
@@ -978,7 +980,7 @@ function renderTasks(){
   const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   const chev='<svg class="tkChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
   const row=(ok,name,sub,btn,id,cls)=>`<li class="${ok?"ok":""}"><button class="tkRow" id="${id}"><span class="tkRing">${ok?tick:""}</span><span class="tkTx"><strong>${esc(name)}</strong><small>${esc(sub)}</small></span>${chev}</button></li>`;
-  const h=`<div class="chHd"><b id="tasksT">${esc(d===2?t("tasksAll"):t("tasksT"))}</b><span>${esc(t("tasksN").replace("{d}",d).replace("{n}",2))}</span></div><ul>`+
+  const h=`<ul>`+
     row(sp,t("tkSpeak"),sp?t("tkSpeakD").replace("{s}",it.s):t("tkSpeakS").replace("{m}",maxMin),t("tkRec"),"tkRecBtn","r")+
     row(cd,t("tkCards"),cd?(deck.length?t("fcDone"):t("tkCardsNone")):t("tkCardsS").replace("{n}",q).replace("{m}",Math.max(1,Math.round(q*20/60))),t("fcGo"),"tkRevBtn","")+`</ul>`;
   if(box.dataset.h===h)return;box.dataset.h=h;box.innerHTML=h;
