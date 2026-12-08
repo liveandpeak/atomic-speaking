@@ -618,6 +618,37 @@ body.locked .nav button{opacity:.4}
 .ring .t b,.dial b,.stat b,.calInfo b,.stg button b,.miniStats b,.rk,.week i,#streakN,.trend div,.hist b,.cal button,.cal em,.dims .row span:last-child,.pts,.fire,.pxPill span{font-family:Antonio,Anton,Impact,sans-serif;font-weight:700;letter-spacing:.01em}
 .week i{font-size:.875rem}#streakN{font-size:1.0625rem}.trend div{font-size:.8125rem}.cal button,.cal em{font-size:1rem}.hist b{font-size:1.375rem}.pts{font-size:1.0625rem}.fire{font-size:1.0625rem}.dims .row span:last-child{font-size:1.0625rem}
 .cal em.fu{font-weight:700}
+
+.hasInfo{position:relative}
+.infoBtn{all:unset;box-sizing:border-box;position:absolute;top:12px;right:12px;z-index:2;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--lineCtl);color:var(--muted);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s cubic-bezier(.2,.8,.2,1),background-color .2s}
+.infoBtn:before{content:"";position:absolute;inset:-9px}
+.infoBtn svg{width:16px;height:16px}
+.infoBtn:active{transform:scale(.88);background:var(--tBlue);transition-duration:.06s}
+.infoBtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hasInfo>h2.sm{padding-right:34px}
+#infoBody{margin-top:10px}
+.infoSec{margin-top:10px;padding:16px 18px}
+.infoSec h3{font:700 1.0625rem/1.25 Montserrat,system-ui,sans-serif;margin:0 0 6px}
+.infoSec p{margin:0;font-size:.9375rem;line-height:1.55}
+.infoG{display:block;width:100%;height:auto;margin-top:12px}
+.infoG text{font:600 10px Montserrat,sans-serif;fill:var(--muted)}
+.infoG .ax{stroke:var(--line);stroke-width:1.5}
+.infoStages{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.infoStages div{background:color-mix(in srgb,var(--sc) 14%,var(--card));border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;column-gap:8px;row-gap:2px;align-items:center}
+.infoStages small{grid-column:2}
+.infoStages .s0{--sc:light-dark(#cfc7bf,#8a847d)}.infoStages .s1{--sc:var(--orange)}.infoStages .s2{--sc:var(--blue)}.infoStages .s3{--sc:var(--green)}
+.infoStages .d{width:8px;height:8px;border-radius:50%;background:var(--sc)}
+.infoStages b{font-size:.8125rem}.infoStages small{font-size:.6875rem;color:var(--muted);line-height:1.3}
+.info321{display:grid;gap:8px;margin-top:12px}
+.info321 div{display:grid;grid-template-columns:7.5em 1fr;align-items:center;gap:8px}
+.info321 span{font-size:.75rem;font-weight:700;color:var(--muted)}
+.info321 i{display:flex;align-items:center;height:28px;border-radius:8px;background:var(--blue);padding:0 10px;box-sizing:border-box;min-width:64px}
+.info321 i.r{background:var(--red)}
+.info321 b{font:700 .875rem/1 Antonio,Anton,sans-serif;color:var(--onAcc);white-space:nowrap}
+.infoSrc{margin-top:10px;padding:10px 18px 12px;font-size:.8125rem;color:var(--muted)}
+.infoSrc summary{font-weight:700;cursor:pointer;padding:6px 0}
+.infoSrc ul{margin:6px 0 0;padding-left:18px;line-height:1.45}
+.infoSrc li{margin:4px 0}
 </style>
 </head>
 <body class="onToday">
@@ -642,7 +673,8 @@ body.locked .nav button{opacity:.4}
         <button class="spinBtn" id="spinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg><span id="spinTxt"></span></button>
         </div>
       </div>
-      <div class="card">
+      <div class="card hasInfo">
+        <button class="infoBtn" id="infoToday" data-ia="infoA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 11v6"/><circle cx="12" cy="7.2" r=".6" fill="currentColor"/></svg></button>
         <h2 class="sm" data-i="ideas"></h2>
         <ul class="qs" id="topicQs"></ul>
         <div class="rules">
@@ -742,6 +774,9 @@ body.locked .nav button{opacity:.4}
   <div class="sheet" id="edSh" hidden role="dialog" aria-modal="true" aria-labelledby="edT"><div class="sheetBg" id="edBg"></div><div class="panel" tabindex="-1">
     <div class="panelHead"><h2 class="sm" id="edT"></h2><button class="del" id="edClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div id="edBody"></div></div></div>
+  <div class="sheet" id="infoSh" hidden role="dialog" aria-modal="true" aria-labelledby="infoT"><div class="sheetBg" id="infoBg"></div><div class="panel" tabindex="-1">
+    <div class="panelHead"><h2 class="sm" id="infoT"></h2><button class="del" id="infoClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="infoBody"></div></div></div>
   <div class="sheet" id="rvSh" hidden role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="sheetBg" id="rvBg"></div><div class="panel" tabindex="-1">
     <div class="panelHead"><h2 class="sm" id="rvT" data-i="rvT"></h2><button class="del" id="rvClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div id="rvBody"></div></div></div>
@@ -762,7 +797,7 @@ body.locked .nav button{opacity:.4}
 {
 /* ---------- copy ---------- */
 const T={
-es:{missed:"Día perdido",setDark:"Modo oscuro",setDarkD:"Auto sigue el ajuste de tu móvil.",thAuto:"Auto",thOn:"Sí",thOff:"No",todayChallenge:"Reto del día",tasksT:"Tareas de hoy",tasksAll:"¡Todo hecho por hoy!",tasksN:"{d} de {n} hechas",tkSpeak:"Reto de speaking",tkSpeakS:"{m} min · aquí abajo",tkSpeakD:"Hecho · mejor nota {s}",tkCards:"Repasa tus tarjetas",tkCardsS:"{n} tarjetas · unos {m} min",tkCardsNone:"No tienes tarjetas para repasar",tkRec:"Grabar",tcBtn:"Repasar tarjetas",tcDone:"Has repasado todo por hoy",tcAgain:"Repasar otra vez",tkDone:"Hecho",ideas:"Ideas para tu respuesta",ruleMax:"Máx. {m} min",setMax:"Duración máxima",setMaxD:"Cuánto puede durar cada respuesta. Empieza con 1 minuto y sube cuando te sientas cómodo.",minU:"{m} min",ruleOne:"3 intentos",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Mejor de hoy",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Has usado tus 3 intentos de hoy. Vuelve mañana con un tema nuevo.",againN:"Otro intento ({n} restantes)",
+es:{missed:"Día perdido",setDark:"Modo oscuro",setDarkD:"Auto sigue el ajuste de tu móvil.",thAuto:"Auto",thOn:"Sí",thOff:"No",todayChallenge:"Reto del día",tasksT:"Tareas de hoy",tasksAll:"¡Todo hecho por hoy!",tasksN:"{d} de {n} hechas",tkSpeak:"Reto de speaking",tkSpeakS:"{m} min · aquí abajo",tkSpeakD:"Hecho · mejor nota {s}",tkCards:"Repasa tus tarjetas",tkCardsS:"{n} tarjetas · unos {m} min",tkCardsNone:"No tienes tarjetas para repasar",tkRec:"Grabar",tcBtn:"Repasar tarjetas",infoA:"Cómo funciona",tcDone:"Has repasado todo por hoy",tcAgain:"Repasar otra vez",tkDone:"Hecho",ideas:"Ideas para tu respuesta",ruleMax:"Máx. {m} min",setMax:"Duración máxima",setMaxD:"Cuánto puede durar cada respuesta. Empieza con 1 minuto y sube cuando te sientas cómodo.",minU:"{m} min",ruleOne:"3 intentos",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Mejor de hoy",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Has usado tus 3 intentos de hoy. Vuelve mañana con un tema nuevo.",againN:"Otro intento ({n} restantes)",
 record:"Grabar mi respuesta",upload:"Subir un audio",uploadVid:"Subir un vídeo",extracting:"Sacando el audio de tu vídeo...",badVideo:"No pude sacar el audio de ese vídeo. Prueba con un MP4 o MOV.",fromVideo:"Audio extraído de tu vídeo",demoNote:"Prototipo: la grabación es real, el análisis es un ejemplo simulado.",
 speakNow:"Habla ahora",of3:"de {t}",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Sigue, llega a 0:30",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
 analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando errores y palabras clave",s3:"Midiendo fluidez y muletillas",s4:"Preparando tu foco para mañana",
@@ -796,7 +831,7 @@ tooShort:"Tu audio dura {d}. Necesitas al menos 0:30. ¡Vuelve a intentarlo!",to
 progT:"Tu progreso",streak:"Racha",best:"Mejor score",avg:"Media",thisWeek:"Esta semana",calN:"{n} retos este mes",calOne:"1 reto este mes",calPrev:"Mes anterior",calNext:"Mes siguiente",last:"Últimos retos",seeHist:"Ver historial ({n})",backS:"Volver",sayIt:"Dilo",sayT:"Dilo en voz alta",sayLead:"Di esta frase",sayTap:"Toca el micro y dilo",sayListening:"Escuchando... toca para parar",sayCheck:"Revisando tu pronunciación...",sayDemo:"Demo: aquí no hay micrófono, así que es una nota de ejemplo.",sayNote:"Nota de ejemplo: en la app real se puntúa sonido a sonido.",sayQuiet:"No te he oído. Prueba otra vez un poco más cerca.",sayGreat:"¡Genial, suena natural!",sayAlmost:"Casi, repite la palabra marcada",sayAgainV:"Vamos a repetirlo",sayWatch:"Ojo con",sayYou:"Tu intento",sayRetry:"Otra vez",sayMicL:"Grabar",sayStopL:"Parar",sayBest:"Mejor: {b} · {n} intentos",sayBest1:"Mejor: {b} · 1 intento",sayPract:"Practicado: mejor {b}",sayFirst:"Dilo en voz alta para pasar a la siguiente",pracT:"Práctica de pronunciación",pracAna:"Tu análisis",pracSounds:"Sonidos",pracStress:"Acento",pracStressOk:"La sílaba fuerte está en su sitio: {s}.",pracStressBad:"Has hecho fuerte {w}. Haz {s} más fuerte y más larga.",pracSound:"El sonido {p}",pracLike:"como en \"{e}\"",pracTry:"Intento {n}",pracDone:"Listo",pracS1:"Dilo",pracS2:"Úsalo",pracNext:"Siguiente: úsalo",fbG:"¡Muy bien!",fbO:"Casi",fbB:"Practica este sonido",fbBw:"Practica esta palabra",pxTap:"Toca el micro y di la palabra",pxTap2:"Toca el micro y di la frase",pxClose:"Cerrar",pxIn:"Úsala en esta frase",pracLead1:"Paso 1: di solo la palabra",pracLead2:"Paso 2: dila dentro de una frase",pracFromYou:"Es la frase que usaste en tu reto.",pracWordIn:"\"{w}\" dentro de la frase",pracWords:"Palabras",lgS:"Español",spanT:"Dicho en español",saidEs:"Lo dijiste en español",inEn:"En inglés",patT:"Tus patrones",patIntro:"Los errores que se repiten en tus retos. Ataca uno por semana.",patSee:"Ver todos los patrones ({n})",patNone:"Cuando un error aparezca en 2 retos o más, lo verás aquí.",patCount:"{n} veces en {c} retos",patLast:"Última vez: {d}",patWhat:"Qué está pasando",patWhere:"Dónde lo dijiste",patHow:"Cómo mejorarlo",patStudy:"Estudia",patPractise:"Practica",tries:"{n} intentos",try1:"1 intento",noRec:"La grabación de este reto no está guardada en este dispositivo.",sampleRec:"Reto de ejemplo: no tiene grabación.",openDay:"Ver análisis",histT:"Historial",
 days:["L","M","X","J","V","S","D"],sampleHist:"Historial de ejemplo para el prototipo.",reset:"Empezar de cero",restart:"Reiniciar demo (como el primer día)",restartNow:"Reiniciar ahora",empty:"Aún no hay retos. ¡Haz el de hoy!",
 fillerTop:"más usada"},
-en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",tasksT:"Today's tasks",tasksAll:"All done for today",tasksN:"{d} of {n} done",tkSpeak:"Speaking challenge",tkSpeakS:"{m} min · below",tkSpeakD:"Done · best score {s}",tkCards:"Review your flashcards",tkCardsS:"{n} cards · about {m} min",tkCardsNone:"No cards to review",tkRec:"Record",tcBtn:"Review cards",tcDone:"You've reviewed everything for today",tcAgain:"Review again",tkDone:"Done",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each answer can be. Start with 1 minute and go up when you feel ready.",minU:"{m} min",ruleOne:"3 attempts",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Best today",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've used your 3 attempts today. Come back tomorrow for a new topic.",againN:"Try again ({n} left)",
+en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",tasksT:"Today's tasks",tasksAll:"All done for today",tasksN:"{d} of {n} done",tkSpeak:"Speaking challenge",tkSpeakS:"{m} min · below",tkSpeakD:"Done · best score {s}",tkCards:"Review your flashcards",tkCardsS:"{n} cards · about {m} min",tkCardsNone:"No cards to review",tkRec:"Record",tcBtn:"Review cards",infoA:"How it works",tcDone:"You've reviewed everything for today",tcAgain:"Review again",tkDone:"Done",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each answer can be. Start with 1 minute and go up when you feel ready.",minU:"{m} min",ruleOne:"3 attempts",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Best today",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've used your 3 attempts today. Come back tomorrow for a new topic.",againN:"Try again ({n} left)",
 record:"Record my answer",upload:"Upload an audio",uploadVid:"Upload a video",extracting:"Pulling the audio out of your video...",badVideo:"I couldn't get the audio out of that video. Try an MP4 or MOV.",fromVideo:"Audio extracted from your video",demoNote:"Prototype: recording is real, the analysis is a simulated sample.",
 speakNow:"Speak now",of3:"of {t}",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Keep going, reach 0:30",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
 analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mistakes and focus words",s3:"Measuring fluency and fillers",s4:"Preparing tomorrow's focus",
@@ -959,7 +994,7 @@ function syncMax(){const r=$("ruleMax");if(r)r.textContent=t("ruleMax").replace(
 document.querySelectorAll("#maxSeg button").forEach(b=>b.onclick=()=>{maxMin=+b.dataset.m;store.set("asc.max",maxMin);syncMax()});
 function applyLang(){
   document.documentElement.lang=lang;
-  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});document.querySelectorAll("[data-ia]").forEach(el=>el.setAttribute("aria-label",t(el.dataset.ia)));
   syncMax();
   $("lgEs").setAttribute("aria-pressed",lang==="es");$("lgEn").setAttribute("aria-pressed",lang==="en");
   $("dateLbl").textContent=today.toLocaleDateString(lang==="es"?"es-ES":"en-GB",{weekday:"short",day:"numeric",month:"short"});
@@ -1982,6 +2017,70 @@ function wrapWords(root){
     const fr=document.createDocumentFragment();parts.forEach((x,i)=>{if(i%2){const sp=document.createElement("span");sp.className="wd";sp.textContent=x;fr.appendChild(sp)}else if(x)fr.appendChild(document.createTextNode(x))});n.replaceWith(fr)}
 }
 function startStudy(){const q=queue();if(!q.length)return;snapPush("vCards");study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
+/* ---------- "i" explainers: the method behind each part of the app ---------- */
+function curveSVG(){
+  /* memory = e^(-t/S); without review S stays small, each review resets it and S grows */
+  const X=d=>34+d*13,Y=r=>18+(1-r)*118,pts=(t0,t1,S)=>{let a=[];for(let t=t0;t<=t1+1e-9;t+=.25)a.push(X(t).toFixed(1)+","+Y(Math.exp(-(t-t0)/S)).toFixed(1));return a};
+  const none="M"+pts(0,21,1.1).join(" L");
+  const segs=[[0,1,1.1],[1,3,2.6],[3,7,6],[7,21,16]];let sp="";segs.forEach(([a,b,S],i)=>{const p=pts(a,b,S);sp+=(i?" L":"M")+p.join(" L")});
+  const L=lang==="es";
+  const dots=[1,3,7].map(d=>`<circle cx="${X(d)}" cy="${Y(1)}" r="4" fill="var(--blue)"/><text x="${X(d)}" y="152" text-anchor="middle">${d}${L?" d":"d"}</text>`).join("");
+  return`<svg class="infoG" viewBox="0 0 320 170" role="img" aria-label="${L?"Curva del olvido con y sin repasos":"Forgetting curve with and without reviews"}">
+  <line x1="34" y1="18" x2="34" y2="136" class="ax"/><line x1="34" y1="136" x2="310" y2="136" class="ax"/>
+  <text x="28" y="22" text-anchor="end">100%</text><text x="28" y="139" text-anchor="end">0</text>
+  <text x="310" y="152" text-anchor="end">${L?"21 días":"21 days"}</text>
+  <path d="${none}" fill="none" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <path d="${sp}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>${dots}
+  <g class="lg"><line x1="120" y1="166" x2="138" y2="166" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="4 4"/><text x="142" y="169">${L?"Sin repasar":"No review"}</text>
+  <line x1="214" y1="166" x2="232" y2="166" stroke="var(--blue)" stroke-width="3"/><text x="236" y="169">${L?"Con repasos":"With reviews"}</text></g></svg>`}
+function stagesHTML(){const L=lang==="es",st=t("stages"),iv=L?["Hoy","Pocos días","Hasta 3 semanas","3 semanas o más"]:["Today","A few days","Up to 3 weeks","3+ weeks"];
+  return`<div class="infoStages">${st.map((s,i)=>`<div class="s${i}"><span class="d"></span><b>${esc(s)}</b><small>${esc(iv[i])}</small></div>`).join("")}</div>`}
+function bars321(){const L=lang==="es",r=L?["Ronda 1","Ronda 2","Ronda 3 · graba"]:["Round 1","Round 2","Round 3 · record"];
+  return`<div class="info321">${[3,2,1].map((m,i)=>`<div><span>${esc(r[i])}</span><i style="width:${m/3*100}%" class="${i===2?"r":""}"><b>${m} min</b></i></div>`).join("")}</div>`}
+const INFO={
+ cards:{
+  en:()=>({t:"How your cards work",s:[
+   ["Your brain forgets on a schedule","In 1885 Hermann Ebbinghaus measured how fast we forget new things. Without review, most of what we learn fades within a day or two. Researchers repeated his experiment in 2015 and got the same curve.",curveSVG()],
+   ["Each review makes the memory last longer","Every time you remember a card, the memory gets stronger and fades more slowly, so the next review can wait longer. That's spaced repetition: review just before you forget, and the gaps keep growing."],
+   ["Remembering beats rereading","Trying to recall the answer before you flip the card is called retrieval practice. It builds memory much better than reading the answer again, even when it feels harder."],
+   ["Why it works so well for languages","Spacing is one of the strongest findings in memory research, and it holds for vocabulary in a second language too. Your cards come from your own mistakes and new words, so you review exactly what you need to say right next time."],
+   ["How the app does it for you","Get a card right and it moves up a stage and comes back later. Tap Again and it comes back soon. Five minutes every day beats an hour once a week.",stagesHTML()]],
+   src:["Ebbinghaus, H. (1885). Memory: A Contribution to Experimental Psychology.","Murre, J. & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. PLOS ONE.","Cepeda, N. et al. (2006). Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychological Bulletin.","Roediger, H. & Karpicke, J. (2006). Test-enhanced learning. Psychological Science.","Nakata, T. (2015). Effects of expanding and equal spacing on second language vocabulary learning. Studies in Second Language Acquisition."]}),
+  es:()=>({t:"Cómo funcionan tus tarjetas",s:[
+   ["Tu cerebro olvida siguiendo una curva","En 1885 Hermann Ebbinghaus midió lo rápido que olvidamos algo nuevo. Sin repasar, la mayor parte desaparece en uno o dos días. En 2015 se repitió su experimento y salió la misma curva.",curveSVG()],
+   ["Cada repaso hace que dure más","Cada vez que recuerdas una tarjeta, el recuerdo se hace más fuerte y se olvida más despacio, así que el siguiente repaso puede esperar más. Eso es la repetición espaciada: repasar justo antes de olvidar, con intervalos cada vez más largos."],
+   ["Recordar es mejor que releer","Intentar recordar la respuesta antes de girar la tarjeta se llama práctica de recuperación. Fija la memoria mucho mejor que volver a leer la respuesta, aunque cueste más."],
+   ["Por qué funciona tan bien con idiomas","Espaciar los repasos es uno de los resultados más sólidos de la investigación sobre la memoria, y también funciona con el vocabulario de otro idioma. Tus tarjetas salen de tus propios errores y palabras nuevas, así que repasas justo lo que necesitas decir bien la próxima vez."],
+   ["Cómo lo hace la app por ti","Si aciertas, la tarjeta sube de etapa y vuelve más tarde. Si tocas Otra vez, vuelve pronto. Cinco minutos al día valen más que una hora a la semana.",stagesHTML()]],
+   src:["Ebbinghaus, H. (1885). Memory: A Contribution to Experimental Psychology.","Murre, J. y Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. PLOS ONE.","Cepeda, N. et al. (2006). Distributed practice in verbal recall tasks: a review and quantitative synthesis. Psychological Bulletin.","Roediger, H. y Karpicke, J. (2006). Test-enhanced learning. Psychological Science.","Nakata, T. (2015). Effects of expanding and equal spacing on second language vocabulary learning. Studies in Second Language Acquisition."]})},
+ today:{
+  en:()=>({t:"Why a daily speaking challenge works",s:[
+   ["Speaking is a skill, not just knowledge","Like driving or playing an instrument, speaking gets faster with practice until it becomes automatic. Knowing the grammar rules doesn't make you fluent. Using them, again and again, does."],
+   ["A little every day beats a lot once a week","Short, spaced practice sticks better than cramming. Habits also grow from repeating the same action at the same time: in one study, a new daily habit took around 66 days on average to feel automatic. One minute a day is small enough to never skip."],
+   ["Speaking shows you what's missing","When you speak, you notice what you can't say yet. Producing language pushes you to find those gaps and fix them, and that's what your feedback is for."],
+   ["Plan first, then speak","Learners who plan for a moment before speaking are more fluent and use richer language. Use the ideas as your plan: pick two or three, decide the order, then record."],
+   ["Tip: the 3-2-1 technique","Based on the classic 4/3/2 fluency activity. Tell the same answer out loud three times, with less time each round: 3 minutes, then 2, then 1. Each round gets smoother and faster. Your last round is your recording.",bars321()],
+   ["Why a random topic?","In real life you can't prepare. A friend asks about your weekend, a colleague wants your opinion, and you have to think, find the words and say them all at once. Spinning a random topic trains exactly that."]],
+   src:["DeKeyser, R. (2007). Practice in a Second Language. Cambridge University Press.","Cepeda, N. et al. (2006). Distributed practice in verbal recall tasks. Psychological Bulletin.","Lally, P. et al. (2010). How are habits formed: modelling habit formation in the real world. European Journal of Social Psychology.","Swain, M. (1985). Communicative competence: some roles of comprehensible input and comprehensible output in its development.","Foster, P. & Skehan, P. (1996). The influence of planning and task type on second language performance. Studies in Second Language Acquisition.","Ellis, R. (ed.) (2005). Planning and Task Performance in a Second Language. John Benjamins.","Maurice, K. (1983). The fluency workshop. TESOL Newsletter.","Nation, P. (1989). Improving speaking fluency. System.","Levelt, W. (1989). Speaking: From Intention to Articulation. MIT Press."]}),
+  es:()=>({t:"Por qué funciona un reto diario",s:[
+   ["Hablar es una habilidad, no solo conocimiento","Como conducir o tocar un instrumento, hablar se vuelve más rápido con la práctica hasta que sale solo. Saber las reglas de gramática no te hace fluido. Usarlas, una y otra vez, sí."],
+   ["Un poco cada día vale más que mucho una vez a la semana","La práctica corta y espaciada se queda mejor que darse un atracón. Los hábitos también nacen de repetir lo mismo a la misma hora: en un estudio, un hábito diario nuevo tardó de media unos 66 días en salir solo. Un minuto al día es tan poco que nunca te lo saltas."],
+   ["Hablar te enseña lo que te falta","Cuando hablas, notas lo que todavía no sabes decir. Producir el idioma te obliga a encontrar esos huecos y arreglarlos, y para eso está tu feedback."],
+   ["Primero planifica, luego habla","Quien planifica un momento antes de hablar es más fluido y usa un idioma más rico. Usa las ideas como plan: elige dos o tres, decide el orden y graba."],
+   ["Consejo: la técnica 3-2-1","Basada en la clásica actividad de fluidez 4/3/2. Di la misma respuesta en voz alta tres veces, con menos tiempo en cada ronda: 3 minutos, luego 2 y luego 1. Cada ronda sale más fluida y rápida. La última ronda es tu grabación.",bars321()],
+   ["¿Por qué un tema al azar?","En la vida real no puedes prepararte. Un amigo te pregunta por tu fin de semana, un compañero quiere tu opinión, y tienes que pensar, encontrar las palabras y decirlas a la vez. Girar un tema al azar entrena justo eso."]],
+   src:["DeKeyser, R. (2007). Practice in a Second Language. Cambridge University Press.","Cepeda, N. et al. (2006). Distributed practice in verbal recall tasks. Psychological Bulletin.","Lally, P. et al. (2010). How are habits formed: modelling habit formation in the real world. European Journal of Social Psychology.","Swain, M. (1985). Communicative competence: some roles of comprehensible input and comprehensible output in its development.","Foster, P. y Skehan, P. (1996). The influence of planning and task type on second language performance. Studies in Second Language Acquisition.","Ellis, R. (ed.) (2005). Planning and Task Performance in a Second Language. John Benjamins.","Maurice, K. (1983). The fluency workshop. TESOL Newsletter.","Nation, P. (1989). Improving speaking fluency. System.","Levelt, W. (1989). Speaking: From Intention to Articulation. MIT Press."]})}
+};
+const INFO_I='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 11v6"/><circle cx="12" cy="7.2" r=".6" fill="currentColor"/></svg>';
+let infoRet=null;
+function openInfo(k){const D=INFO[k][lang==="es"?"es":"en"]();infoRet=document.activeElement;
+  $("infoT").textContent=D.t;
+  $("infoBody").innerHTML=D.s.map(([h,p,g])=>`<section class="card infoSec"><h3>${esc(h)}</h3><p>${esc(p)}</p>${g||""}</section>`).join("")+
+    `<details class="card infoSrc"><summary>${esc(lang==="es"?"Fuentes":"Sources")}</summary><ul>${D.src.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></details>`;
+  sheetShow($("infoSh"));document.body.style.overflow="hidden";$("infoClose").setAttribute("aria-label",t("close"));
+  const pn=$("infoSh").querySelector(".panel");pn.scrollTop=0;setTimeout(()=>pn.focus({preventScroll:true}),60)}
+function closeInfo(v){const sh=$("infoSh");if(sh.hidden||sh._out)return;document.body.style.overflow="";sheetOut(sh,typeof v==="number"?v:0);if(infoRet&&infoRet.isConnected)infoRet.focus({preventScroll:true})}
+
 /* review again: pick any cards (today's, by stage, by type) for extra practice */
 const rvSel={g:new Set(),k:new Set()};let rvRet=null;
 const rvMatch=c=>{const g=rvSel.g,k=rvSel.k;const okG=!g.size||(g.has("t")&&(c.added===todayKey||c.rv===todayKey))||g.has(String(stageOf(c)));return okG&&(!k.size||k.has(c.k))};
@@ -2032,7 +2131,7 @@ function renderCards(o={}){
   const rows=()=>deck.filter(c=>(fcFilter==="all"||c.k===fcFilter)&&(stFilter==null||stageOf(c)===stFilter)).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).slice(0,capped()?CAP:1e9).map(c=>`<li data-id="${esc(c.id)}"${sel.has(c.id)?' class="on"':""}><div class="acts"><button class="actE" data-edit="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" data-del="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div><div class="fg" tabindex="0" data-open="${esc(c.id)}"${selMode?` role="checkbox" aria-checked="${sel.has(c.id)}"`:""}><div class="fgTop"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>${faces(c).tag}<span class="sp"></span><button class="ib" data-say="${esc(sayOf(c))}" tabindex="-1" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>${stPill(c)}</div><div class="fgF">${esc(front(c))}</div><div class="fgB">${esc(sub(c))}</div></div></li>`).join("");
   const ovHTML=()=>{const n=[0,0,0,0];deck.forEach(c=>n[stageOf(c)]++);const tot=deck.length||1;let pos=0;
     const arcs=n.map((v,i)=>{if(!v)return"";const ln=v/tot*100,a=`<circle class="s${i}" cx="60" cy="60" r="46" pathLength="100" stroke-dasharray="${ln.toFixed(2)} ${(100-ln).toFixed(2)}" stroke-dashoffset="${(-pos).toFixed(2)}" transform="rotate(-90 60 60)"/>`;pos+=ln;return a}).join("");
-    return`<div class="card ov${stg}" id="stgCard"><div class="ovTop"><svg class="ovRing" viewBox="0 0 120 120" role="img" aria-label="${esc(t("stages").map((l,i)=>n[i]+" "+l).join(", "))}"><circle class="tr" cx="60" cy="60" r="46"/>${arcs}<text class="n${deck.length>999&&deck.length<1e4?" d4":""}" x="60" y="64">${deck.length<1e4?deck.length:Math.floor(deck.length/1e3)+"k"}</text><text class="u" x="60" y="80">${esc(t("ovCards"))}</text></svg>
+    return`<div class="card ov${stg} hasInfo" id="stgCard"><button class="infoBtn" id="infoCards" aria-label="${esc(t("infoA"))}">${INFO_I}</button><div class="ovTop"><svg class="ovRing" viewBox="0 0 120 120" role="img" aria-label="${esc(t("stages").map((l,i)=>n[i]+" "+l).join(", "))}"><circle class="tr" cx="60" cy="60" r="46"/>${arcs}<text class="n${deck.length>999&&deck.length<1e4?" d4":""}" x="60" y="64">${deck.length<1e4?deck.length:Math.floor(deck.length/1e3)+"k"}</text><text class="u" x="60" y="80">${esc(t("ovCards"))}</text></svg>
       <div><p class="ovBig">${esc(t("ovToday").replace("{n}",q))}</p><div class="ovPills">${due?`<span class="r">${esc(t("ovRev").replace("{n}",due))}</span>`:""}${nw?`<span class="b">${esc(t("ovNew").replace("{n}",nw))}</span>`:""}</div></div></div>
       <div class="ovRows">${t("stages").map((l,i)=>`<button class="s${i}" data-st="${i}" aria-pressed="${stFilter===i}"><span class="d"></span><span><strong>${esc(l)}</strong><small>${esc(t("stSub")[i])}</small></span><span class="v">${n[i]}</span></button>`).join("")}</div></div>`};
   const shown=()=>deck.filter(c=>(fcFilter==="all"||c.k===fcFilter)&&(stFilter==null||stageOf(c)===stFilter));
@@ -2052,7 +2151,7 @@ function renderCards(o={}){
   <div class="listHd" id="listHd">${listHd()}</div><ul class="deck tiles${stg}${selMode?" sel":""}" id="deckList">${rows()}</ul><div id="deckMore">${more()}</div>
   ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}`
   :`<div class="card"><p style="margin:0">${esc(t("fcEmpty"))}</p></div>`}`;
-  const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;const ag=$("fcAgainBtn");if(ag)ag.onclick=openRv;
+  const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;const ag=$("fcAgainBtn");if(ag)ag.onclick=openRv;const ib=$("infoCards");if(ib)ib.onclick=()=>openInfo("cards");
   $("dictBtn").onclick=()=>openDict("");
   const ab=$("addBtn");if(ab)ab.onclick=()=>{addOpen=true;editId=null;draft=[];autoVals={};renderCards({quiet:true});setTimeout(()=>{const i=$("af0");i&&i.focus()},50)};
   wireForm();
@@ -2231,6 +2330,8 @@ function renderFriendsBody(V){
 let socRet=null;
 function openSoc(title,html){$("socT").textContent=title;$("socBody").innerHTML=html;sheetShow($("soc"));document.body.style.overflow="hidden";$("socClose").setAttribute("aria-label",t("close"));socRet=document.activeElement;setTimeout(()=>$("socClose").focus(),60)}
 function closeSoc(v){const sh=$("soc");if(sh.hidden||sh._out)return;document.body.style.overflow="";sheetOut(sh,typeof v==="number"?v:0);if(socRet&&socRet.isConnected)socRet.focus({preventScroll:true})}
+$("infoClose").onclick=()=>closeInfo();$("infoBg").onclick=()=>closeInfo();sheetDrag($("infoSh"),closeInfo);$("infoToday").onclick=()=>openInfo("today");
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeInfo();closeRv()}});
 $("rvClose").onclick=()=>closeRv();$("rvBg").onclick=()=>closeRv();sheetDrag($("rvSh"),closeRv);
 $("edClose").onclick=()=>closeEdit();$("edBg").onclick=()=>closeEdit();sheetDrag($("edSh"),closeEdit);
 $("socClose").onclick=closeSoc;$("socBg").onclick=closeSoc;sheetDrag($("soc"),closeSoc);
