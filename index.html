@@ -890,6 +890,10 @@ body.locked .nav button{opacity:.4}
         <div class="seg" role="group" id="privSeg"><button data-v="1" data-i="on"></button><button data-v="0" data-i="off"></button></div>
       </div>
       <div class="card">
+        <h3 class="lab2" data-i="fbkT"></h3><p class="note" data-i="fbkD"></p>
+        <div class="actions" style="margin-top:12px"><button class="btn secondary" id="fbkBtn" data-i="fbkBtn"></button></div>
+      </div>
+      <div class="card">
         <h3 class="lab2" data-i="setSample"></h3><p class="note" data-i="setSampleD"></p>
         <div class="actions" style="margin-top:12px"><button class="btn secondary" id="sampleBtn" data-i="sampleBtn"></button></div>
       </div>
@@ -934,7 +938,7 @@ record:"Grabar mi respuesta",upload:"Subir un audio",uploadVid:"Subir un vídeo"
 speakNow:"Habla ahora",of3:"de {t}",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Sigue, llega a 0:30",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
 analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando errores y palabras clave",s3:"Midiendo fluidez y muletillas",s4:"Preparando tu foco para mañana",
 navToday:"Hoy",navRec:"Termina o cancela la grabación primero.",navAna:"Un momento: tu análisis está casi listo.",navProg:"Progreso",navCards:"Tarjetas",navSet:"Ajustes",
-setT:"Ajustes",setLang:"Idioma de la app",setLangD:"Botones, instrucciones y feedback.",setNew:"Tarjetas nuevas al día",setNewD:"Cuántas tarjetas nuevas entran en tu repaso cada día.",setSample:"Datos de ejemplo",setSampleD:"Añade días de ejemplo a tu historial y tarjetas de ejemplo para ver cómo queda. Tus retos y tarjetas reales no se tocan.",sampleBtn:"Añadir datos de ejemplo",sampleDone:"Historial y tarjetas de ejemplo añadidos",setReset:"Reiniciar demo",setResetD:"Borra tu historial, intentos y tarjetas, como el primer día.",proto:"prototipo",
+setT:"Ajustes",setLang:"Idioma de la app",setLangD:"Botones, instrucciones y feedback.",setNew:"Tarjetas nuevas al día",setNewD:"Cuántas tarjetas nuevas entran en tu repaso cada día.",fbkT:"Tu opinión",fbkD:"Cuéntanos qué te funciona, qué te confunde o qué te gustaría ver en la app.",fbkBtn:"Enviar comentario",fbkKind:"Tipo",fbkIdea:"Idea",fbkBug:"Problema",fbkOther:"Otro",fbkL:"Tu mensaje",fbkPh:"Escribe aquí...",fbkSend:"Enviar",fbkThanks:"¡Gracias! Hemos recibido tu comentario",setSample:"Datos de ejemplo",setSampleD:"Añade días de ejemplo a tu historial y tarjetas de ejemplo para ver cómo queda. Tus retos y tarjetas reales no se tocan.",sampleBtn:"Añadir datos de ejemplo",sampleDone:"Historial y tarjetas de ejemplo añadidos",setReset:"Reiniciar demo",setResetD:"Borra tu historial, intentos y tarjetas, como el primer día.",proto:"prototipo",
 fcT:"Tus tarjetas",fcSub:"Hechas con tus errores y palabras nuevas. Repasa un poco cada día.",fcDue:"Por repasar",fcNew:"Nuevas hoy",fcKnown:"En memoria",fcStart:"Empezar repaso ({n})",fcNone:"Nada que repasar ahora. ¡Vuelve mañana!",fcAgain:"Repasar otra vez",rvT:"Elige qué repasar",rvCards:"Tarjetas",rvType:"Tipo",rvToday:"Las de hoy",rvGo:"Empezar ({n})",rvNone:"Ninguna tarjeta coincide. Prueba otros filtros.",rvNote:"Práctica extra: no cambia tu calendario de repaso.",
 fcEmpty:"Aún no tienes tarjetas. Haz tu primer reto: tus errores y palabras nuevas se convierten en tarjetas.",fcAll:"Todas",seeAll:"Ver todas ({n})",fcX:"Errores",fcP:"Pronunciación",fcU:"Expresiones",
 fcQX:"¿Cómo lo dirías de forma natural?",fcQP:"¿Cómo se pronuncia?",fcQU:"¿Cómo suena más natural?",fcTap:"Toca para girar",
@@ -968,7 +972,7 @@ record:"Record my answer",upload:"Upload an audio",uploadVid:"Upload a video",ex
 speakNow:"Speak now",of3:"of {t}",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Keep going, reach 0:30",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
 analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mistakes and focus words",s3:"Measuring fluency and fillers",s4:"Preparing tomorrow's focus",
 navToday:"Today",navRec:"Finish or cancel your recording first.",navAna:"One moment: your analysis is almost ready.",navProg:"Progress",navCards:"Cards",navSet:"Settings",
-setT:"Settings",setLang:"App language",setLangD:"Buttons, instructions and feedback.",setNew:"New cards per day",setNewD:"How many new cards join your review each day.",setSample:"Sample data",setSampleD:"Adds example days to your history and example cards so you can see how it looks. Your real challenges and cards stay as they are.",sampleBtn:"Add sample data",sampleDone:"Sample history and cards added",setReset:"Restart demo",setResetD:"Clears your history, attempts and cards, like day one.",proto:"prototype",
+setT:"Settings",setLang:"App language",setLangD:"Buttons, instructions and feedback.",setNew:"New cards per day",setNewD:"How many new cards join your review each day.",fbkT:"Feedback",fbkD:"Tell us what works for you, what's confusing, or what you'd love to see in the app.",fbkBtn:"Send feedback",fbkKind:"Type",fbkIdea:"Idea",fbkBug:"Problem",fbkOther:"Other",fbkL:"Your message",fbkPh:"Write here...",fbkSend:"Send",fbkThanks:"Thanks! We got your feedback",setSample:"Sample data",setSampleD:"Adds example days to your history and example cards so you can see how it looks. Your real challenges and cards stay as they are.",sampleBtn:"Add sample data",sampleDone:"Sample history and cards added",setReset:"Restart demo",setResetD:"Clears your history, attempts and cards, like day one.",proto:"prototype",
 fcT:"Your cards",fcSub:"Made from your mistakes and new words. Review a little every day.",fcDue:"To review",fcNew:"New today",fcKnown:"In memory",fcStart:"Start review ({n})",fcNone:"Nothing to review right now. Come back tomorrow!",fcAgain:"Review again",rvT:"Choose what to review",rvCards:"Cards",rvType:"Type",rvToday:"Today's cards",rvGo:"Start ({n})",rvNone:"No cards match. Try other filters.",rvNote:"Extra practice: your review schedule stays the same.",
 fcEmpty:"No cards yet. Do your first challenge: your mistakes and new words turn into cards.",fcAll:"All",seeAll:"See all ({n})",fcX:"Mistakes",fcP:"Pronunciation",fcU:"Expressions",
 fcQX:"How would you say it naturally?",fcQP:"How do you pronounce it?",fcQU:"What sounds more natural?",fcTap:"Tap to flip",
@@ -2647,6 +2651,17 @@ function openProfile(){
   $("profF").onsubmit=e=>{e.preventDefault();const n=$("pfN").value.trim(),u=$("pfU").value.trim().replace(/^@/,"").toLowerCase().replace(/[^a-z0-9._]/g,"");
     if(!n||!u){$("pfErr").textContent=t("nameReq");return}soc.me={n,u,c:col};saveSoc();closeSoc();renderFriends();toast(t("saved"))};
 }
+/* Feedback: the prototype keeps it on this device (asc.feedback); the real app sends it to the server */
+function openFeedback(){
+  let kind="idea";
+  openSoc(t("fbkT"),`<form id="fbkF" novalidate><span class="fld"><span>${esc(t("fbkKind"))}</span></span>${segHTML("fbkSeg",[["idea","fbkIdea"],["bug","fbkBug"],["other","fbkOther"]],kind)}
+    <label class="fld" style="margin-top:12px"><span>${esc(t("fbkL"))}</span><textarea id="fbkTx" rows="6" maxlength="2000" placeholder="${esc(t("fbkPh"))}"></textarea></label>
+    <div class="actions" style="margin-top:12px"><button class="btn primary" id="fbkSend" type="submit" style="background:var(--blue)" disabled>${esc(t("fbkSend"))}</button></div></form>`);
+  $("fbkSeg").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;kind=b.dataset.k;$("fbkSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+  $("fbkTx").oninput=()=>{$("fbkSend").disabled=!$("fbkTx").value.trim()};
+  $("fbkF").onsubmit=e=>{e.preventDefault();const m=$("fbkTx").value.trim();if(!m)return;
+    const all=store.get("asc.feedback",[]);all.push({d:new Date().toISOString(),kind,m,lang});store.set("asc.feedback",all);closeSoc();toast(t("fbkThanks"))};
+}
 function syncPriv(){document.querySelectorAll("#privSeg button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="1")===!!soc.share))}
 /* ---------- wire up ---------- */
 $("spinBtn").onclick=()=>{
@@ -2671,6 +2686,7 @@ $("nToday").onclick=navTo("today");$("nProg").onclick=navTo("prog");$("nCards").
   writeId=null;if(view==="cards"&&pracId){sayAbort();pracId=null}if(view==="cards"&&detailId&&!inStudy){closeDetail();return}detailId=null;show("cards")};$("nSet").onclick=navTo("set");$("nFriends").onclick=navTo("friends");
 document.querySelectorAll("#privSeg button").forEach(b=>b.onclick=()=>{soc.share=b.dataset.v==="1";saveSoc();syncPriv()});
 $("restartBtn").onclick=restartDemo;
+$("fbkBtn").onclick=openFeedback;
 $("sampleBtn").onclick=()=>{const have=new Set(hist.items.map(x=>x.d));hist.items=hist.items.concat(sampleItems().filter(x=>!have.has(x.d)));hist.sample=true;saveHist();seedSampleCards();applyLang();show("prog");toast(t("sampleDone"))};
 document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{newPerDay=+b.dataset.n;store.set("asc.newper",newPerDay);applyLang()});
 /* swipe right from the left edge to go back, like iPhone: the page follows the finger 1:1 with the previous page
