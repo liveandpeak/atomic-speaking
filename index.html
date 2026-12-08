@@ -472,6 +472,13 @@ main>section:not([hidden]){animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
 .toast button{border:0;background:none;color:#FFD206;font-weight:700;font-size:0.9375rem;min-height:40px;padding:0 8px;text-decoration:underline}
 .iconBtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--tBlue);color:var(--blue);display:grid;place-content:center}.iconBtn svg{width:20px;height:20px}
 .fcHead .tools{display:flex;gap:8px;align-items:center}
+#fcAgainBtn{margin-top:4px}
+.rvBox{margin-top:14px;padding:16px}
+.rvH{font:700 .8125rem/1 Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.chips.rvChips{flex-wrap:wrap;overflow:visible;margin:0 0 18px;padding:0;gap:8px;display:flex}
+.chips.rvChips:last-child{margin-bottom:0}
+.rvChips button[disabled]{opacity:.4}
+.rvNote{margin:12px 2px 0;font-size:.875rem}
 .fcHead #dictBtn{width:44px;height:44px;min-height:0;min-width:0;padding:0;aspect-ratio:1;align-self:center}
 .listenBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--lineCtl);background:var(--bg);color:var(--ink);font-weight:700;font-size:0.875rem}
 .listenBtn svg{width:18px;height:18px;color:var(--blue)}.listenBtn[hidden]{display:none}
@@ -719,6 +726,9 @@ body.locked .nav button{opacity:.4}
   <div class="sheet" id="edSh" hidden role="dialog" aria-modal="true" aria-labelledby="edT"><div class="sheetBg" id="edBg"></div><div class="panel" tabindex="-1">
     <div class="panelHead"><h2 class="sm" id="edT"></h2><button class="del" id="edClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div id="edBody"></div></div></div>
+  <div class="sheet" id="rvSh" hidden role="dialog" aria-modal="true" aria-labelledby="rvT"><div class="sheetBg" id="rvBg"></div><div class="panel" tabindex="-1">
+    <div class="panelHead"><h2 class="sm" id="rvT" data-i="rvT"></h2><button class="del" id="rvClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="rvBody"></div></div></div>
   <div class="sheet" id="soc" hidden role="dialog" aria-modal="true" aria-labelledby="socT"><div class="sheetBg" id="socBg"></div><div class="panel">
     <div class="panelHead"><h2 class="sm" id="socT"></h2><button class="del" id="socClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div id="socBody"></div></div></div>
@@ -742,7 +752,7 @@ speakNow:"Habla ahora",of3:"de {t}",finish:"Terminar y analizar",cancel:"Cancela
 analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando errores y palabras clave",s3:"Midiendo fluidez y muletillas",s4:"Preparando tu foco para mañana",
 navToday:"Hoy",navRec:"Termina o cancela la grabación primero.",navAna:"Un momento: tu análisis está casi listo.",navProg:"Progreso",navCards:"Tarjetas",navSet:"Ajustes",
 setT:"Ajustes",setLang:"Idioma de la app",setLangD:"Botones, instrucciones y feedback.",setNew:"Tarjetas nuevas al día",setNewD:"Cuántas tarjetas nuevas entran en tu repaso cada día.",setSample:"Datos de ejemplo",setSampleD:"Añade días de ejemplo a tu historial y tarjetas de ejemplo para ver cómo queda. Tus retos y tarjetas reales no se tocan.",sampleBtn:"Añadir datos de ejemplo",sampleDone:"Historial y tarjetas de ejemplo añadidos",setReset:"Reiniciar demo",setResetD:"Borra tu historial, intentos y tarjetas, como el primer día.",proto:"prototipo",
-fcT:"Tus tarjetas",fcSub:"Hechas con tus errores y palabras nuevas. Repasa un poco cada día.",fcDue:"Por repasar",fcNew:"Nuevas hoy",fcKnown:"En memoria",fcStart:"Empezar repaso ({n})",fcNone:"Nada que repasar ahora. ¡Vuelve mañana!",
+fcT:"Tus tarjetas",fcSub:"Hechas con tus errores y palabras nuevas. Repasa un poco cada día.",fcDue:"Por repasar",fcNew:"Nuevas hoy",fcKnown:"En memoria",fcStart:"Empezar repaso ({n})",fcNone:"Nada que repasar ahora. ¡Vuelve mañana!",fcAgain:"Repasar otra vez",rvT:"Elige qué repasar",rvCards:"Tarjetas",rvType:"Tipo",rvToday:"Las de hoy",rvGo:"Empezar ({n})",rvNone:"Ninguna tarjeta coincide. Prueba otros filtros.",rvNote:"Práctica extra: no cambia tu calendario de repaso. Si no eliges nada, entran todas.",
 fcEmpty:"Aún no tienes tarjetas. Haz tu primer reto: tus errores y palabras nuevas se convierten en tarjetas.",fcAll:"Todas",seeAll:"Ver todas ({n})",fcX:"Errores",fcP:"Pronunciación",fcU:"Expresiones",
 fcQX:"¿Cómo lo dirías de forma natural?",fcQP:"¿Cómo se pronuncia?",fcQU:"¿Cómo suena más natural?",fcTap:"Toca para girar",
 fcR:["Otra vez","Difícil","Bien","Fácil"],fcDone:"¡Repaso terminado!",fcDoneD:"{n} tarjetas repasadas. Las difíciles volverán antes, las fáciles más tarde.",fcBack:"Volver a mis tarjetas",
@@ -776,7 +786,7 @@ speakNow:"Speak now",of3:"of {t}",finish:"Finish and analyse",cancel:"Cancel",ke
 analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mistakes and focus words",s3:"Measuring fluency and fillers",s4:"Preparing tomorrow's focus",
 navToday:"Today",navRec:"Finish or cancel your recording first.",navAna:"One moment: your analysis is almost ready.",navProg:"Progress",navCards:"Cards",navSet:"Settings",
 setT:"Settings",setLang:"App language",setLangD:"Buttons, instructions and feedback.",setNew:"New cards per day",setNewD:"How many new cards join your review each day.",setSample:"Sample data",setSampleD:"Adds example days to your history and example cards so you can see how it looks. Your real challenges and cards stay as they are.",sampleBtn:"Add sample data",sampleDone:"Sample history and cards added",setReset:"Restart demo",setResetD:"Clears your history, attempts and cards, like day one.",proto:"prototype",
-fcT:"Your cards",fcSub:"Made from your mistakes and new words. Review a little every day.",fcDue:"To review",fcNew:"New today",fcKnown:"In memory",fcStart:"Start review ({n})",fcNone:"Nothing to review right now. Come back tomorrow!",
+fcT:"Your cards",fcSub:"Made from your mistakes and new words. Review a little every day.",fcDue:"To review",fcNew:"New today",fcKnown:"In memory",fcStart:"Start review ({n})",fcNone:"Nothing to review right now. Come back tomorrow!",fcAgain:"Review again",rvT:"Choose what to review",rvCards:"Cards",rvType:"Type",rvToday:"Today's cards",rvGo:"Start ({n})",rvNone:"No cards match. Try other filters.",rvNote:"Extra practice: your review schedule stays the same. Pick nothing to include every card.",
 fcEmpty:"No cards yet. Do your first challenge: your mistakes and new words turn into cards.",fcAll:"All",seeAll:"See all ({n})",fcX:"Mistakes",fcP:"Pronunciation",fcU:"Expressions",
 fcQX:"How would you say it naturally?",fcQP:"How do you pronounce it?",fcQU:"What sounds more natural?",fcTap:"Tap to flip",
 fcR:["Again","Hard","Good","Easy"],fcDone:"Review done!",fcDoneD:"{n} cards reviewed. Hard ones come back sooner, easy ones later.",fcBack:"Back to my cards",
@@ -1953,6 +1963,23 @@ function wrapWords(root){
     const fr=document.createDocumentFragment();parts.forEach((x,i)=>{if(i%2){const sp=document.createElement("span");sp.className="wd";sp.textContent=x;fr.appendChild(sp)}else if(x)fr.appendChild(document.createTextNode(x))});n.replaceWith(fr)}
 }
 function startStudy(){const q=queue();if(!q.length)return;snapPush("vCards");study={q:q.map(c=>c.id),i:0,flipped:false,done:0};renderCards()}
+/* review again: pick any cards (today's, by stage, by type) for extra practice */
+const rvSel={g:new Set(),k:new Set()};let rvRet=null;
+const rvMatch=c=>{const g=rvSel.g,k=rvSel.k;const okG=!g.size||(g.has("t")&&(c.added===todayKey||c.rv===todayKey))||g.has(String(stageOf(c)));return okG&&(!k.size||k.has(c.k))};
+function renderRv(){const B=$("rvBody");if(!B)return;
+  const st=t("stages"),gs=[["t",t("rvToday"),deck.filter(c=>c.added===todayKey||c.rv===todayKey).length]].concat(st.map((l,i)=>[String(i),l,deck.filter(c=>stageOf(c)===i).length]));
+  const ks=[["x","fcX"],["p","fcP"],["u","fcU"],["w","fcW"]].map(([k,l])=>[k,t(l),deck.filter(c=>c.k===k).length]).filter(x=>x[2]);
+  const chip=(grp,[v,l,n])=>`<button data-rv="${grp}" data-v="${v}" aria-pressed="${rvSel[grp].has(v)}"${n?"":" disabled"}>${esc(l)} · ${n}</button>`;
+  const m=deck.filter(rvMatch).length;
+  B.innerHTML=`<div class="card rvBox"><h3 class="rvH">${esc(t("rvCards"))}</h3><div class="chips rvChips">${gs.map(x=>chip("g",x)).join("")}</div>
+    <h3 class="rvH">${esc(t("rvType"))}</h3><div class="chips rvChips">${ks.map(x=>chip("k",x)).join("")}</div></div>
+    <p class="note rvNote">${esc(m?t("rvNote"):t("rvNone"))}</p>
+    <div class="actions" style="margin-top:12px"><button class="btn primary" id="rvGo"${m?"":" disabled"}>${esc(t("rvGo").replace("{n}",m))}</button></div>`;
+  B.querySelectorAll("[data-rv]").forEach(b=>b.onclick=()=>{const S=rvSel[b.dataset.rv],v=b.dataset.v;S.has(v)?S.delete(v):S.add(v);renderRv();const f=B.querySelector(`[data-rv="${b.dataset.rv}"][data-v="${v}"]`);f&&f.focus({preventScroll:true})});
+  $("rvGo").onclick=()=>{const ids=deck.filter(rvMatch).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).map(c=>c.id);if(!ids.length)return;closeRv();snapPush("vCards");study={q:ids,i:0,flipped:false,done:0,extra:true};renderCards();window.scrollTo(0,0)};
+}
+function openRv(){rvRet=document.activeElement;renderRv();sheetShow($("rvSh"));document.body.style.overflow="hidden";$("rvClose").setAttribute("aria-label",t("close"));setTimeout(()=>$("rvSh").querySelector(".panel").focus({preventScroll:true}),60)}
+function closeRv(v){const sh=$("rvSh");if(sh.hidden||sh._out)return;document.body.style.overflow="";sheetOut(sh,typeof v==="number"?v:0);if(rvRet&&rvRet.isConnected)rvRet.focus({preventScroll:true})}
 function renderCards(o={}){
   const V=$("vCards"),stg=o.quiet?"":" stag";V.classList.toggle("fromStudy",!!pausedStudy);
   if(!o.quiet||study){selMode=false;sel.clear()}if(!o.quiet&&!study){stFilter=null;cardsAll=false;if(!o.keepDetail){snaps.vCards.length=0;writeId=null;detailId=null;if(pracId){sayAbort();pracId=null}}}
@@ -2001,12 +2028,12 @@ function renderCards(o={}){
   V.innerHTML=`<div class="fcHead"><h2>${esc(t("fcT"))}</h2><div class="tools"><button class="iconBtn" id="dictBtn" aria-label="${esc(t("dict"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>${addOpen?"":`<button class="addBtn" id="addBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>${esc(t("fcAdd"))}</button>`}</div></div><p class="note" style="font-size:1rem;margin-top:6px">${esc(t("fcSub"))}</p>
   ${form}
   ${deck.length?`${ovHTML()}
-  <div class="actions">${q?`<button class="btn primary" id="fcStartBtn">${esc(t("fcStart").replace("{n}",q))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("fcNone"))}</p>`}</div>
+  <div class="actions">${q?`<button class="btn primary" id="fcStartBtn">${esc(t("fcStart").replace("{n}",q))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("fcNone"))}</p><button class="btn secondary" id="fcAgainBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg>${esc(t("fcAgain"))}</button>`}</div>
   <div class="chips">${[["all","fcAll"],["x","fcX"],["p","fcP"],["u","fcU"],["w","fcW"]].map(([k,l])=>`<button data-f="${k}" aria-pressed="${fcFilter===k}">${esc(t(l))} · ${k==="all"?deck.length:deck.filter(c=>c.k===k).length}</button>`).join("")}</div>
   <div class="listHd" id="listHd">${listHd()}</div><ul class="deck tiles${stg}${selMode?" sel":""}" id="deckList">${rows()}</ul><div id="deckMore">${more()}</div>
   ${store.get("asc.decksample",false)?`<p class="note">${esc(t("fcSample"))}</p>`:""}`
   :`<div class="card"><p style="margin:0">${esc(t("fcEmpty"))}</p></div>`}`;
-  const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;
+  const sb=$("fcStartBtn");if(sb)sb.onclick=startStudy;const ag=$("fcAgainBtn");if(ag)ag.onclick=openRv;
   $("dictBtn").onclick=()=>openDict("");
   const ab=$("addBtn");if(ab)ab.onclick=()=>{addOpen=true;editId=null;draft=[];autoVals={};renderCards({quiet:true});setTimeout(()=>{const i=$("af0");i&&i.focus()},50)};
   wireForm();
@@ -2063,9 +2090,10 @@ function rate(q,v=0,x){
 }
 function doRate(q){
   const id=study.q[study.i],i=deck.findIndex(x=>x.id===id),c=deck[i];
-  if(!c.seen)fcDay.n++;
   revLog[todayKey]=(revLog[todayKey]||0)+1;store.set("asc.revlog",revLog);
-  const g0=stageOf(c);deck[i]=Object.assign(schedule(c,q),{seen:true});if(stageOf(deck[i])>g0)study.up=(study.up||0)+1;saveDeck();store.set("asc.fcday",fcDay);
+  if(study.extra){deck[i]=Object.assign({},c,{rv:todayKey});saveDeck()}
+  else{if(!c.seen)fcDay.n++;
+  const g0=stageOf(c);deck[i]=Object.assign(schedule(c,q),{seen:true,rv:todayKey});if(stageOf(deck[i])>g0)study.up=(study.up||0)+1;saveDeck();store.set("asc.fcday",fcDay)}
   if(q===0)study.q.push(id);else study.done++;
   study.i++;study.flipped=false;renderCards();updBadge();
   if(study.i>=study.q.length)confetti();
@@ -2184,6 +2212,7 @@ function renderFriendsBody(V){
 let socRet=null;
 function openSoc(title,html){$("socT").textContent=title;$("socBody").innerHTML=html;sheetShow($("soc"));document.body.style.overflow="hidden";$("socClose").setAttribute("aria-label",t("close"));socRet=document.activeElement;setTimeout(()=>$("socClose").focus(),60)}
 function closeSoc(v){const sh=$("soc");if(sh.hidden||sh._out)return;document.body.style.overflow="";sheetOut(sh,typeof v==="number"?v:0);if(socRet&&socRet.isConnected)socRet.focus({preventScroll:true})}
+$("rvClose").onclick=()=>closeRv();$("rvBg").onclick=()=>closeRv();sheetDrag($("rvSh"),closeRv);
 $("edClose").onclick=()=>closeEdit();$("edBg").onclick=()=>closeEdit();sheetDrag($("edSh"),closeEdit);
 $("socClose").onclick=closeSoc;$("socBg").onclick=closeSoc;sheetDrag($("soc"),closeSoc);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("soc").hidden)closeSoc()},true);
