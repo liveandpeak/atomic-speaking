@@ -73,11 +73,11 @@ section[hidden]{display:none}
 .rec{text-align:center}
 .rec .ring{width:min(200px,52vw)}.rec .ring .t b{font-size:3rem}.rec .levels{margin:10px 0 2px;height:40px}.rec .actions{margin-top:12px;grid-template-columns:minmax(0,1fr) auto}
 .recCard{text-align:left;padding:18px 20px;margin:0 0 16px}.hero.recCard h1{font-size:1.75rem;margin:0 0 4px;line-height:1.12}.hero.recCard:before{width:70px;height:70px;right:-22px;bottom:-26px}
-.recNotes{list-style:none;margin:12px 0 0;padding:0 30px 0 0;display:flex;flex-wrap:wrap;gap:6px}.recNotes li{background:#fff;color:#111;border-radius:999px;padding:5px 12px;font-size:.9375rem;font-weight:700;overflow-wrap:anywhere}
+.recKeys{padding:12px 14px;margin:-6px 0 14px;text-align:left}.recKeys:not([hidden])~.ring{width:min(150px,40vw)}.recKeys:not([hidden])~.ring .t b{font-size:2.25rem}.recKeys:not([hidden])~.levels{margin:6px 0 0;height:30px}.recKeys[hidden]{display:none}.recKeys ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.recKeys li{background:var(--tYel);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:1rem;font-weight:500;overflow-wrap:anywhere}
 .recAsk{margin:10px 0 0;padding:0 30px 0 18px;font-size:.9375rem;font-weight:600}.recAsk li{margin:2px 0}
 .brHead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.brBack{flex:none;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:var(--card);color:var(--ink);display:grid;place-items:center;transition:transform .14s ease}.brBack svg{width:22px;height:22px}.brBack:active{transform:scale(.92)}.brHead h2{margin:0}
 #brForm .btn{min-height:48px;background:var(--violet);color:var(--onAcc)}.brHint{min-height:1.4em;margin:8px 0 0}.brHint.warn{color:var(--red);font-weight:700}
-.brNotes{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.brNotes:empty{display:none}.brNotes button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:999px;padding:0 14px;background:var(--tYel);color:var(--ink);font-weight:700;font-size:1rem;text-align:left;overflow-wrap:anywhere}.brNotes svg{width:14px;height:14px;flex:none;color:var(--muted)}
+.brNotes{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.brNotes:empty{display:none}.brNotes button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:999px;padding:0 14px;background:var(--tYel);color:var(--ink);font-weight:500;font-size:1rem;text-align:left;overflow-wrap:anywhere}.brNotes svg{width:14px;height:14px;flex:none;color:var(--muted)}
 .ring{position:relative;width:min(280px,78vw);aspect-ratio:1;margin:0 auto}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .t{position:absolute;inset:0;display:grid;place-content:center}
@@ -874,6 +874,7 @@ body.locked .nav button{opacity:.4}
     <!-- RECORD -->
     <section id="vRec" class="rec" hidden>
       <div class="hero recCard" id="recCard"></div>
+      <div class="card recKeys" id="recKeys" hidden></div>
       <div class="ring">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/>
@@ -1370,7 +1371,8 @@ const BR_WORDS=3,BR_MAX=6;
 function brainNotes(){if(brain.d!==todayKey||!brain.m)brain={d:todayKey,m:{}};return brain.m[topicIdx]||[]}
 function saveNotes(a){brainNotes();brain.m[topicIdx]=a;store.set("asc.brain",brain);applyLang()}
 function topicCard(id,help){const c=$(id),n=brainNotes();c.className="hero recCard cat-"+topic[0];
-  c.innerHTML=`<h1>${esc(topic[1])}</h1><div class="serif">${esc(t("cats")[topic[0]])}</div>`+(!help?"":n.length?`<ul class="recNotes">${n.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<ul class="recAsk">${topic[2].map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`)}
+  c.innerHTML=`<h1>${esc(topic[1])}</h1><div class="serif">${esc(t("cats")[topic[0]])}</div>`+(!help||n.length?"":`<ul class="recAsk">${topic[2].map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`);
+  if(help){const k=$("recKeys");k.hidden=!n.length;k.innerHTML=n.length?`<ul aria-label="${esc(t("brT"))}">${n.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}}
 function brHint(k){const h=$("brHint");h.textContent=k?t(k).replace("{n}",k==="brW"?BR_WORDS:BR_MAX):"";h.classList.toggle("warn",k==="brW")}
 function renderBrain(){topicCard("brainCard");const n=brainNotes(),full=n.length>=BR_MAX;
   $("brQs").innerHTML=topic[2].map(q=>"<li>"+esc(q)+"</li>").join("");
