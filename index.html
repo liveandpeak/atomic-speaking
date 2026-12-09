@@ -1404,7 +1404,7 @@ function analyse(dur){
     const prev=todayItem(),sc=lastResult.score,n=(prev?prev.n||1:0)+1;
     const isBest=!(prev&&prev.s>=sc),it=isBest?{d:todayKey,t:topicIdx,s:sc,dur:Math.round(dur),n,last:sc,dims:lastResult.dims}:Object.assign({},prev,{n,last:sc});
     if(isBest&&audioBlob)recDB.put(todayKey,{blob:audioBlob,ext:audioExt,vid:audioFromVideo});
-    lastResult.attempt=n;lastResult.added=addCards(lastResult.S);
+    lastResult.attempt=n;lastResult.added=addCards(lastResult.S,true);
     hist.items=hist.items.filter(x=>x.d!==todayKey);hist.items.unshift(it);saveHist();
     $("streakN").textContent=streak();renderDone();renderResult(lastResult);show("res");
     if(streak()>st0)setTimeout(()=>bumpEl($("streakPill")),600);
@@ -1897,15 +1897,18 @@ let newPerDay=store.get("asc.newper",10);
 let deck=store.get("asc.deck",null),fcDay=store.get("asc.fcday",null),study=null,fcFilter="all",selMode=false,stFilter=null,cardsAll=false;const sel=new Set();
 if(!fcDay||fcDay.d!==todayKey)fcDay={d:todayKey,n:0};
 const saveDeck=()=>store.set("asc.deck",deck);
-function addCards(S){
+/* fresh: from the student's own analysis, so these go into today's review ahead of older new cards */
+function addCards(S,fresh){
   let n=0;
   for(const[k,rows]of[["x",S.x],["p",S.p],["u",S.u],["u",S.s||[]]])for(const r of rows){const id=k+":"+r[0].toLowerCase();
-    if(!deck.some(c=>c.id===id)){deck.push({id,k,r,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey});n++}}
+    if(!deck.some(c=>c.id===id)){deck.push({id,k,r,seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey,...(fresh?{an:todayKey}:{})});n++}}
   saveDeck();updBadge();return n;
 }
 const isDue=c=>c.seen&&c.due<=Date.now();
 const newLeft=()=>Math.max(0,newPerDay-fcDay.n);
-function queue(){return deck.filter(isDue).concat(deck.filter(c=>!c.seen).slice(0,newLeft()))}
+/* new cards for today: all of today's own mistakes first (even past the daily number), then older ones up to it */
+function newToday(){const nw=deck.filter(c=>!c.seen),f=nw.filter(c=>c.an===todayKey);return f.concat(nw.filter(c=>c.an!==todayKey).slice(0,Math.max(0,newLeft()-f.length)))}
+function queue(){return deck.filter(isDue).concat(newToday())}
 function updBadge(){const n=queue().length,b=$("cardBadge"),v=n>99?"99+":String(n);b.hidden=!n;renderTasks();if(b.textContent!==v){b.textContent=v;bumpEl(b)}}
 /* sample cards for the prototype, spread across the stages (only cards not already in the deck are added) */
 function seedSampleCards(){const before=new Set(deck.map(c=>c.id));addCards(SAMPLES.story);addCards(SAMPLES.opinion);const now=Date.now();
@@ -2478,7 +2481,7 @@ function renderCards(o={}){
   if(pracId&&renderPrac())return;
   if(writeId&&renderWrite())return;
   if(detailId){const c=deck.find(x=>x.id===detailId);if(c){V.innerHTML=detailHTML(c);wireDetail(c);return}detailId=null}
-  const due=deck.filter(isDue).length,nw=Math.min(newLeft(),deck.filter(c=>!c.seen).length),known=deck.filter(c=>c.seen&&c.due>Date.now()).length,q=due+nw;
+  const due=deck.filter(isDue).length,nw=newToday().length,known=deck.filter(c=>c.seen&&c.due>Date.now()).length,q=due+nw;
   const CAP=5,capped=()=>!cardsAll&&!selMode;
   const rows=()=>deck.filter(c=>(fcFilter==="all"||c.k===fcFilter)&&(stFilter==null||stageOf(c)===stFilter)).slice().sort((a,b)=>(a.seen?a.due:9e15)-(b.seen?b.due:9e15)).slice(0,capped()?CAP:1e9).map(c=>`<li data-id="${esc(c.id)}"${sel.has(c.id)?' class="on"':""}><div class="acts"><button class="actE" data-edit="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4"/></svg>${esc(t("edit"))}</button><button class="actD" data-del="${esc(c.id)}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>${esc(t("delete"))}</button></div><div class="fg" tabindex="0" data-open="${esc(c.id)}"${selMode?` role="checkbox" aria-checked="${sel.has(c.id)}"`:""}><div class="fgTop"><span class="ck" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="m5 12 5 5 9-10"/></svg></span>${faces(c).tag}<span class="sp"></span><button class="ib" data-say="${esc(sayOf(c))}" tabindex="-1" aria-label="${esc(t("listen"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>${stPill(c)}</div><div class="fgF">${esc(front(c))}</div><div class="fgB">${esc(sub(c))}</div></div></li>`).join("");
   const ovHTML=()=>{const go=!!stg&&!calm,n=[0,0,0,0];deck.forEach(c=>n[stageOf(c)]++);const tot=deck.length||1;let pos=0;
