@@ -17,7 +17,7 @@
 --bg:light-dark(#ffffff,#15171f);--card:light-dark(#F5EEE9,#232733);--ink:light-dark(#111111,#f4efe9);
 --muted:light-dark(#5d5750,#b4afa8);--line:light-dark(#e7ddd4,#3b4052);
 --blue:light-dark(#2D4FC4,#92aaff);--blueBg:#2D4FC4;--red:light-dark(#BC1823,#ff8990);--green:light-dark(#2D6A4F,#72d1a2);
---yellow:#FFD206;--orange:light-dark(#B23A0A,#ff966c);--gold:light-dark(#8a6a00,#ffd84d);
+--aFlu:light-dark(#5574E0,#92aaff);--aGra:light-dark(#E0606B,#ff8990);--aPro:light-dark(#F09A62,#ffab85);--aNat:light-dark(#4FA67F,#72d1a2);--aCon:light-dark(#8D68D8,#c4a8ff);--yellow:#FFD206;--orange:light-dark(#B23A0A,#ff966c);--gold:light-dark(#8a6a00,#ffd84d);
 --tBlue:light-dark(#e6ebfa,color-mix(in srgb,#92aaff 20%,#232733));--tRed:light-dark(#fbe3e4,color-mix(in srgb,#ff8990 20%,#232733));--tOr:light-dark(#ffe8dc,color-mix(in srgb,#ff966c 20%,#232733));--tGreen:light-dark(#dcefe5,color-mix(in srgb,#72d1a2 20%,#232733));--tYel:light-dark(#fff4bf,color-mix(in srgb,#ffd84d 20%,#232733));--violet:light-dark(#6B3FB8,#c4a8ff);--tVio:light-dark(#efe8fa,color-mix(in srgb,#c4a8ff 20%,#232733));--soft:light-dark(#eef1fb,color-mix(in srgb,#92aaff 14%,#232733));--onAcc:light-dark(#fff,#111);--lineCtl:light-dark(#8c7d70,#6b7080)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* the student's own choice in Settings wins over anything the host page sets */
@@ -30,11 +30,11 @@ h1,h2,.display{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacin
 h2{font-size:1.75rem;text-wrap:balance}h2.sm{font-size:1.25rem}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,label:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:96px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:12px 18px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
 .top:after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--bg) 60%,transparent),transparent)}
 .brand{flex:1;line-height:1.1}.brand b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.375rem;display:block}
-.brand span{font-size:0.875rem;color:var(--muted)}
+.brand span{font-size:0.875rem;color:var(--muted)}.logo{flex:none;width:40px;height:40px}
 .pill{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:999px;background:var(--card);font-weight:700;font-size:0.9375rem}
 .pill svg{width:18px;height:18px;color:var(--orange)}
 .seg{display:inline-flex;background:var(--card);border-radius:999px;padding:3px}
@@ -135,11 +135,11 @@ audio{width:100%;margin-top:12px}
 .week div{font-size:0.8125rem;font-weight:700;color:var(--muted)}
 .week i{display:grid;place-content:center;margin:6px auto 0;width:36px;height:36px;border-radius:50%;border:2px dashed var(--line);font-style:normal;font-size:0.75rem;color:var(--ink)}
 .week i.y{background:var(--blue);border:0;color:var(--onAcc)}.week i.m{border:0;background:var(--tRed);color:var(--red)}.week i.m svg{width:16px;height:16px}.week i.td{border-color:var(--red)}
-.trend{display:flex;align-items:flex-end;gap:6px;height:140px;margin-top:12px}
+.trend{display:flex;align-items:flex-end;gap:6px;height:180px;margin-top:12px}
 .trend div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:0.75rem;font-weight:700}
-.trend div i{width:100%;max-width:34px;background:var(--blue);border-radius:6px 6px 0 0;margin-top:4px}
+.trend div i{width:100%;max-width:20px;background:var(--blue);border-radius:999px;margin-top:6px}
 .trend div i.stk{background:none;display:flex;flex-direction:column-reverse;overflow:hidden}.trend .stk em{display:block;min-height:0}
-.trLg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.8125rem;font-weight:600}.trLg span{display:inline-flex;align-items:center;gap:6px}.trLg span:before{content:"";width:11px;height:11px;border-radius:3px;background:var(--c)}
+.trLg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:.8125rem;font-weight:600}.trLg span{display:inline-flex;align-items:center;gap:6px}.trLg span:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .calHd{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .calHd button{width:36px;height:36px;border-radius:50%;border:1px solid var(--lineCtl);background:var(--bg);display:grid;place-content:center;font-size:1.125rem;line-height:1}
 .calHd button:disabled{opacity:.3;cursor:default}
@@ -205,7 +205,7 @@ body:has(.px){--bg:light-dark(#F5EEE9,#15171f);--card:light-dark(#ffffff,#232733
 .pxEmpty{text-align:center;color:var(--muted);font-weight:500;padding:6px 0 16px;margin:0}
 .pxSent{font:700 1.375rem/1.45 Montserrat,system-ui,sans-serif;margin:0 0 18px}.pxSent mark{background:var(--tBlue);color:inherit;border-radius:5px;padding:0 4px}
 .pxSent .g{color:var(--green)}.pxSent .o{color:var(--orange)}.pxSent .b{color:var(--red)}
-body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
 .pxBar button{pointer-events:auto;width:100%;max-width:536px;height:56px;border:0;border-radius:18px;background:var(--blueBg);color:#fff;font:700 1.0625rem Montserrat,system-ui,sans-serif;box-shadow:0 8px 24px color-mix(in srgb,#2D4FC4 30%,transparent);transition:transform .1s ease-out,opacity .2s}
 .pxBar button:active{transform:scale(.97)}.pxBar button:disabled{opacity:.4;box-shadow:none}
 @media (prefers-reduced-motion:reduce){.gauge .vl{animation:none}.pxSteps button:before{transition:none}}
@@ -227,7 +227,7 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .next h3{font-family:Montserrat,system-ui,sans-serif;font-size:0.8125rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.8;margin:14px 0 4px}.next h3:first-of-type{margin-top:8px}
 .patList .histBtn strong{display:block}
 .pastMeta{color:var(--muted);font-size:0.8125rem;font-weight:600;margin-top:2px}.pastNo{margin:0 0 4px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -1px 0 color-mix(in srgb,var(--line) 55%,transparent);display:flex;justify-content:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -1px 0 color-mix(in srgb,var(--line) 55%,transparent);display:flex;justify-content:center;gap:8px;padding:8px 12px calc(28px + env(safe-area-inset-bottom));z-index:5}
 .nav button{flex:1;max-width:140px;border:0;background:none;height:52px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.8125rem;font-weight:700;color:var(--muted)}
 .nav button svg{width:22px;height:22px}
 .nav button[aria-current=page]{color:var(--blue);background:var(--soft)}
@@ -382,7 +382,7 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .deck li.on .ck{background:var(--blue);border-color:var(--blue)}.deck li.on .ck svg{opacity:1;scale:1}
 .deck .fg{transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .15s,scale .14s ease}
 .deck.sel li.on .fg{background:var(--tBlue)}
-.selBar{position:fixed;left:0;right:0;bottom:calc(76px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.selBar{position:fixed;left:0;right:0;bottom:calc(96px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
 .selBar>div{pointer-events:auto;display:flex;gap:8px;width:100%;max-width:536px;background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-radius:20px;padding:8px;box-shadow:0 12px 32px rgba(0,0,0,.16),0 0 0 1px color-mix(in srgb,var(--line) 60%,transparent);animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
 .selBar button{transition:scale .14s ease,opacity .2s,background-color .2s}
 @media(prefers-reduced-transparency:reduce){.selBar>div{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -483,7 +483,7 @@ body.wTyping .wForm textarea{min-height:52px}
 .wActs{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .wNote{text-align:center;font-size:.8125rem;color:var(--muted);margin:10px 0 0}
 @media (prefers-reduced-motion:reduce){.wPrompt,.wRes{animation:none}}
-.toTop{position:fixed;z-index:6;right:max(18px,calc((100vw - 560px)/2 + 18px));bottom:calc(92px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:var(--blue);
+.toTop{position:fixed;z-index:6;right:max(18px,calc((100vw - 560px)/2 + 18px));bottom:calc(112px + env(safe-area-inset-bottom));width:50px;height:50px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:var(--blue);
   background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 8px 22px rgba(0,0,0,.16),0 0 0 1px color-mix(in srgb,var(--line) 70%,transparent);
   opacity:0;transform:translateY(14px) scale(.8);visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.9,.3,1.2),visibility 0s linear .35s;-webkit-tap-highlight-color:transparent}
 .toTop.on{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .2s ease,transform .35s cubic-bezier(.2,.9,.3,1.2)}
@@ -515,7 +515,7 @@ body.wTyping .wForm textarea{min-height:52px}
 .del svg{width:20px;height:20px}.del:hover{background:var(--tRed);color:var(--red)}
 .tw{background:#E0B400;color:#111}
 .fc-w .face.front{background:var(--tYel)}.fc-w .face.back{background:#7a5c00}
-.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-weight:700;font-size:0.9375rem;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:toastIn .25s ease both;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-weight:700;font-size:0.9375rem;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:toastIn .25s ease both;max-width:calc(100vw - 32px)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){@keyframes toastIn{from{opacity:0;transform:translateX(-50%)}to{opacity:1;transform:translateX(-50%)}}}
 .toast[hidden]{display:none}#toastTxt{white-space:nowrap}
@@ -804,7 +804,7 @@ body.locked .nav button{opacity:.4}
 <body class="onToday">
 <div class="app">
   <header class="top">
-    <div class="brand"><b>LIVE AND SPEAK DAILY</b><span class="serif">The Fluency Reset</span></div>
+    <svg class="logo" viewBox="0 0 100 100" aria-hidden="true"><circle cx="25" cy="25" r="18.5" fill="#fff" stroke="#CFC7C0" stroke-width="5.5"/><circle cx="75" cy="25" r="18.5" fill="#E3C3B7" stroke="#AB431C" stroke-width="5.5"/><circle cx="25" cy="75" r="18.5" fill="#C5D0C7" stroke="#3F6C53" stroke-width="5.5"/><circle cx="75" cy="75" r="18.5" fill="#C1C7E9" stroke="#3246C1" stroke-width="5.5"/><path d="m16.5 75.5 6 6 11-12" fill="none" stroke="#3F6C53" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="brand"><b>LIVE AND SPEAK DAILY</b><span class="serif">by The Fluency Reset</span></div>
     <span class="pill" id="streakPill" title="Racha"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 3.5 5 5.6 5 10.5A5 5 0 0 1 12 18a5 5 0 0 1-5-5.5c0-2 1-3.4 2-4.5 0 1.6.8 2.8 2 3.2C11 8.6 11.3 5 12 2Zm0 20a7 7 0 0 1-7-6.8c.9 2.4 3.6 4.3 7 4.3s6.1-1.9 7-4.3A7 7 0 0 1 12 22Z"/></svg><span id="streakN">0</span></span>
   </header>
 
@@ -1190,7 +1190,9 @@ function show(v){if(sayS&&sayS.page){sayAbort();pracId=null}view=v;if(v!=="cards
 const MAX=1,TAKES=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=()=>MAX-((todayItem()||{}).n||0);
 const leftTxt=n=>n===1?t("left1"):t("leftN").replace("{n}",n);
 const band=s=>s>=75?"var(--green)":s>=60?"var(--blue)":"var(--orange)";
-const DCOL={flu:"var(--blue)",gra:"var(--red)",pro:"var(--orange)",nat:"var(--green)",con:"var(--gold)"};
+const DCOL={flu:"var(--aFlu)",gra:"var(--aGra)",pro:"var(--aPro)",nat:"var(--aNat)",con:"var(--aCon)"};
+/* order in the stacked bars and their legend: no two similar colours side by side */
+const DSTACK=["flu","pro","nat","gra","con"];
 function weekHTML(){
   const set=new Map(hist.items.map(x=>[x.d,x])),mon=addDays(today,-((today.getDay()+6)%7));
   return t("days").map((n,i)=>{const d=ymd(addDays(mon,i)),x=set.get(d);const miss=!x&&d<todayKey;
@@ -1696,7 +1698,7 @@ function renderPast(d){const x=hist.items.find(i=>i.d===d);if(!x){pStack.pop();r
   renderResult(pastResult(x),$("vProg"),{d:x.d,n:x.n||1,date:dayLbl(x.d,loc,{weekday:"long",day:"numeric",month:"long"}),url:r&&r.url,ext:r&&r.ext,vid:r&&r.vid,sample:hist.sample})}
 
 /* ---------- patterns: mistakes that repeat across the saved analyses ---------- */
-const PKIND={g:["Gramática","Grammar","var(--red)"],o:["Orden de palabras","Word order","var(--red)"],p:["Pronunciación","Pronunciation","var(--blue)"],n:["Naturalidad","Naturalness","var(--orange)"],h:["Hábito","Habit","var(--gold)"]};
+const PKIND={g:["Gramática","Grammar","var(--red)"],o:["Orden de palabras","Word order","var(--red)"],p:["Pronunciación","Pronunciation","var(--blue)"],n:["Naturalidad","Naturalness","var(--orange)"],h:["Hábito","Habit","var(--aCon)"]};
 /* which pattern each mistake in each analysis belongs to (x: mistakes, p: pronunciation, u: more natural) */
 const PTAG={story:{x:["perfect","colloc","verbPat","pastStory","toPurpose","article"],p:["longEE","sCluster","aEI"],u:["translated","subjRepeat","usedTo"],s:["spanish"]},
 opinion:{x:["agree","agree","auxMix","prep","verbPat"],p:["silent","stress","silent"],u:["translated","translated","translated"],s:["spanish"]},
@@ -1826,7 +1828,7 @@ function renderPat(id){const P=patterns().find(p=>p.id===id),D=PATS[id];if(!P||!
 
 /* daily score bars: the bar is as tall as the score, split into the 5 areas in proportion to each one (older days without areas stay one colour) */
 const itemDims=x=>x.real?x.real.dims||{}:x.dims||build(x.dur,x.t).dims;
-function trendBar(x){const d=itemDims(x),ks=Object.keys(DCOL).filter(k=>typeof d[k]==="number"),h=Math.max(8,x.s);
+function trendBar(x){const d=itemDims(x),ks=DSTACK.filter(k=>typeof d[k]==="number"),h=Math.max(8,x.s);
   if(ks.length<5)return`<div>${x.s}<i style="height:${h}%;background:${band(x.s)}"></i></div>`;
   return`<div role="img" aria-label="${esc(x.s+": "+ks.map(k=>t("dims")[k]+" "+d[k]).join(", "))}">${x.s}<i class="stk" style="height:${h}%">${ks.map(k=>`<em style="flex:${Math.max(1,d[k])} 0 0;background:${DCOL[k]}"></em>`).join("")}</i></div>`}
 function renderProg(){
@@ -1848,7 +1850,7 @@ function renderProg(){
     <div class="stat"><b>${avg||"-"}</b><span>${esc(t("avg"))}</span></div>
   </div>
   <div class="card"><h2 class="sm">${esc(t("thisWeek"))}</h2><div class="week">${weekHTML()}</div></div>
-  ${trend.length?`<div class="card"><h2 class="sm">${esc(t("score"))}</h2><div class="trend">${trend.map(trendBar).join("")}</div><div class="trLg">${Object.keys(DCOL).map(k=>`<span style="--c:${DCOL[k]}">${esc(t("dims")[k])}</span>`).join("")}</div></div>`:""}
+  ${trend.length?`<div class="card"><h2 class="sm">${esc(t("score"))}</h2><div class="trend">${trend.map(trendBar).join("")}</div><div class="trLg">${DSTACK.map(k=>`<span style="--c:${DCOL[k]}">${esc(t("dims")[k])}</span>`).join("")}</div></div>`:""}
   ${patCardHTML(loc)}
   <div class="card"><h2 class="sm">${esc(t("last"))}</h2>${it.length?`<ul class="hist stag">${it.slice(0,3).map(x=>histLi(x,loc)).join("")}</ul>${it.length>3?`<button class="linkBtn" id="seeHist">${esc(t("seeHist").replace("{n}",it.length))}</button>`:""}`:`<p class="note">${esc(t("empty"))}</p>`}
   ${hist.sample?`<p class="note">${esc(t("sampleHist"))}</p>`:""}</div>
