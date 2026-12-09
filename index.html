@@ -71,7 +71,13 @@ section[hidden]{display:none}
 .done{border:2px solid var(--green);background:none}
 /* recorder */
 .rec{text-align:center}
-.rec .topic{font-weight:600;color:var(--muted);margin:4px 0 18px}
+.rec .ring{width:min(200px,52vw)}.rec .ring .t b{font-size:3rem}.rec .levels{margin:10px 0 2px;height:40px}.rec .actions{margin-top:12px;grid-template-columns:minmax(0,1fr) auto}
+.recCard{text-align:left;padding:18px 20px;margin:0 0 16px}.hero.recCard h1{font-size:1.75rem;margin:0 0 4px;line-height:1.12}.hero.recCard:before{width:70px;height:70px;right:-22px;bottom:-26px}
+.recNotes{list-style:none;margin:12px 0 0;padding:0 30px 0 0;display:flex;flex-wrap:wrap;gap:6px}.recNotes li{background:#fff;color:#111;border-radius:999px;padding:5px 12px;font-size:.9375rem;font-weight:700;overflow-wrap:anywhere}
+.recAsk{margin:10px 0 0;padding:0 30px 0 18px;font-size:.9375rem;font-weight:600}.recAsk li{margin:2px 0}
+.brHead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.brHead .btn{min-height:44px;font-size:.875rem}.brHead h2{margin:0}
+#brForm .btn{min-height:48px}.brHint{min-height:1.4em;margin:8px 0 0}.brHint.warn{color:var(--red);font-weight:700}
+.brNotes{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.brNotes:empty{display:none}.brNotes button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:999px;padding:0 14px;background:var(--tYel);color:var(--ink);font-weight:700;font-size:1rem;text-align:left;overflow-wrap:anywhere}.brNotes svg{width:14px;height:14px;flex:none;color:var(--muted)}
 .ring{position:relative;width:min(280px,78vw);aspect-ratio:1;margin:0 auto}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .t{position:absolute;inset:0;display:grid;place-content:center}
@@ -403,7 +409,7 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 button,.nav,.top,[role=tab],[role=button],.seg,.chip,.chips,.tabs,.badge,.segDot,.legend,.rk,.av,.pts,.lgLadder,.lgCard,label.fld>span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 /* text selection: off for the app's chrome, on only for content worth copying (transcript, feedback, card details, topic, dictionary) */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.transcript,.item .said,.item .fix,.item .why,.item>div:not([class]),.next p,.occQ,.occFix,.patHead p,.fxSaid,.fxFix,.fxWhy,#topicTitle,#topicQs,#recTopic,#dictBody,.cdHead>div,.cdLead,.cdCard .cdOrigin,.cdOrigin p,input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.transcript,.item .said,.item .fix,.item .why,.item>div:not([class]),.next p,.occQ,.occFix,.patHead p,.fxSaid,.fxFix,.fxWhy,#topicTitle,#topicQs,#dictBody,.cdHead>div,.cdLead,.cdCard .cdOrigin,.cdOrigin p,input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 #dictBody button{-webkit-user-select:none;user-select:none}
 .flash{perspective:1400px;width:100%;border:0;background:none;padding:0;display:block;text-align:center;border-radius:22px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .flash .inner{position:relative;min-height:320px;transition:transform .5s cubic-bezier(.45,0,.55,1);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
@@ -832,10 +838,7 @@ body.locked .nav button{opacity:.4}
         </div>
         <div class="actions" id="todayActs">
           <button class="btn primary" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="record"></span></button>
-        <label class="btn yel" for="fileIn" tabindex="0" id="upLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16"/></svg><span data-i="upload"></span></label>
-        <input type="file" id="fileIn" accept="audio/*" class="vh">
-        <label class="btn sky" for="vidIn" tabindex="0" id="vidLbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg><span data-i="uploadVid"></span></label>
-        <input type="file" id="vidIn" accept="video/*,.mp4,.mov,.m4v,.webm" class="vh">
+          <button class="btn yel" id="brainBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1 .8 1.7h6c0-.7.2-1.2.8-1.7A6 6 0 0 0 12 3Z"/></svg><span id="brainTxt"></span></button>
       </div>
       </div>
       <div id="doneBox"></div>
@@ -844,15 +847,30 @@ body.locked .nav button{opacity:.4}
       <p class="note" data-i="demoNote"></p>
     </section>
 
+    <!-- BRAINSTORM: key words only, never the whole answer -->
+    <section id="vBrain" hidden>
+      <div class="brHead"><button class="btn ghost" id="brainBack" data-i="back"></button><h2 data-i="brain"></h2></div>
+      <div class="hero recCard" id="brainCard"></div>
+      <div class="card">
+        <h2 class="sm" data-i="brT"></h2>
+        <p class="note" data-i="brD" style="margin:4px 0 0"></p>
+        <form class="dictForm" id="brForm"><input id="brIn" maxlength="40" autocomplete="off" enterkeyhint="done" data-ph="brPh"><button class="btn primary" type="submit" data-i="add"></button></form>
+        <p class="note brHint" id="brHint" role="status"></p>
+        <ul class="brNotes" id="brNotes"></ul>
+      </div>
+      <div class="card"><h2 class="sm" data-i="ideas"></h2><ul class="qs" id="brQs"></ul></div>
+      <div id="brainErr"></div>
+      <div class="actions"><button class="btn primary" id="brRec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="record"></span></button></div>
+    </section>
+
     <!-- RECORD -->
     <section id="vRec" class="rec" hidden>
-      <h2 data-i="speakNow"></h2>
-      <p class="topic" id="recTopic"></p>
+      <div class="hero recCard" id="recCard"></div>
       <div class="ring">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/>
           <circle id="ringFill" cx="60" cy="60" r="52" fill="none" stroke="var(--blue)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
-          <line x1="60" y1="3" x2="60" y2="17" stroke="var(--ink)" stroke-width="2" transform="rotate(120 60 60)"/>
+          <line id="ringMin" x1="60" y1="3" x2="60" y2="17" stroke="var(--ink)" stroke-width="2" transform="rotate(120 60 60)"/>
         </svg>
         <div class="t"><b id="recTime">0:00</b><span id="of3"></span></div>
       </div>
@@ -959,8 +977,8 @@ body.locked .nav button{opacity:.4}
 /* ---------- copy ---------- */
 const T={
 es:{missed:"Día perdido",setDark:"Modo oscuro",setDarkD:"Auto sigue el ajuste de tu móvil.",thAuto:"Auto",thOn:"Sí",thOff:"No",todayChallenge:"Reto del día",tasksT:"Tareas de hoy",tasksAll:"¡Todo hecho por hoy!",tasksN:"{d} de {n} hechas",tkSpeak:"Reto de speaking",tkSpeakS:"{m} min · aquí abajo",tkSpeakD:"Hecho · nota {s}",tkCards:"Repasa tus tarjetas",tkCardsS:"{n} tarjetas · unos {m} min",tkCardsNone:"No tienes tarjetas para repasar",tkRec:"Grabar",tcBtn:"Repasar tarjetas",infoA:"Cómo funciona",tcDone:"Has repasado todo por hoy",tcAgain:"Repasar otra vez",tkDone:"Hecho",ideas:"Ideas para tu respuesta",ruleMax:"Máx. {m} min",setMax:"Duración máxima",setMaxD:"Cuánto puede durar cada respuesta del reto de speaking.",minU:"{m} min",ruleOne:"Graba hasta 3 veces",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Tu puntuación",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Ya has hecho el reto de hoy. Vuelve mañana con un tema nuevo.",takeT:"¿La analizamos?",takeN:"Grabación {n} de 3",takeNote:"Escúchala primero. Solo analizamos una grabación al día, así que elige una que te guste.",takeGo:"Analizar esta",takeAgain:"Grabar otra vez ({n} restantes)",againN:"Otro intento ({n} restantes)",
-record:"Grabar mi respuesta",upload:"Subir un audio",uploadVid:"Subir un vídeo",extracting:"Sacando el audio de tu vídeo...",badVideo:"No pude sacar el audio de ese vídeo. Prueba con un MP4 o MOV.",fromVideo:"Audio extraído de tu vídeo",demoNote:"Prototipo: la grabación es real, el análisis es un ejemplo simulado.",
-speakNow:"Habla ahora",of3:"de {t}",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Sigue, llega a 0:30",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
+brain:"Lluvia de ideas",brainN:"Lluvia de ideas · {n}",brT:"Tus palabras clave",brD:"Apunta solo palabras clave, no lo que vas a decir. Las verás mientras grabas.",brPh:"Por ejemplo: París, sorpresa",brW:"Máximo {n} palabras por nota. Solo la idea, no la frase.",brFull:"Con {n} notas basta. Ahora, ¡a hablar!",brDel:"Borrar nota",record:"Grabar mi respuesta",fromVideo:"Audio extraído de tu vídeo",demoNote:"Prototipo: la grabación es real, el análisis es un ejemplo simulado.",
+speakNow:"Habla ahora",of3:"te queda",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Habla al menos 30 segundos",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
 analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando errores y palabras clave",s3:"Midiendo fluidez y muletillas",s4:"Preparando tu foco para mañana",
 navToday:"Hoy",navRec:"Termina o cancela la grabación primero.",navAna:"Un momento: tu análisis está casi listo.",navProg:"Progreso",navCards:"Tarjetas",navSet:"Ajustes",
 setT:"Ajustes",setLang:"Idioma de la app",setLangD:"Botones, instrucciones y feedback.",setNew:"Tarjetas nuevas al día",setNewD:"Cuántas tarjetas nuevas entran en tu repaso cada día.",fbkT:"Tu opinión",fbkD:"Cuéntanos qué te funciona, qué te confunde o qué te gustaría ver en la app.",fbkBtn:"Enviar comentario",fbkKind:"Tipo",fbkIdea:"Idea",fbkBug:"Problema",fbkOther:"Otro",fbkL:"Tu mensaje",fbkPh:"Escribe aquí...",fbkSend:"Enviar",fbkThanks:"¡Gracias! Hemos recibido tu comentario",setSample:"Datos de ejemplo",setSampleD:"Añade días de ejemplo a tu historial y tarjetas de ejemplo para ver cómo queda. Tus retos y tarjetas reales no se tocan.",sampleBtn:"Añadir datos de ejemplo",sampleDone:"Historial y tarjetas de ejemplo añadidos",setReset:"Reiniciar demo",setResetD:"Borra tu historial, intentos y tarjetas, como el primer día.",proto:"prototipo",
@@ -987,14 +1005,14 @@ tabs:["Transcripción","Errores (X)","Pronunciación (P)","Bien dicho","Más nat
 lgX:"Error",lgP:"Palabra de enfoque",lgO:"Lo clavaste",said:"Dijiste",natural:"Forma natural",sounds:"Cómo suena",
 nextT:"Tu foco para mañana",again:"Repetir el reto",back:"Volver a hoy",sample:"Transcripción y feedback de ejemplo (prototipo).",
 doneT:"Reto de hoy completado",seeRes:"Ver mi análisis",
-noMic:"El micrófono no está disponible aquí (por ejemplo, dentro de claude.ai). Sube un audio de hasta {m} min.",
-tooShort:"Tu audio dura {d}. Necesitas al menos 0:30. ¡Vuelve a intentarlo!",tooLong:"Tu audio dura {d}. El máximo es {t}. Recórtalo o grábalo de nuevo.",badFile:"No pude leer ese archivo. Prueba con un MP3, M4A o WAV.",
+noMic:"Necesito el micrófono para grabarte. Actívalo en los ajustes de tu móvil y vuelve a intentarlo.",
+tooShort:"Tu audio dura {d}. Necesitas al menos 0:30. ¡Vuelve a intentarlo!",tooLong:"Tu audio dura {d}. El máximo es {t}. Recórtalo o grábalo de nuevo.",
 progT:"Tu progreso",streak:"Racha",best:"Mejor score",avg:"Media",thisWeek:"Esta semana",calN:"{n} retos este mes",calOne:"1 reto este mes",calPrev:"Mes anterior",calNext:"Mes siguiente",last:"Últimos retos",seeHist:"Ver historial ({n})",backS:"Volver",sayIt:"Dilo",sayT:"Dilo en voz alta",sayLead:"Di esta frase",sayTap:"Toca el micro y dilo",sayListening:"Escuchando... toca para parar",sayCheck:"Revisando tu pronunciación...",sayDemo:"Demo: aquí no hay micrófono, así que es una nota de ejemplo.",sayNote:"Nota de ejemplo: en la app real se puntúa sonido a sonido.",sayQuiet:"No te he oído. Prueba otra vez un poco más cerca.",sayGreat:"¡Genial, suena natural!",sayAlmost:"Casi, repite la palabra marcada",sayAgainV:"Vamos a repetirlo",sayWatch:"Ojo con",sayYou:"Tu intento",sayRetry:"Otra vez",sayGotIt:"Entendido",sayMicL:"Grabar",sayStopL:"Parar",sayBest:"Mejor: {b} · {n} intentos",sayBest1:"Mejor: {b} · 1 intento",sayPract:"Practicado: mejor {b}",sayFirst:"Dilo en voz alta para pasar a la siguiente",pracT:"Práctica de pronunciación",pracAna:"Tu análisis",pracSounds:"Sonidos",pracStress:"Acento",pracStressOk:"La sílaba fuerte está en su sitio: {s}.",pracStressBad:"Has hecho fuerte {w}. Haz {s} más fuerte y más larga.",pracSound:"El sonido {p}",pracLike:"como en \"{e}\"",pracTry:"Intento {n}",pracDone:"Listo",pracS1:"Dilo",pracS2:"Úsalo",pracNext:"Siguiente: úsalo",fbG:"¡Muy bien!",fbO:"Casi",fbB:"Practica este sonido",fbBw:"Practica esta palabra",pxTap:"Toca el micro y di la palabra",pxTap2:"Toca el micro y di la frase",pxClose:"Cerrar",pxIn:"Úsala en esta frase",pracLead1:"Paso 1: di solo la palabra",pracLead2:"Paso 2: dila dentro de una frase",pracFromYou:"Es la frase que usaste en tu reto.",pracWordIn:"\"{w}\" dentro de la frase",pracWords:"Palabras",lgS:"Español",spanT:"Dicho en español",saidEs:"Lo dijiste en español",inEn:"En inglés",patT:"Tus patrones",patIntro:"Los errores que se repiten en tus retos. Ataca uno por semana.",patSee:"Ver todos los patrones ({n})",patNone:"Cuando un error aparezca en 2 retos o más, lo verás aquí.",patCount:"{n} veces en {c} retos",patLast:"Última vez: {d}",patWhat:"Qué está pasando",patWhere:"Dónde lo dijiste",patHow:"Cómo mejorarlo",patStudy:"Estudia",patPractise:"Practica",tries:"{n} intentos",try1:"1 intento",noRec:"La grabación de este reto no está guardada en este dispositivo.",sampleRec:"Reto de ejemplo: no tiene grabación.",openDay:"Ver análisis",histT:"Historial",
 days:["L","M","X","J","V","S","D"],sampleHist:"Historial de ejemplo para el prototipo.",reset:"Empezar de cero",restart:"Reiniciar demo (como el primer día)",restartNow:"Reiniciar ahora",empty:"Aún no hay retos. ¡Haz el de hoy!",
 fillerTop:"más usada"},
 en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",tasksT:"Today's tasks",tasksAll:"All done for today",tasksN:"{d} of {n} done",tkSpeak:"Speaking challenge",tkSpeakS:"{m} min · below",tkSpeakD:"Done · score {s}",tkCards:"Review your flashcards",tkCardsS:"{n} cards · about {m} min",tkCardsNone:"No cards to review",tkRec:"Record",tcBtn:"Review cards",infoA:"How it works",tcDone:"You've reviewed everything for today",tcAgain:"Review again",tkDone:"Done",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each speaking challenge answer can be.",minU:"{m} min",ruleOne:"Record up to 3 times",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Your score",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've done today's challenge. Come back tomorrow for a new topic.",takeT:"Happy with it?",takeN:"Recording {n} of 3",takeNote:"Listen to it first. We analyse one recording a day, so choose one you're happy with.",takeGo:"Analyse this one",takeAgain:"Try again ({n} left)",againN:"Try again ({n} left)",
-record:"Record my answer",upload:"Upload an audio",uploadVid:"Upload a video",extracting:"Pulling the audio out of your video...",badVideo:"I couldn't get the audio out of that video. Try an MP4 or MOV.",fromVideo:"Audio extracted from your video",demoNote:"Prototype: recording is real, the analysis is a simulated sample.",
-speakNow:"Speak now",of3:"of {t}",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Keep going, reach 0:30",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
+brain:"Brainstorm",brainN:"Brainstorm · {n}",brT:"Your key words",brD:"Write key words only, not what you're going to say. You'll see them while you record.",brPh:"For example: Paris, surprise",brW:"{n} words per note at most. Just the idea, not the sentence.",brFull:"{n} notes is enough. Now, speak!",brDel:"Delete note",record:"Record my answer",fromVideo:"Audio extracted from your video",demoNote:"Prototype: recording is real, the analysis is a simulated sample.",
+speakNow:"Speak now",of3:"left",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Speak for at least 30 seconds",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
 analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mistakes and focus words",s3:"Measuring fluency and fillers",s4:"Preparing tomorrow's focus",
 navToday:"Today",navRec:"Finish or cancel your recording first.",navAna:"One moment: your analysis is almost ready.",navProg:"Progress",navCards:"Cards",navSet:"Settings",
 setT:"Settings",setLang:"App language",setLangD:"Buttons, instructions and feedback.",setNew:"New cards per day",setNewD:"How many new cards join your review each day.",fbkT:"Feedback",fbkD:"Tell us what works for you, what's confusing, or what you'd love to see in the app.",fbkBtn:"Send feedback",fbkKind:"Type",fbkIdea:"Idea",fbkBug:"Problem",fbkOther:"Other",fbkL:"Your message",fbkPh:"Write here...",fbkSend:"Send",fbkThanks:"Thanks! We got your feedback",setSample:"Sample data",setSampleD:"Adds example days to your history and example cards so you can see how it looks. Your real challenges and cards stay as they are.",sampleBtn:"Add sample data",sampleDone:"Sample history and cards added",setReset:"Restart demo",setResetD:"Clears your history, attempts and cards, like day one.",proto:"prototype",
@@ -1021,8 +1039,8 @@ tabs:["Transcript","Mistakes (X)","Pronunciation (P)","Well said","More natural"
 lgX:"Mistake",lgP:"Focus word",lgO:"You nailed it",said:"You said",natural:"Natural form",sounds:"How it sounds",
 nextT:"Your focus for tomorrow",again:"Try again",back:"Back to today",sample:"Sample transcript and feedback (prototype).",
 doneT:"Today's challenge done",seeRes:"See my analysis",
-noMic:"The microphone isn't available here (for example inside claude.ai). Upload an audio of up to {m} min instead.",
-tooShort:"Your audio is {d} long. You need at least 0:30. Try again!",tooLong:"Your audio is {d} long. The maximum is {t}. Trim it or record again.",badFile:"I couldn't read that file. Try an MP3, M4A or WAV.",
+noMic:"I need the microphone to record you. Turn it on in your phone's settings and try again.",
+tooShort:"Your audio is {d} long. You need at least 0:30. Try again!",tooLong:"Your audio is {d} long. The maximum is {t}. Trim it or record again.",
 progT:"Your progress",streak:"Streak",best:"Best score",avg:"Average",thisWeek:"This week",calN:"{n} challenges this month",calOne:"1 challenge this month",calPrev:"Previous month",calNext:"Next month",last:"Recent challenges",seeHist:"See history ({n})",backS:"Back",sayIt:"Say it",sayT:"Say it out loud",sayLead:"Say this",sayTap:"Tap the mic and say it",sayListening:"Listening... tap to stop",sayCheck:"Checking your pronunciation...",sayDemo:"Demo: there's no microphone here, so this is a sample score.",sayNote:"Sample score: the real app scores every sound.",sayQuiet:"I couldn't hear you. Try again a little closer.",sayGreat:"Great, that sounds natural!",sayAlmost:"Almost, repeat the marked word",sayAgainV:"Let's try that again",sayWatch:"Watch",sayYou:"Your try",sayRetry:"Try again",sayGotIt:"Got it",sayMicL:"Record",sayStopL:"Stop",sayBest:"Best: {b} · {n} tries",sayBest1:"Best: {b} · 1 try",sayPract:"Practised: best {b}",sayFirst:"Say it out loud to move on",pracT:"Pronunciation practice",pracAna:"Your analysis",pracSounds:"Sounds",pracStress:"Stress",pracStressOk:"The strong syllable is in the right place: {s}.",pracStressBad:"You stressed {w}. Make {s} stronger and longer.",pracSound:"The sound {p}",pracLike:"like in \"{e}\"",pracTry:"Try {n}",pracDone:"Done",pracS1:"Say it",pracS2:"Use it",pracNext:"Next: Use it",fbG:"Great job!",fbO:"Almost",fbB:"Practise this sound",fbBw:"Practise this word",pxTap:"Tap the mic and say the word",pxTap2:"Tap the mic and say the sentence",pxClose:"Close",pxIn:"Use it in this sentence",pracLead1:"Step 1: say the word on its own",pracLead2:"Step 2: say it in a sentence",pracFromYou:"This is the sentence you used in your challenge.",pracWordIn:"\"{w}\" in the sentence",pracWords:"Words",lgS:"Spanish",spanT:"Said in Spanish",saidEs:"You said it in Spanish",inEn:"In English",patT:"Your patterns",patIntro:"The mistakes that keep coming back in your challenges. Tackle one a week.",patSee:"See all patterns ({n})",patNone:"When a mistake shows up in 2 or more challenges, you'll see it here.",patCount:"{n} times in {c} challenges",patLast:"Last seen: {d}",patWhat:"What's happening",patWhere:"Where you said it",patHow:"How to improve it",patStudy:"Study",patPractise:"Practise",tries:"{n} attempts",try1:"1 attempt",noRec:"The recording for this challenge isn't saved on this device.",sampleRec:"Sample challenge: there's no recording.",openDay:"See analysis",histT:"History",
 days:["M","T","W","T","F","S","S"],sampleHist:"Sample history for the prototype.",reset:"Start from scratch",restart:"Restart demo (like day one)",restartNow:"Restart now",empty:"No challenges yet. Do today's!",
 fillerTop:"most used"}};
@@ -1132,7 +1150,7 @@ const topicFor=n=>order(Math.floor(n/TOPICS.length)+7)[n%TOPICS.length];
 const SPINS=5;
 if(location.hash==="#reset"){store.set("asc.hist",{sample:false,items:[]});setTimeout(()=>recDB.clear());try{localStorage.removeItem("asc.spin");localStorage.removeItem("asc.deck");localStorage.removeItem("asc.fcday");localStorage.removeItem("asc.decksample")}catch(e){}
   try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}}
-let spinSt=store.get("asc.spin",null);
+let spinSt=store.get("asc.spin",null),brain=store.get("asc.brain",null)||{d:todayKey,m:{}};
 if(!spinSt||spinSt.d!==todayKey)spinSt={d:todayKey,n:0,seen:[topicFor(dayNum)]};
 if(spinSt.pos==null||spinSt.pos>=spinSt.seen.length)spinSt.pos=spinSt.seen.length-1;
 let topicIdx=spinSt.seen[spinSt.pos],topic=TOPICS[topicIdx];
@@ -1153,7 +1171,7 @@ syncTheme();
 document.querySelectorAll("#darkSeg button").forEach(b=>b.onclick=()=>{theme=b.dataset.th;store.set("asc.theme",theme);syncTheme()});
 /* answer length: max set in Settings (1 to 3 min, starts at 1), fixed minimum of 30 s */
 let maxMin=store.get("asc.max",1);const MINS=30,MAXS=()=>maxMin*60;
-function syncMax(){const r=$("ruleMax");if(r)r.textContent=t("ruleMax").replace("{m}",maxMin);const o=$("of3");if(o)o.textContent=t("of3").replace("{t}",fmt(MAXS()));
+function syncMax(){const r=$("ruleMax");if(r)r.textContent=t("ruleMax").replace("{m}",maxMin);const o=$("of3");if(o)o.textContent=t("of3");
   document.querySelectorAll("#maxSeg button").forEach(b=>{b.textContent=t("minU").replace("{m}",b.dataset.m);b.setAttribute("aria-pressed",+b.dataset.m===maxMin)})}
 document.querySelectorAll("#maxSeg button").forEach(b=>b.onclick=()=>{maxMin=+b.dataset.m;store.set("asc.max",maxMin);syncMax()});
 function applyLang(){
@@ -1162,8 +1180,8 @@ function applyLang(){
   syncMax();
   $("lgEs").setAttribute("aria-pressed",lang==="es");$("lgEn").setAttribute("aria-pressed",lang==="en");
   $("dateLbl").textContent=today.toLocaleDateString(lang==="es"?"es-ES":"en-GB",{weekday:"short",day:"numeric",month:"short"});
-  $("topicTitle").textContent=topic[1];$("recTopic").textContent=topic[1];
-  $("topicCat").textContent=t("cats")[topic[0]];document.querySelector(".hero").className="hero cat-"+topic[0];
+  $("topicTitle").textContent=topic[1];$("brainTxt").textContent=brainNotes().length?t("brainN").replace("{n}",brainNotes().length):t("brain");if(view==="rec")topicCard("recCard",true);if(view==="brain")renderBrain();document.querySelectorAll("[data-ph]").forEach(el=>{el.placeholder=t(el.dataset.ph);el.setAttribute("aria-label",t("brT"))});
+  $("topicCat").textContent=t("cats")[topic[0]];document.querySelector("#vToday .hero").className="hero cat-"+topic[0];
   $("topicQs").innerHTML=topic[2].map(q=>"<li>"+esc(q)+"</li>").join("");
   const sl=SPINS-spinSt.n,atEnd=spinSt.pos>=spinSt.seen.length-1;
   $("spinBtn").disabled=sl<=0&&atEnd;
@@ -1183,10 +1201,10 @@ function applyLang(){
 function selBarOut(){const b=$("selBar");if(!b||b._out)return;b._out=true;b.id="";const p=b.firstElementChild;
   if(calm||!p||!p.animate){b.remove();return}p.style.animation="none";p.animate([{transform:"none",opacity:1},{transform:"translateY(24px)",opacity:0}],{duration:200,easing:"cubic-bezier(.3,.6,.4,1)",fill:"forwards"}).onfinish=()=>b.remove();setTimeout(()=>b.remove(),320)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selMode&&view==="cards"){const d=$("selDone");d&&d.click()}});
-function show(v){if(sayS&&sayS.page){sayAbort();pracId=null}view=v;if(v!=="cards")selBarOut();document.body.classList.add("onToday");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vRec","rec"],["vTake","take"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"],["vInfo","info"]])$(id).hidden=k!==v;
+function show(v){if(sayS&&sayS.page){sayAbort();pracId=null}view=v;if(v!=="cards")selBarOut();document.body.classList.add("onToday");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vBrain","brain"],["vRec","rec"],["vTake","take"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"],["vInfo","info"]])$(id).hidden=k!==v;
   const tabOf={prog:"nProg",cards:"nCards",friends:"nFriends",set:"nSet"},cur=tabOf[v]||"nToday";
   for(const n of["nToday","nCards","nProg","nFriends","nSet"])$(n).setAttribute("aria-current",n===cur?"page":"false");
-  if(v==="prog"){calOff=0;calSel=null;pStack=[];snaps.vProg.length=0;dropRec();renderProg()}if(v==="cards")renderCards();if(v==="take")renderTake();else $("takeAudio").innerHTML="";if(v==="friends")renderFriends();window.scrollTo(0,0)}
+  if(v==="prog"){calOff=0;calSel=null;pStack=[];snaps.vProg.length=0;dropRec();renderProg()}if(v==="cards")renderCards();if(v==="rec")topicCard("recCard",true);if(v==="brain")renderBrain();if(v==="take")renderTake();else $("takeAudio").innerHTML="";if(v==="friends")renderFriends();window.scrollTo(0,0)}
 const MAX=1,TAKES=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=()=>unlimited?1:MAX-((todayItem()||{}).n||0);
 let unlimited=false;/* testers in the real app: no daily limit */
 const leftTxt=n=>n===1?t("left1"):t("leftN").replace("{n}",n);
@@ -1294,7 +1312,7 @@ settleObs.observe(document.querySelector("main"),{childList:true,subtree:true});
 /* ---------- recorder ---------- */
 let rec=null,stream=null,actx=null,an=null,raf=0,t0=0,chunks=[],tick=0;
 const LV=28;$("levels").innerHTML="<i></i>".repeat(LV);
-function err(msg){const h=`<div class="err" role="alert">${esc(msg)}</div>`;if(view==="take")$("takeErr").innerHTML=h;else $("todayErr").innerHTML=h}
+function err(msg){const h=`<div class="err" role="alert">${esc(msg)}</div>`;if(view==="take")$("takeErr").innerHTML=h;else if(view==="brain")$("brainErr").innerHTML=h;else $("todayErr").innerHTML=h}
 /* one result a day, but up to 3 recordings: after each one the student listens back, then analyses it or records again (the new one replaces it) */
 let takeDur=null,takeN=0,takeTopic=null;
 function review(dur){takeDur=dur;takeN++;takeTopic=topicIdx;show("take")}
@@ -1306,19 +1324,19 @@ function renderTake(){$("takeErr").innerHTML="";$("takeTopic").textContent=TOPIC
 $("takeGo").onclick=()=>{if(takeDur!=null)analyse(takeDur)};
 $("takeAgain").onclick=()=>{if(takeN<TAKES)startRec()};
 async function startRec(){
-  $("todayErr").innerHTML="";if(leftToday()<=0){err(t("noLeft"));return}
+  $("todayErr").innerHTML=$("brainErr").innerHTML="";if(leftToday()<=0){err(t("noLeft"));return}
   if(!navigator.mediaDevices||!window.MediaRecorder){err(t("noMic").replace("{m}",maxMin));return}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){err(t("noMic").replace("{m}",maxMin));return}
   chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
   rec.onstop=()=>{const dur=(performance.now()-t0)/1000;cleanup();if(rec._cancel)return;
     const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});setAudio(URL.createObjectURL(blob),false,extOf(blob.type),blob);review(dur)};
   try{actx=new(window.AudioContext||window.webkitAudioContext)();const src=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=64;src.connect(an)}catch(e){an=null}
-  rec.start();rec._min=false;document.querySelector(".ring").classList.remove("ok");t0=performance.now();$("stopBtn").disabled=true;show("rec");loop();
+  rec.start();rec._min=false;document.querySelector(".ring").classList.remove("ok");t0=performance.now();$("stopBtn").disabled=true;$("ringMin").setAttribute("transform",`rotate(${90+360*(1-MINS/MAXS())} 60 60)`);show("rec");loop();
 }
 function loop(){
   const s=(performance.now()-t0)/1000;
-  $("recTime").textContent=fmt(s);
-  $("ringFill").style.strokeDashoffset=326.7*(1-Math.min(s,MAXS())/MAXS());
+  $("recTime").textContent=fmt(Math.max(0,Math.ceil(MAXS()-s)));
+  $("ringFill").style.strokeDashoffset=326.7*Math.min(s,MAXS())/MAXS();
   $("ringFill").style.stroke=s>=MINS?"var(--green)":"var(--blue)";
   $("stopBtn").disabled=s<MINS;
   if(s>=MINS&&!rec._min){rec._min=true;document.querySelector(".ring").classList.add("ok");confetti(60,.5,.4);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
@@ -1330,19 +1348,27 @@ function loop(){
 function cleanup(){cancelAnimationFrame(raf);stream&&stream.getTracks().forEach(x=>x.stop());actx&&actx.close().catch(()=>{});actx=null}
 $("startBtn").onclick=()=>{if(takeDur!=null&&takeTopic===topicIdx&&leftToday()>0)show("take");else{takeDur=null;startRec()}};
 $("stopBtn").onclick=()=>rec&&rec.state==="recording"&&rec.stop();
+/* brainstorm: a few key words per question, kept for today only. Short notes on purpose, so nobody writes out a script to read */
+const BR_WORDS=3,BR_MAX=6;
+function brainNotes(){if(brain.d!==todayKey||!brain.m)brain={d:todayKey,m:{}};return brain.m[topicIdx]||[]}
+function saveNotes(a){brainNotes();brain.m[topicIdx]=a;store.set("asc.brain",brain);applyLang()}
+function topicCard(id,help){const c=$(id),n=brainNotes();c.className="hero recCard cat-"+topic[0];
+  c.innerHTML=`<h1>${esc(topic[1])}</h1><div class="serif">${esc(t("cats")[topic[0]])}</div>`+(!help?"":n.length?`<ul class="recNotes">${n.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<ul class="recAsk">${topic[2].map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`)}
+function brHint(k){const h=$("brHint");h.textContent=k?t(k).replace("{n}",k==="brW"?BR_WORDS:BR_MAX):"";h.classList.toggle("warn",k==="brW")}
+function renderBrain(){topicCard("brainCard");const n=brainNotes(),full=n.length>=BR_MAX;
+  $("brQs").innerHTML=topic[2].map(q=>"<li>"+esc(q)+"</li>").join("");
+  $("brNotes").innerHTML=n.map((x,i)=>`<li><button data-i="${i}" aria-label="${esc(t("brDel")+": "+x)}">${esc(x)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join("");
+  $("brForm").hidden=full;brHint(full?"brFull":"")}
+const brWords=v=>v.trim().split(/\s+/).filter(Boolean);
+$("brIn").oninput=()=>{const i=$("brIn"),w=brWords(i.value);if(w.length>BR_WORDS){i.value=w.slice(0,BR_WORDS).join(" ");brHint("brW")}else if(!(w.length===BR_WORDS&&$("brHint").textContent))brHint("")};
+$("brForm").onsubmit=e=>{e.preventDefault();const i=$("brIn"),w=brWords(i.value),n=brainNotes();if(!w.length||n.length>=BR_MAX)return;
+  const x=w.slice(0,BR_WORDS).join(" ");i.value="";if(!n.some(y=>y.toLowerCase()===x.toLowerCase()))saveNotes([...n,x]);if($("brForm").hidden)i.blur();else i.focus()};
+$("brNotes").onclick=e=>{const b=e.target.closest("button");if(b)saveNotes(brainNotes().filter((_,i)=>i!==+b.dataset.i))};
+$("brainBtn").onclick=()=>{const V=$("vToday");snaps.vBrain=[{node:V.cloneNode(true),y:scrollY,top:V.getBoundingClientRect().top+scrollY}];$("brIn").value="";$("brainErr").innerHTML="";show("brain")};
+$("brainBack").onclick=()=>{const y=(snaps.vBrain||[]).at(-1);show("today");if(y)scrollTo(0,y.y)};
+$("brRec").onclick=()=>$("startBtn").onclick();
 $("cancelBtn").onclick=()=>{if(rec&&rec.state==="recording"){rec._cancel=true;rec.stop()}show(takeDur!=null?"take":"today")};
 
-/* ---------- upload ---------- */
-$("upLbl").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("fileIn").click()}};
-$("fileIn").onchange=e=>{
-  const f=e.target.files[0];e.target.value="";if(!f)return;if(leftToday()<=0){err(t("noLeft"));return}$("todayErr").innerHTML="";
-  const url=URL.createObjectURL(f),a=new Audio();a.preload="metadata";
-  a.onloadedmetadata=()=>{let d=a.duration;if(!isFinite(d)){d=90}
-    if(d<MINS-2){err(t("tooShort").replace("{d}",fmt(d)));return}
-    if(d>MAXS()+5){err(t("tooLong").replace("{t}",fmt(MAXS())).replace("{d}",fmt(d)));return}
-    setAudio(url,false,(/\.([a-z0-9]{2,4})$/i.exec(f.name)||[,extOf(f.type)])[1].toLowerCase(),f);review(d)};
-  a.onerror=()=>err(t("badFile"));a.src=url;
-};
 let audioExt="webm";
 function setAudio(u,fromVid,ext,blob){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=u;audioBlob=blob||null;audioFromVideo=!!fromVid;audioExt=ext||(fromVid?"wav":"webm")}
 /* saved recordings: one per day (the day's best attempt), kept in IndexedDB on this device */
@@ -1355,11 +1381,8 @@ document.addEventListener("click",e=>{const a=e.target.closest(".keepRow a[downl
   fetch(a.href).then(r=>r.blob()).then(b=>dlNs.save({filename:a.getAttribute("download"),data:b})).catch(x=>{const c=x&&x.code;if(c==="declined"||c==="rate_limited")return;toast(t(c==="rejected_extension"?"dlFormat":"dlNo"))})});
 const extOf=m=>/mp4|aac|m4a/i.test(m)?"m4a":/ogg/i.test(m)?"ogg":/wav/i.test(m)?"wav":/mpeg|mp3/i.test(m)?"mp3":"webm";
 
-/* ---------- video upload: extract the audio track in the browser ---------- */
+/* ---------- turn a recording into WAV ---------- */
 let audioFromVideo=false;
-$("vidLbl").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("vidIn").click()}};
-function vidDuration(url){return new Promise(res=>{const v=document.createElement("video");v.preload="metadata";v.muted=true;
-  v.onloadedmetadata=()=>res(isFinite(v.duration)?v.duration:null);v.onerror=()=>res(null);v.src=url})}
 function toWav(buf){/* mono 16-bit PCM, small enough to send for transcription */
   const d=buf.getChannelData(0),n=d.length,v=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
   w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
@@ -1377,22 +1400,6 @@ async function extractAudio(file){
     return{blob:toWav(await off.startRendering()),dur:dec.duration};
   }finally{ac.close&&ac.close().catch(()=>{})}
 }
-$("vidIn").onchange=async e=>{
-  const f=e.target.files[0];e.target.value="";if(!f)return;if(leftToday()<=0){err(t("noLeft"));return}
-  const url=URL.createObjectURL(f),pre=await vidDuration(url);URL.revokeObjectURL(url);
-  /* check length before the heavy decode, so a 20 minute video fails fast */
-  if(pre!=null&&pre<MINS-2){err(t("tooShort").replace("{d}",fmt(pre)));return}
-  if(pre!=null&&pre>MAXS()+5){err(t("tooLong").replace("{t}",fmt(MAXS())).replace("{d}",fmt(pre)));return}
-  $("todayErr").innerHTML=`<div class="info" role="status"><i></i>${esc(t("extracting"))}</div>`;$("vToday").classList.add("busy");
-  try{
-    const{blob,dur}=await extractAudio(f);
-    $("vToday").classList.remove("busy");$("todayErr").innerHTML="";
-    if(dur<MINS-2){err(t("tooShort").replace("{d}",fmt(dur)));return}
-    if(dur>MAXS()+5){err(t("tooLong").replace("{t}",fmt(MAXS())).replace("{d}",fmt(dur)));return}
-    setAudio(URL.createObjectURL(blob),true,"wav",blob);review(dur);
-  }catch(x){$("vToday").classList.remove("busy");err(t("badVideo"))}
-};
-
 /* ---------- analysis (simulated) ---------- */
 let anaStep=0;
 function renderSteps(n){$("steps").innerHTML=["s1","s2","s3","s4"].map((k,i)=>`<li class="${i<n?"ok":i===n?"on":""}"><i>${i<n?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg>':""}</i>${esc(t(k))}</li>`).join("")}
@@ -1880,7 +1887,7 @@ function wireCal(){const c=$("calCard");if(!c)return;c.onclick=e=>{const b=e.tar
 
 function restartDemo(){
   hist={sample:false,items:[]};saveHist();
-  spinSt={d:todayKey,n:0,seen:[topicFor(dayNum)],pos:0};try{localStorage.removeItem("asc.spin")}catch(e){}
+  brain={d:todayKey,m:{}};store.set("asc.brain",brain);spinSt={d:todayKey,n:0,seen:[topicFor(dayNum)],pos:0};try{localStorage.removeItem("asc.spin")}catch(e){}
   topicIdx=spinSt.seen[0];topic=TOPICS[topicIdx];lastResult=null;takeDone();setAudio(null);tab=0;
   deck=[];saveDeck();store.set("asc.decksample",false);soc=freshSoc();saveSoc();closeSoc();revLog={};store.set("asc.revlog",revLog);boardTab="league";fcDay={d:todayKey,n:0};store.set("asc.fcday",fcDay);study=null;
   $("todayErr").innerHTML="";applyLang();show("today");
@@ -2777,7 +2784,7 @@ $("sampleBtn").onclick=()=>{const have=new Set(hist.items.map(x=>x.d));hist.item
 document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{newPerDay=+b.dataset.n;store.set("asc.newper",newPerDay);applyLang()});
 /* swipe right from the left edge to go back, like iPhone: the page follows the finger 1:1 with the previous page
    underneath (shifted left and dimmed), then a critically damped spring carries the release velocity to the end */
-(()=>{const EDGE=24,BACKS="#pracBack,#wrBack,#cdBack,#pastBack,#pBack,#fcQuit,#infoBack";let g=null,busy=false;
+(()=>{const EDGE=24,BACKS="#pracBack,#wrBack,#cdBack,#pastBack,#pBack,#fcQuit,#infoBack,#brainBack";let g=null,busy=false;
   const target=()=>{if(busy||[...document.querySelectorAll(".sheet")].some(s=>!s.hidden))return null;const V=[...document.querySelectorAll("main>section")].find(x=>!x.hidden);if(!V)return null;const b=V.querySelector(BACKS);return b&&!b.disabled?{V,b}:null};
   const strip=n=>{n.removeAttribute("id");n.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));n.hidden=false;return n};
   const build=s=>{const r=s.V.getBoundingClientRect(),st=document.createElement("div");st.className="swStage";
