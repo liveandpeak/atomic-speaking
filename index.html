@@ -1453,6 +1453,9 @@ const sayKey=p=>String(p).trim().toLowerCase(),sayWords=p=>String(p).split(/\s+/
 const sayBtnHTML=(ph,cls)=>`<button class="${cls||"listenBtn"}" data-sayit="${esc(ph)}">${MIC_SVG}${esc(t("sayIt"))}</button>`;
 function sayHash(s){let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 const sylls=w=>(w.toLowerCase().match(/[aeiouy]+/g)||[]).length;
+/* phrases from "AI didn't catch": the demo marks the word the AI misheard, with its own tip */
+const SAYFOCUS={};for(const S of Object.values(SAMPLES))for(const r of (S.m||[])){const hw=r[0].toLowerCase().split(/\s+/),mw=r[1].split(/\s+/),w=mw.find((x,i)=>x.toLowerCase()!==hw[i])||mw[0];SAYFOCUS[String(r[2]).trim().toLowerCase()]={w:w.toLowerCase(),tip:[r[5],r[6]]}}
+function sayFocusIdx(ph,ws){const f=SAYFOCUS[sayKey(ph)];if(f){const i=ws.findIndex(x=>bare(x).toLowerCase()===f.w);if(i>=0)return i}return sayHard(ws)}
 function sayHard(ws){let bi=0,bs=-1;ws.forEach((w,i)=>{const x=bare(w).toLowerCase();const sc=sylls(x)+(/th/.test(x)?3:0)+(/^s[ptkcmnlw]/.test(x)?2:0)+(/ed$/.test(x)?1:0);if(sc>bs){bs=sc;bi=i}});return bi}
 function sayTip(w){const x=bare(w).toLowerCase(),L=lang==="es"?0:1;
   if(/th/.test(x))return["TH: pon la lengua entre los dientes y sopla suave. No es una t ni una d.","TH: put your tongue between your teeth and blow softly. It's not a t or a d."][L];
@@ -1468,7 +1471,7 @@ function renderSay(res){const ph=sayS.phrase,ws=sayWords(ph),lg=sayLog[sayKey(ph
   const cls=v=>v>=85?"g":v>=70?"o":"b";
   let rh="";if(res){const hw=ws[res.hard],hv=res.w[res.hard],v=res.score>=85?t("sayGreat"):res.score>=70?t("sayAlmost"):t("sayAgainV");
     rh=`<div class="sayScore" style="--c:${band(res.score)}"><b>${res.score}</b><div><strong>${esc(v)}</strong></div></div>
-    ${hv<85?`<div class="sayTip"><span class="lab" style="margin-top:0">${esc(t("sayWatch"))}: <b style="color:var(--ink)">${esc(bare(hw))}</b></span><p>${esc(sayTip(hw))}</p><button class="listenBtn" data-say="${esc(bare(hw))}">${SPK_SVG}${esc(bare(hw))}</button></div>`:""}
+    ${hv<85?`<div class="sayTip"><span class="lab" style="margin-top:0">${esc(t("sayWatch"))}: <b style="color:var(--ink)">${esc(bare(hw))}</b></span><p>${esc(SAYFOCUS[sayKey(ph)]?SAYFOCUS[sayKey(ph)].tip[lang==="es"?0:1]:sayTip(hw))}</p><button class="listenBtn" data-say="${esc(bare(hw))}">${SPK_SVG}${esc(bare(hw))}</button></div>`:""}
     ${res.url?`<span class="lab">${esc(t("sayYou"))}</span><audio controls src="${res.url}"></audio>`:""}
     <p class="note">${esc(t(res.demo?"sayDemo":"sayNote"))}</p>`}
   $("dictBody").innerHTML=`<div class="say"><span class="lab" style="margin-top:0">${esc(t("sayLead"))}</span>
@@ -1494,7 +1497,7 @@ async function sayToggle(){if(!sayS)return;const m=sayS.q("sayMic");
 function sayFinish(S0,dur,url){if(sayS!==S0)return;const m=S0.q("sayMic");
   if(dur!=null&&dur<0.6){S0.busy=false;S0.rec=null;S0.render(S0.last);S0.q("sayStatus").textContent=t("sayQuiet");return}
   m.classList.remove("rec");m.innerHTML=MIC_SVG+(m.classList.contains("sayPill")?esc(t("sayRetry")):"");m.disabled=true;S0.q("sayStatus").textContent=t("sayCheck");
-  setTimeout(()=>{if(sayS!==S0)return;const k=sayKey(S0.phrase),ws=sayWords(S0.phrase),lg=sayLog[k]||{n:0,best:0},n=lg.n,h=sayHash(k),hard=sayHard(ws);
+  setTimeout(()=>{if(sayS!==S0)return;const k=sayKey(S0.phrase),ws=sayWords(S0.phrase),lg=sayLog[k]||{n:0,best:0},n=lg.n,h=sayHash(k),hard=sayFocusIdx(S0.phrase,ws);
     if(S0.scoreFn){const R=S0.scoreFn(n,h);sayLog[k]={n:n+1,best:Math.max(lg.best||0,R.score),last:R.score,d:todayKey};store.set("asc.say",sayLog);
       S0.busy=false;S0.rec=null;S0.last=Object.assign(R,{url,demo:!!S0.demo,n:n+1});S0.render(S0.last);return}
     const w=ws.map((x,i)=>{const r=((h>>>(i%16))+i*37+n*11)%100/100;return i===hard?Math.min(96,Math.round(52+r*14+n*13)):Math.min(99,Math.round(82+r*17))});
