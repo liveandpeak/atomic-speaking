@@ -131,6 +131,7 @@ audio{width:100%;margin-top:12px}
 .item .why{margin:6px 0 0;font-size:0.9375rem}
 .tag{display:inline-block;font-weight:700;font-size:0.8125rem;border-radius:6px;padding:1px 7px;margin-right:6px;color:var(--onAcc)}
 .tx{background:var(--red)}.tp{background:var(--blue)}.to{background:var(--green)}
+.ipa{display:inline-block;max-width:100%}div.ipa{display:block}
 .ipa{font-family:ui-monospace,Menlo,monospace;font-size:0.9375rem}
 .next{background:var(--blueBg);color:#fff;border-radius:18px;padding:18px;margin-top:18px}
 .next h2{font-size:1.375rem;margin-bottom:6px}
@@ -179,7 +180,7 @@ audio{width:100%;margin-top:12px}
 @keyframes sayPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 45%,transparent)}50%{box-shadow:0 0 0 16px transparent}}
 @media (prefers-reduced-motion:reduce){.sayMic.rec{animation:none}}
 #sayStatus{text-align:center;margin:0}.sayBest{text-align:center;margin:4px 0 0}
-.sayScore{display:flex;align-items:center;gap:14px;margin-top:14px}.sayScore>b{font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:2.25rem;color:var(--c);font-variant-numeric:tabular-nums}.sayScore strong{display:block}
+.sayScore{display:flex;align-items:center;gap:14px;margin-top:14px}.sayScore>b{flex:none;font-family:Montserrat,system-ui,sans-serif;font-weight:600;font-size:2.25rem;color:var(--c);font-variant-numeric:tabular-nums}.sayScore strong{display:block}
 .sayTip{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:12px}.sayTip p{margin:4px 0 10px;line-height:1.5}
 .say audio{width:100%;margin-top:6px}
 .rate.locked button{opacity:.4}.sayGate{text-align:center;color:var(--blue);font-weight:600;font-size:0.875rem;margin:8px 0 0}
@@ -524,7 +525,7 @@ body.wTyping .wForm textarea{min-height:52px}
 .toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-weight:700;font-size:0.9375rem;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:toastIn .25s ease both;max-width:calc(100vw - 32px)}
 @keyframes toastIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (prefers-reduced-motion:reduce){@keyframes toastIn{from{opacity:0;transform:translateX(-50%)}to{opacity:1;transform:translateX(-50%)}}}
-.toast[hidden]{display:none}#toastTxt{white-space:nowrap}
+.toast[hidden]{display:none}.toast{width:max-content}#toastTxt{text-wrap:balance}.toast button{flex:none}
 .toast button{border:0;background:none;color:#FFD206;font-weight:700;font-size:0.9375rem;min-height:40px;padding:0 8px;text-decoration:underline}
 .iconBtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--tBlue);color:var(--blue);display:grid;place-content:center}.iconBtn svg{width:20px;height:20px}
 .fcHead .tools{display:flex;gap:8px;align-items:center}
@@ -667,6 +668,12 @@ body.locked .nav button{opacity:.4}
 .flash .inner{transition:none!important}.flash.flipped .face.front,.flash .face.back{transition:none!important}}
 @media(prefers-reduced-transparency:reduce){.top,.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media(prefers-contrast:more){.top,.nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}.top{border-bottom:1px solid var(--ink)}.nav{box-shadow:0 -1px 0 var(--ink)}.top:after{display:none}}
+/* long words (Spanish above all) on phone screens: nothing may spill out of its box */
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mast,.ifFlow b{font-size:.6875rem;letter-spacing:-.02em}.mast{margin-inline:-8px}.ifFlow{margin-inline:-8px}}
+@media(max-width:440px){.fcHead h2{font-size:1.5rem;white-space:nowrap}.fcHead .addBtn{padding:0 12px;gap:4px;font-size:.875rem}}
+@media(max-width:400px){.rec .actions .btn{padding:0 12px;font-size:1rem}}
+@media(max-width:370px){.fcHead h2{font-size:1.375rem}.ifFlow b{font-size:.5625rem}.rec .actions .btn{font-size:.9375rem;padding:0 10px;gap:7px}}
+@media(max-width:350px){.ifFlow{margin-inline:-14px}.fcHead{flex-wrap:wrap}.mast{margin-inline:-14px}.mast{font-size:.625rem}.ifFlow b{font-size:.5625rem}.ifFlow small{font-size:.5625rem}.ovTop{flex-wrap:wrap;justify-content:center;text-align:center}.ovPills{justify-content:center}.ifRevRow{flex-wrap:wrap}}
 @media(max-width:380px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.scorehead{grid-template-columns:1fr;justify-items:center;text-align:center}}
 /* Beige rule: only black text and strong colours sit on beige; pale tints live inside white boxes */.big,.fcStats{background:var(--card);border-radius:18px;padding:8px}.weekToday{background:var(--card);border-radius:18px;padding:12px 10px}.deck.tiles .acts{background:var(--card);border-radius:18px;padding:6px}.deck.tiles .acts button{border-radius:14px}.fcHead .iconBtn,#todayActs .btn{min-height:52px}.nav button[aria-current=page]{background:var(--card)}
 
@@ -743,11 +750,11 @@ body.locked .nav button{opacity:.4}
 @keyframes ifKeyIn{0%{opacity:1}75%,100%{opacity:0}}
 @keyframes ifOk{0%{opacity:1;transform:none}4%{opacity:1;transform:scale(1.15)}6%,60%{opacity:1;transform:none}64%,100%{opacity:0;transform:scale(.4)}}
 @keyframes ifBlink{50%{opacity:0}}
-.ifCmp{display:grid;grid-template-columns:1fr 52px 52px;align-items:center;gap:10px 6px;margin-top:16px;font-size:.8125rem;font-weight:600}
+.ifCmp{display:grid;grid-template-columns:1fr 68px 68px;align-items:center;gap:10px 6px;margin-top:16px;font-size:.8125rem;font-weight:600}
 .ifCmp>b{text-align:center;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .ifCmp>i{justify-self:center;width:26px;height:26px;border-radius:50%;display:grid;place-items:center}.ifCmp>i svg{width:15px;height:15px}
 .ifCmp>i.y{background:var(--green);color:var(--onAcc)}.ifCmp>i.n{width:14px;height:3px;border-radius:2px;background:var(--line)}
-.ifMeter{display:grid;gap:12px;margin-top:14px}.ifMeter .row{display:grid;grid-template-columns:68px 1fr 1fr;align-items:center;gap:10px}
+.ifMeter .row>b{min-width:82px}.ifMeter{display:grid;gap:12px;margin-top:14px}.ifMeter .row{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;gap:10px}
 .ifMeter .row>b{font-weight:800;font-size:.9375rem}.ifMeter small{display:block;font-size:.6875rem;font-weight:700;color:var(--muted);margin-bottom:4px}
 .ifMeter .dots{display:flex;gap:4px}.ifMeter .dots i{flex:1;height:10px;border-radius:5px}
 .ifMeter i.off{background:color-mix(in srgb,var(--ink) 8%,var(--card))}.ifMeter i.sp{background:var(--orange)}.ifMeter i.dp{background:var(--blue)}
@@ -2346,7 +2353,7 @@ function wireRev(){let k=0;const b=$("rvAdd"),line=$("rvLine");if(!b)return;
     const f=n=>{const q=Math.min(1,(n-t0)/900);p.textContent=Math.round(from+(to-from)*(1-Math.pow(1-q,3)))+"%";if(q<1)requestAnimationFrame(f)};calm?p.textContent=to+"%":requestAnimationFrame(f);lab()};
   b.onclick=()=>{k=k<3?k+1:0;set()};lab()}
 function gapsG(){const D=[0,1,3,7,21],gx=d=>22+Math.sqrt(d)*60.5;return`<svg class="ifG" viewBox="0 0 320 84" aria-hidden="true"><line x1="20" y1="40" x2="300" y2="40" class="ax"/>
-  ${D.map((d,i)=>`<circle class="pop" style="--d:${i*.35}s" cx="${gx(d)}" cy="40" r="${i?7:5}" fill="${i?"var(--blue)":"var(--muted)"}"/><text class="pop" style="--d:${i*.35}s" x="${gx(d)}" y="68" text-anchor="middle">${i?X2("day ","día ")+d:X2("learn","aprendes")}</text>`).join("")}
+  ${D.map((d,i)=>`<circle class="pop" style="--d:${i*.35}s" cx="${gx(d)}" cy="40" r="${i?7:5}" fill="${i?"var(--blue)":"var(--muted)"}"/><text class="pop" style="--d:${i*.35}s" x="${gx(d)}" y="68" text-anchor="middle">${i?X2("day ","día ")+d:X2("learn","hoy")}</text>`).join("")}
   ${D.slice(1).map((d,i)=>true?`<path class="pop" style="--d:${(i+1)*.35}s" d="M${gx(D[i])+8},32 Q${(gx(D[i])+gx(d))/2},${12} ${gx(d)-8},32" fill="none" stroke="var(--blue)" stroke-width="1.5" opacity=".5"/><text class="pop lbl" style="--d:${(i+1)*.35}s" x="${(gx(D[i])+gx(d))/2}" y="14" text-anchor="middle">+${d-D[i]}</text>`:"").join("")}</svg>`}
 /* how the app runs spaced repetition for the student */
 function appStepsG(){const S=X2([["Turns your mistakes into cards","After every challenge, your mistakes, focus words and better phrases become cards. You don't write them."],["Picks the right day","Every card has its own timer. It comes back just before you'd forget it."],["Listens to your answer","Hard cards come back sooner, easy ones later. Each card moves at its own speed."],["Keeps it short","Only a few new cards a day, so your review stays at about 5 minutes."]],[["Convierte tus errores en tarjetas","Después de cada reto, tus errores, palabras de enfoque y frases mejores se vuelven tarjetas. No las escribes tú."],["Elige el día justo","Cada tarjeta tiene su propio temporizador. Vuelve justo antes de que la olvides."],["Escucha tu respuesta","Las difíciles vuelven antes y las fáciles más tarde. Cada tarjeta va a su ritmo."],["Lo mantiene corto","Solo unas pocas tarjetas nuevas al día, para que tu repaso dure unos 5 minutos."]]);
@@ -2357,8 +2364,8 @@ function answerG(){const c={seen:true,reps:2,iv:3,ef:2.5},R=t("fcR").map((n,q)=>
 function journeyG(){let c={seen:true,reps:0,iv:0,ef:2.5},d=0,g=0;const P=[[0,0]];while(g<3&&P.length<8){c=schedule(c,2);d+=c.iv;g=stageOf(Object.assign({},c,{seen:true}));P.push([d,g])}
   /* one dot per review, evenly spaced; the arcs above show the gap growing */
   const n=P.length-1,gx=i=>26+i*(268/n),st=t("stages");let lastG=-1;
-  return`<svg class="ifG ifJour" viewBox="0 0 320 92" aria-hidden="true"><line x1="20" y1="44" x2="300" y2="44" class="ax"/>
-  ${P.map(([v,g],i)=>{const x=gx(i).toFixed(1),lab=g!==lastG?(lastG=g,`<text class="lbl s${g}" x="${x}" y="86" text-anchor="middle">${esc(st[g])}</text>`):"",
+  return`<svg class="ifG ifJour" viewBox="0 0 320 106" aria-hidden="true"><line x1="20" y1="44" x2="300" y2="44" class="ax"/>
+  ${P.map(([v,g],i)=>{const x=gx(i).toFixed(1),lab=g!==lastG?(lastG=g,`<text class="lbl s${g}" x="${i===n?314:x}" y="${g%2?100:86}" text-anchor="${i===n?"end":"middle"}">${esc(st[g])}</text>`):"",
     arc=i?`<path d="M${(gx(i-1)+9).toFixed(1)},36 Q${((gx(i-1)+gx(i))/2).toFixed(1)},16 ${(gx(i)-9).toFixed(1)},36" fill="none" stroke="var(--blue)" stroke-width="1.5" opacity=".5"/><text class="lbl" x="${((gx(i-1)+gx(i))/2).toFixed(1)}" y="14" text-anchor="middle">+${v-P[i-1][0]}${X2("d","d")}</text>`:"";
     return`<g class="pop" style="--d:${(i*.3).toFixed(2)}s">${arc}<circle class="s${g}" cx="${x}" cy="44" r="${i?8:6}"/><text x="${x}" y="68" text-anchor="middle">${i?X2("day ","día ")+v:X2("today","hoy")}</text>${lab}</g>`}).join("")}</svg>
   <p class="ifNote">${esc(X2(`One card answered Good every time: after ${n} reviews it's Mastered, and each review comes further apart.`,`Una tarjeta respondida Bien cada vez: tras ${n} repasos está Dominada, y cada repaso llega más espaciado.`))}</p>`}
