@@ -1402,7 +1402,7 @@ function transcriptHTML(S){
 }
 function tabBody(S){
   const L=lang==="es"?0:1;
-  if(tab===0)return`<div class="card" style="margin-top:0"><div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span>${(S.u||[]).length?`<span class="lu">${esc(t("tabs")[4])}</span>`:""}${(S.s||[]).length?`<span class="ls">${esc(t("lgS"))}</span>`:""}${(S.m||[]).length?`<span class="lm">${esc(t("lgM"))}</span>`:""}</div>${mOpen(S)?`<p class="mNote">${t("mIntro").replace("{n}",mOpen(S)===1?t("mW1"):t("mWn").replace("{n}",mOpen(S)))}</p>`:""}<p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div><p class="note">${esc(t("sample"))}</p></div>`;
+  if(tab===0)return`<div class="card" style="margin-top:0"><div class="legend"><span class="lx">${esc(t("lgX"))}</span><span class="lp">${esc(t("lgP"))}</span><span class="lo">${esc(t("lgO"))}</span>${(S.u||[]).length?`<span class="lu">${esc(t("tabs")[4])}</span>`:""}${(S.s||[]).length?`<span class="ls">${esc(t("lgS"))}</span>`:""}${(S.m||[]).length?`<span class="lm">${esc(t("lgM"))}</span>`:""}</div>${mOpen(S)?`<p class="mNote">${t("mIntro").replace("{n}",mOpen(S)===1?t("mW1"):t("mWn").replace("{n}",mOpen(S)))}</p>`:""}<p class="note" style="margin:0 0 8px">${esc(t("tapWord"))}</p><div class="transcript">${transcriptHTML(S)}</div>${S.real?"":`<p class="note">${esc(t("sample"))}</p>`}</div>`;
   if(tab===1)return(S.s||[]).map(r=>`<div class="item"><span class="tag tes">ES</span><span class="lab">${esc(t("saidEs"))}</span><div class="said">${esc(r[0])}</div><span class="lab">${esc(t("inEn"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("")+S.x.map(r=>`<div class="item"><span class="tag tx">X</span><span class="lab">${esc(t("said"))}</span><div class="said">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fix">${esc(r[1])}</div><p class="why">${esc(r[2+L])}</p></div>`).join("");
   if(tab===2)return(S.m||[]).map((r,i)=>{const fx=mFixOf(S,i);return`<div class="item"><span class="tag tm">?</span><span class="lab">${esc(t("mHeard"))}</span><div class="${fx?"":"fxHeard"}" style="${fx?"":"font-size:1rem"}">${esc(fx?fx:r[0])}</div>${fx?sayBtnHTML(r[2],"listenBtn"):`<button class="listenBtn mk" data-k="m" data-i="${i}">${esc(t("mFixBtn"))}</button>`}</div>`}).join("")+S.p.map(r=>`<div class="item"><span class="tag tp">P</span><span class="fix">${esc(r[0])}</span>${sayBtnHTML(r[0],"listenBtn")}<button class="listenBtn" data-say="${esc(r[0])}" aria-label="${esc(t("listen"))}: ${esc(r[0])}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><div style="margin-top:6px"><span class="lab">${esc(t("sounds"))}:</span> <b>${esc(r[1])}</b> · <span class="ipa">${esc(r[2])}</span></div><p class="why">${esc(r[3+L])}</p></div>`).join("");
   if(tab===3)return S.o.map(r=>`<div class="item"><span class="tag to">OK</span><span class="fix">${esc(r[0])}</span><p class="why">${esc(r[1+L])}</p></div>`).join("");
@@ -2148,11 +2148,13 @@ function openFix(S,k,i){sayAbort();
 }
 /* "The AI didn't catch this": the student writes what they meant, then practises saying it */
 let mFix=store.get("asc.mfix",{});
-const sKey=S=>Object.keys(SAMPLES).find(k=>SAMPLES[k]===S)||"x";
+const sKey=S=>S.key||Object.keys(SAMPLES).find(k=>SAMPLES[k]===S)||"x";
 const mFixOf=(S,i)=>mFix[sKey(S)+":"+i]||null;
 const mOpen=S=>(S.m||[]).filter((_,i)=>!mFixOf(S,i)).length;
 function mRefresh(S){const tb=document.querySelector("section:not([hidden]) #tabBody");if(tb)tb.innerHTML=tabBody(S)}
 function openMis(S,i,edit){const L=lang==="es"?0:1,r=(S.m||[])[i];if(!r)return;const fx=edit?null:mFixOf(S,i);
+  /* a student may mean something else than our guess: then the guess's tip and phrase don't apply */
+  const same=!fx||fx.toLowerCase()===r[1].toLowerCase(),phr=same?r[2]:r[2].includes(r[1])?r[2].replace(r[1],()=>fx):fx;
   let h;
   if(!fx){h=`<p class="fxWhy" style="margin-top:0">${esc(t("mWhy"))}</p>
     <span class="lab">${esc(t("mHeard"))}</span><p class="fxWhy" style="font-size:1.0625rem">“${esc(r[2]).replace(esc(r[1]),`<span class="fxHeard">${esc(r[0])}</span>`)}”</p>
@@ -2161,16 +2163,16 @@ function openMis(S,i,edit){const L=lang==="es"?0:1,r=(S.m||[])[i];if(!r)return;c
     <div class="mGuess" id="mGuess"><button class="linkBtn" id="mIdk" type="button">${esc(t("mIdk"))}</button></div>`}
   else{h=`<span class="lab" style="margin-top:0">${esc(t("mMeant"))}</span><div class="fxFix">${esc(fx)}</div>
     <div class="listenRow" style="justify-content:flex-start"><button class="listenBtn" data-say="${esc(fx)}">${SPK_SVG}${esc(t("listen"))}</button></div>
-    <span class="lab">${esc(t("sounds"))}</span><p class="fxWhy"><b>${esc(r[3])}</b> · <span class="ipa">${esc(r[4])}</span></p><p class="fxWhy">${esc(r[5+L])}</p>
-    <div class="mSay"><p>${esc(t("mSayLead"))}</p><div class="sayPhrase">${esc(r[2])}</div>${sayBtnHTML(r[2],"btn primary")}</div>
-    <p class="note" style="margin-top:12px">${esc(t("mCard"))}</p>
+    ${same?`<span class="lab">${esc(t("sounds"))}</span><p class="fxWhy"><b>${esc(r[3])}</b> · <span class="ipa">${esc(r[4])}</span></p><p class="fxWhy">${esc(r[5+L])}</p>`:""}
+    <div class="mSay"><p>${esc(t("mSayLead"))}</p><div class="sayPhrase">${esc(phr)}</div>${sayBtnHTML(phr,"btn primary")}</div>
+    ${same?`<p class="note" style="margin-top:12px">${esc(t("mCard"))}</p>`:""}
     <button class="linkBtn" id="mEdit" type="button">${esc(t("mChange"))}</button>`}
   $("dictT").textContent=t("lgM");$("dictForm").hidden=true;$("dictBody").innerHTML=`<div class="fx"><span class="tag tm">?</span>${h}</div>`;
   const sh=$("dict");if(sh.hidden||sh._out){dictRet=document.activeElement;sheetShow(sh);document.body.style.overflow="hidden";$("dictClose").setAttribute("aria-label",t("close"))}
   const f=$("mForm");
   if(f){f.onsubmit=e=>{e.preventDefault();const v=$("mIn").value.trim();if(!v){$("mIn").focus();return}
       mFix[sKey(S)+":"+i]=v;store.set("asc.mfix",mFix);
-      const id="p:"+r[1].toLowerCase();if(!deck.some(c=>c.id===id)){deck.push({id,k:"p",r:[r[1],r[3],r[4],r[5],r[6]],seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey});saveDeck();updBadge()}
+      const id="p:"+r[1].toLowerCase();if(v.toLowerCase()===r[1].toLowerCase()&&!deck.some(c=>c.id===id)){deck.push({id,k:"p",r:[r[1],r[3],r[4],r[5],r[6]],seen:false,reps:0,iv:0,ef:2.5,due:0,added:todayKey});saveDeck();updBadge()}
       mRefresh(S);openMis(S,i)};
     $("mIdk").onclick=()=>{$("mGuess").innerHTML=`<span class="note" style="margin:0">${esc(t("mMaybe"))}</span><button class="chip" type="button" id="mChip">${esc(r[1])}</button>`;$("mChip").onclick=()=>{$("mIn").value=r[1];$("mIn").focus()}};
     setTimeout(()=>{if(!edit)$("dictClose").focus();else $("mIn").focus()},60)}
