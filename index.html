@@ -17,8 +17,8 @@
 --bg:light-dark(#ffffff,#15171f);--card:light-dark(#F5EEE9,#232733);--ink:light-dark(#111111,#f4efe9);
 --muted:light-dark(#5d5750,#b4afa8);--line:light-dark(#e7ddd4,#3b4052);
 --blue:light-dark(#2D4FC4,#92aaff);--blueBg:#2D4FC4;--red:light-dark(#BC1823,#ff8990);--green:light-dark(#2D6A4F,#72d1a2);
---aFlu:light-dark(#5574E0,#92aaff);--aGra:light-dark(#E0606B,#ff8990);--aPro:light-dark(#F09A62,#ffab85);--aNat:light-dark(#4FA67F,#72d1a2);--aCon:light-dark(#8D68D8,#c4a8ff);--yellow:#FFD206;--orange:light-dark(#B23A0A,#ff966c);--gold:light-dark(#8a6a00,#ffd84d);
---tBlue:light-dark(#e6ebfa,color-mix(in srgb,#92aaff 20%,#232733));--tRed:light-dark(#fbe3e4,color-mix(in srgb,#ff8990 20%,#232733));--tOr:light-dark(#ffe8dc,color-mix(in srgb,#ff966c 20%,#232733));--tGreen:light-dark(#dcefe5,color-mix(in srgb,#72d1a2 20%,#232733));--tYel:light-dark(#fff4bf,color-mix(in srgb,#ffd84d 20%,#232733));--violet:light-dark(#6B3FB8,#c4a8ff);--tVio:light-dark(#efe8fa,color-mix(in srgb,#c4a8ff 20%,#232733));--soft:light-dark(#eef1fb,color-mix(in srgb,#92aaff 14%,#232733));--onAcc:light-dark(#fff,#111);--lineCtl:light-dark(#8c7d70,#6b7080)}
+--yellow:#FFD206;--orange:light-dark(#B23A0A,#ff966c);--gold:light-dark(#8a6a00,#ffd84d);
+--tBlue:light-dark(#e6ebfa,color-mix(in srgb,#92aaff 20%,#232733));--tRed:light-dark(#fbe3e4,color-mix(in srgb,#ff8990 20%,#232733));--tOr:light-dark(#ffe8dc,color-mix(in srgb,#ff966c 20%,#232733));--tGreen:light-dark(#dcefe5,color-mix(in srgb,#72d1a2 20%,#232733));--tYel:light-dark(#fff4bf,color-mix(in srgb,#ffd84d 20%,#232733));--violet:light-dark(#6141AC,#c4a8ff);--tVio:light-dark(#efe8fa,color-mix(in srgb,#c4a8ff 20%,#232733));--soft:light-dark(#eef1fb,color-mix(in srgb,#92aaff 14%,#232733));--onAcc:light-dark(#fff,#111);--lineCtl:light-dark(#8c7d70,#6b7080)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* the student's own choice in Settings wins over anything the host page sets */
 :root[data-asc=light],:root[data-asc=light] body{color-scheme:light!important}:root[data-asc=dark],:root[data-asc=dark] body{color-scheme:dark!important}
@@ -1191,7 +1191,7 @@ const MAX=1,TAKES=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=(
 let unlimited=false;/* testers in the real app: no daily limit */
 const leftTxt=n=>n===1?t("left1"):t("leftN").replace("{n}",n);
 const band=s=>s>=75?"var(--green)":s>=60?"var(--blue)":"var(--orange)";
-const DCOL={flu:"var(--aFlu)",gra:"var(--aGra)",pro:"var(--aPro)",nat:"var(--aNat)",con:"var(--aCon)"};
+const DCOL={flu:"var(--blue)",gra:"var(--red)",pro:"var(--orange)",nat:"var(--green)",con:"var(--violet)"};
 /* order in the stacked bars and their legend: no two similar colours side by side */
 const DSTACK=["flu","pro","nat","gra","con"];
 function weekHTML(){
@@ -1699,7 +1699,7 @@ function renderPast(d){const x=hist.items.find(i=>i.d===d);if(!x){pStack.pop();r
   renderResult(pastResult(x),$("vProg"),{d:x.d,n:x.n||1,date:dayLbl(x.d,loc,{weekday:"long",day:"numeric",month:"long"}),url:r&&r.url,ext:r&&r.ext,vid:r&&r.vid,sample:hist.sample})}
 
 /* ---------- patterns: mistakes that repeat across the saved analyses ---------- */
-const PKIND={g:["Gramática","Grammar","var(--red)"],o:["Orden de palabras","Word order","var(--red)"],p:["Pronunciación","Pronunciation","var(--blue)"],n:["Naturalidad","Naturalness","var(--orange)"],h:["Hábito","Habit","var(--aCon)"]};
+const PKIND={g:["Gramática","Grammar","var(--red)"],o:["Orden de palabras","Word order","var(--red)"],p:["Pronunciación","Pronunciation","var(--blue)"],n:["Naturalidad","Naturalness","var(--orange)"],h:["Hábito","Habit","var(--violet)"]};
 /* which pattern each mistake in each analysis belongs to (x: mistakes, p: pronunciation, u: more natural) */
 const PTAG={story:{x:["perfect","colloc","verbPat","pastStory","toPurpose","article"],p:["longEE","sCluster","aEI"],u:["translated","subjRepeat","usedTo"],s:["spanish"]},
 opinion:{x:["agree","agree","auxMix","prep","verbPat"],p:["silent","stress","silent"],u:["translated","translated","translated"],s:["spanish"]},
