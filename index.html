@@ -1187,7 +1187,8 @@ function show(v){if(sayS&&sayS.page){sayAbort();pracId=null}view=v;if(v!=="cards
   const tabOf={prog:"nProg",cards:"nCards",friends:"nFriends",set:"nSet"},cur=tabOf[v]||"nToday";
   for(const n of["nToday","nCards","nProg","nFriends","nSet"])$(n).setAttribute("aria-current",n===cur?"page":"false");
   if(v==="prog"){calOff=0;calSel=null;pStack=[];snaps.vProg.length=0;dropRec();renderProg()}if(v==="cards")renderCards();if(v==="take")renderTake();else $("takeAudio").innerHTML="";if(v==="friends")renderFriends();window.scrollTo(0,0)}
-const MAX=1,TAKES=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=()=>MAX-((todayItem()||{}).n||0);
+const MAX=1,TAKES=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=()=>unlimited?1:MAX-((todayItem()||{}).n||0);
+let unlimited=false;/* testers in the real app: no daily limit */
 const leftTxt=n=>n===1?t("left1"):t("leftN").replace("{n}",n);
 const band=s=>s>=75?"var(--green)":s>=60?"var(--blue)":"var(--orange)";
 const DCOL={flu:"var(--aFlu)",gra:"var(--aGra)",pro:"var(--aPro)",nat:"var(--aNat)",con:"var(--aCon)"};
