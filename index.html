@@ -58,7 +58,7 @@ section[hidden]{display:none}
 .spinBtn span{overflow:hidden;text-overflow:ellipsis}.spinBtn svg{flex:none}
 .spinBtn svg{width:18px;height:18px}.spinBtn:disabled{opacity:.55;cursor:not-allowed}
 .spinBtn:focus-visible{outline-color:#fff}
-.hero h1.swap{animation:swap .45s ease}
+.heroClip.run{overflow:hidden;border-radius:22px;position:relative;z-index:1}.heroClip.run,.heroClip.run .hero{will-change:transform}
 @keyframes swap{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:none}}
 .card{background:var(--card);border-radius:18px;padding:18px;margin-top:14px}
 .qs{margin:8px 0 0;padding-left:20px}.qs li{margin:4px 0}
@@ -851,6 +851,7 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
       <div class="week weekToday" id="weekToday" aria-label="Semana"></div>
       <h2 class="tkH" id="tasksT" data-i="tasksT"></h2>
       <div class="card chk chkC" id="tasks" aria-labelledby="tasksT"></div>
+      <div class="heroClip" id="heroClip">
       <div class="hero">
         <div class="meta"><span data-i="todayChallenge"></span><span id="dateLbl"></span><span class="tkLeft" id="tkLeft" hidden></span></div>
         <h1 id="topicTitle"></h1>
@@ -860,6 +861,7 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
         <button class="spinBtn" id="spinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg><span id="spinTxt"></span></button>
         </div>
         <button class="btn chalGo" id="chalGo"><span data-i="chalGo"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
       </div>
       <div id="doneBox"></div>
       <div class="card tdCards" id="tdCards"></div>
@@ -2833,16 +2835,34 @@ $("spinBtn").onclick=()=>{
   spinSt.n++;spinSt.seen.push(topicIdx);spinSt.pos=spinSt.seen.length-1;store.set("asc.spin",spinSt);
   swapTopic();
 };
-let heroAnims=[];
-/* a longer or shorter question changes the height of the card: it grows or shrinks smoothly, and what's below moves with it */
-function swapTopic(){const h=$("topicTitle"),H=document.querySelector("#vToday .hero"),below=[$("topicCat"),H.querySelector(".topicNav"),$("chalGo")];
-  const h0=H.getBoundingClientRect().height,y0=below.map(e=>e.getBoundingClientRect().top-H.getBoundingClientRect().top);
-  heroAnims.forEach(a=>a.cancel());heroAnims=[];
-  h.classList.remove("swap");void h.offsetWidth;h.classList.add("swap");$("todayErr").innerHTML="";applyLang();
-  const R=H.getBoundingClientRect();if(calm||!H.animate||!h0||Math.abs(R.height-h0)<1)return;
-  const o={duration:420,easing:"cubic-bezier(.25,.8,.25,1)"};
-  heroAnims=below.map((e,i)=>e.animate([{transform:`translateY(${y0[i]-(e.getBoundingClientRect().top-R.top)}px)`},{transform:"none"}],o));
-  heroAnims.push(H.animate([{height:h0+"px"},{height:R.height+"px"}],o))}
+/* A longer or shorter question changes the height of the card. Nothing is laid out again while it moves: only
+   transforms and fades, which the phone's graphics chip draws. The card is laid out once at the taller of the two
+   heights; a clip around it slides while the card slides the opposite way, so just the bottom edge travels. */
+let heroRun=null;
+function swapTopic(){const h=$("topicTitle"),H=document.querySelector("#vToday .hero"),C=$("heroClip"),V=$("vToday"),cat=$("topicCat");
+  const top=e=>e.getBoundingClientRect().top,ins=[cat,H.querySelector(".topicNav"),$("chalGo")].filter(e=>e.getClientRects().length),outs=[];
+  for(let e=C.nextElementSibling;e;e=e.nextElementSibling)if(e.getClientRects().length)outs.push(e);
+  /* where everything is now, even halfway through the last change */
+  const H0=top(H),h0=Math.min(C.getBoundingClientRect().bottom,H.getBoundingClientRect().bottom)-H0,in0=ins.map(e=>top(e)-H0),out0=outs.map(e=>top(e)-H0),sameCat=cat.textContent;
+  const ghost=h.cloneNode(true);ghost.removeAttribute("id");ghost.setAttribute("aria-hidden","true");
+  ghost.style.cssText=`position:absolute;margin:0;left:${h.offsetLeft}px;top:${h.offsetTop}px;width:${h.offsetWidth}px;pointer-events:none`;
+  if(heroRun)heroRun();
+  $("todayErr").innerHTML="";applyLang();
+  if(calm||!H.animate||!h0||view!=="today")return;
+  const h1=H.offsetHeight,H1=top(H),in1=ins.map(e=>top(e)-H1),out1=outs.map(e=>top(e)-H1),max=Math.max(h0,h1),A=[];
+  const move={duration:560,easing:"cubic-bezier(.32,.72,0,1)",fill:"both"},ty=n=>`translate3d(0,${n}px,0)`;
+  const slide=(e,from,to=0)=>{if(Math.abs(from-to)>.5)A.push(e.animate([{transform:ty(from)},{transform:ty(to)}],move))};
+  H.appendChild(ghost);
+  A.push(ghost.animate([{opacity:1},{opacity:0}],{duration:180,easing:"ease-out",fill:"both"}),h.animate([{opacity:0},{opacity:1}],{duration:340,delay:110,easing:"ease-out",fill:"both"}));
+  if(cat.textContent!==sameCat)A.push(cat.animate([{opacity:0},{opacity:1}],{duration:340,delay:110,easing:"ease-out",fill:"both"}));
+  if(Math.abs(h1-h0)>.5){
+    H.style.minHeight=max+"px";C.classList.add("run");C.style.height=max+"px";C.style.marginBottom=h1-max+"px";
+    slide(C,h0-max,h1-max);slide(H,max-h0,max-h1);
+  }
+  ins.forEach((e,i)=>slide(e,in0[i]-in1[i]));outs.forEach((e,i)=>slide(e,out0[i]-out1[i]));
+  slide(V,H0-H1);/* at the bottom of the page a shorter card makes the phone scroll */
+  const run=heroRun=()=>{if(heroRun!==run)return;heroRun=null;A.forEach(x=>x.cancel());ghost.remove();H.style.minHeight="";C.classList.remove("run");C.style.height=C.style.marginBottom=""};
+  Promise.all(A.map(x=>x.finished)).then(run,()=>{})}
 function goTopic(d){const p=spinSt.pos+d;if(p<0||p>=spinSt.seen.length)return;spinSt.pos=p;topicIdx=spinSt.seen[p];topic=TOPICS[topicIdx];store.set("asc.spin",spinSt);swapTopic()}
 $("prevBtn").onclick=()=>goTopic(-1);
 $("lgEs").onclick=()=>{lang="es";store.set("asc.lang",lang);applyLang()};
