@@ -111,10 +111,10 @@ section[hidden]{display:none}
 #waitAdd{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#FFD206;color:#111;font-weight:700;font-size:.875rem}#waitAdd svg{width:18px;height:18px}#waitAdd:disabled{background:#dcefe5;color:#1F5A40;cursor:default}
 .waitC .qzQ{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.5rem;line-height:1.25;margin:0 0 14px;text-wrap:balance}.waitC .qzOpts button{background:#fff;color:#111}.waitC .qzOpts button:disabled{color:#5d5750}.waitC .qzOpts .ok:disabled{background:#CFEBDB;color:#1F5A40}.waitC .qzOpts .no:disabled{background:#fbe3e4;color:#A3141E}.waitC .qzWhy{margin-bottom:12px}
 #vAna #steps{padding:0}.waitC #waitAdd:not(:disabled){background:#fff;color:#4B2E97}#vAna .steps li{padding:6px 0}#vAna .card:has(#steps){padding:12px 18px}
-.waitC.pop{animation:cardPop .24s ease-in-out;transform-origin:50% 60%}.waitC.pop.first{animation-delay:.15s}
+.waitC.waitNudge{animation:cardPop .24s ease-in-out;transform-origin:50% 60%}.waitC.waitNudge.waitFirst{animation-delay:.15s}
 /* only movement: the card never fades, so it cannot flash */
 @keyframes cardPop{0%{transform:none}35%{transform:scale(1.012) rotate(-1deg)}70%{transform:rotate(.6deg)}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.waitC.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.waitC.waitNudge{animation:none}}
 /* the button sits under the checklist; its space is kept from the start so nothing jumps */
 .actions.anaGo{margin:10px 0 6px}#anaGo{display:flex;justify-content:center;align-items:center;gap:10px;background:#FFD206;color:#111}#anaGo svg{width:20px;height:20px}#anaGo{visibility:hidden}#anaGo.on{pointer-events:auto;visibility:visible;animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
 /* results */
@@ -1572,7 +1572,7 @@ function renderQuiz(C,first){popCard(C,first);const q=QUIZ[quizN%QUIZ.length];qu
 /* [expression, Spanish, definition, example] */
 const WAITPH=[["It slipped my mind","Se me olvidó","I forgot about it.","I meant to call you, but it slipped my mind."],["I can't be bothered","Me da pereza","I don't have the energy or interest to do it.","I can't be bothered to cook tonight."],["It's up to you","Tú decides","You can choose.","We can go out or stay in. It's up to you."],["It's not worth it","No vale la pena","The result isn't good enough for the time, money or effort.","Don't argue with him. It's not worth it."],["I'm looking forward to it","Tengo muchas ganas","I'm excited about something that's going to happen.","We're going to Rome in May. I'm really looking forward to it."],["I didn't mean to","Fue sin querer","I did it by accident.","Sorry, I didn't mean to wake you up."],["I'm running late","Voy con retraso","I'm going to arrive later than planned.","I'm running late. Start without me!"],["Let's play it by ear","Sobre la marcha","Let's decide as we go, without a fixed plan.","I don't know what time we'll finish. Let's play it by ear."],["I could do with a coffee","Me vendría bien un café","I'd really like a coffee. I need one.","I slept so badly. I could do with a coffee."],["I've had enough","Ya estoy harto/a","I'm fed up and I don't want any more of this.","I've had enough of this traffic."],["That makes sense","Tiene sentido","It's logical. I understand why.","You're tired because you work nights. That makes sense."],["It's on the tip of my tongue","Lo tengo en la punta de la lengua","I know the word, but I can't remember it right now.","What's her name? It's on the tip of my tongue."]];
 let waitN=store.get("asc.wait",0);
-function popCard(C,first){C.className="hero waitC";void C.offsetWidth;C.classList.add("pop");if(first)C.classList.add("first")}
+function popCard(C,first){C.className="hero waitC";void C.offsetWidth;C.classList.add("waitNudge");if(first)C.classList.add("waitFirst")}
 function renderWait(){const C=$("waitC"),n=waitN++;store.set("asc.wait",waitN);
   if(n%2===1){renderQuiz(C,true);return}
   popCard(C,true);
