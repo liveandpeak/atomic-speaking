@@ -829,6 +829,8 @@ body.locked .nav button{opacity:.4}
     <!-- TODAY -->
     <section id="vToday">
       <div class="week weekToday" id="weekToday" aria-label="Semana"></div>
+      <h2 class="tkH" id="tasksT" data-i="tasksT"></h2>
+      <div class="card chk chkC" id="tasks" aria-labelledby="tasksT"></div>
       <div class="hero">
         <div class="meta"><span data-i="todayChallenge"></span><span id="dateLbl"></span><span class="tkLeft" id="tkLeft" hidden></span></div>
         <h1 id="topicTitle"></h1>
@@ -1252,10 +1254,19 @@ function tkTimer(){const el=$("tkLeft");if(!el)return;
   if(el.dataset.v!==v){el.dataset.v=v;el.innerHTML=v}}
 setInterval(tkTimer,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tkTimer()});
 function renderTasks(){
-  const q=queue().length,cd=q===0;tkTimer();
+  const it=todayItem(),q=queue().length,sp=!!it,cd=q===0;tkTimer();
   const tc=$("tdCards");if(tc){const m=Math.max(1,Math.round(q*20/60));
     const th=`<div class="tcTop"><span class="tcIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="14" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg></span><span class="tkTx"><strong>${esc(t("tkCards"))}</strong><small>${esc(cd?(deck.length?t("tcDone"):t("tkCardsNone")):t("tkCardsS").replace("{n}",q).replace("{m}",m))}</small></span></div>${deck.length?`<button class="btn ${cd?"secondary":"tcGo"}" id="tcBtn">${esc(cd?t("tcAgain"):t("tcBtn"))}</button>`:""}`;
     if(tc.dataset.h!==th){tc.dataset.h=th;tc.innerHTML=th;const b=$("tcBtn");if(b)b.onclick=()=>{show("cards");if(cd)openRv();else startStudy()}}}
+  const box=$("tasks");if(!box)return;
+  const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const chev='<svg class="tkChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+  const row=(ok,name,sub,id)=>`<li class="${ok?"ok":""}"><button class="tkRow" id="${id}"><span class="tkRing">${ok?tick:""}</span><span class="tkTx"><strong>${esc(name)}</strong><small>${esc(sub)}</small></span>${chev}</button></li>`;
+  const h=`<ul>`+row(sp,t("tkSpeak"),sp?t("tkSpeakD").replace("{s}",it.s):t("tkSpeakS").replace("{m}",maxMin),"tkRecBtn")+
+    row(cd,t("tkCards"),cd?(deck.length?t("fcDone"):t("tkCardsNone")):t("tkCardsS").replace("{n}",q).replace("{m}",Math.max(1,Math.round(q*20/60))),"tkRevBtn")+`</ul>`;
+  if(box.dataset.h===h)return;box.dataset.h=h;box.innerHTML=h;
+  $("tkRecBtn").onclick=()=>tkJump(todayItem()?$("doneBox"):document.querySelector("#vToday .hero"));
+  $("tkRevBtn").onclick=()=>tkJump($("tdCards"));
 }
 function scrollUnder(el){if(!el)return;
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,hd=document.querySelector(".top"),top=el.getBoundingClientRect().top+scrollY-(hd?hd.getBoundingClientRect().height:0)-12,
