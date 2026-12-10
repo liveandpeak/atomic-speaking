@@ -80,7 +80,7 @@ section[hidden]{display:none}
 .recAsk{margin:10px 0 0;padding:0 30px 0 18px;font-size:.9375rem;font-weight:600}.recAsk li{margin:2px 0}
 .brHead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.brBack{flex:none;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:var(--card);color:var(--ink);display:grid;place-items:center;transition:transform .14s ease}.brBack svg{width:22px;height:22px}.brBack:active{transform:scale(.92)}.brHead h2{margin:0}
 #brForm .btn{min-height:48px;background:var(--violet);color:var(--onAcc)}.chalBr{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.chalBr .brHint:empty{min-height:0;margin:0}.chalBr .brNotes{margin-top:12px}.optTag{font:500 .875rem Montserrat,system-ui,sans-serif;color:var(--muted)}
-#recHead{display:none;text-align:left}.rec.idle #recHead{display:flex}.rec.idle #stopBtn,.rec.idle #cancelBtn,.rec.idle .levels,.rec:not(.idle) #recGo{display:none}.rec.idle .recBox .actions{grid-template-columns:minmax(0,1fr)}
+#recHead{display:none;text-align:left}.rec.idle #recHead{display:flex}.rec.idle #stopBtn,.rec.idle #cancelBtn,.rec.idle .levels,.rec:not(.idle) #recGo,.rec:not(.idle) #recBack{display:none}.rec.idle .recBox .actions{grid-template-columns:auto minmax(0,1fr)}#recBack{width:54px;height:54px;border-radius:16px;background:var(--bg)}
 .brHint{min-height:1.4em;margin:8px 0 0}.brHint.warn{color:var(--red);font-weight:700}
 .brNotes{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.brNotes:empty{display:none}.brNotes button{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;border-radius:999px;padding:0 14px;background:var(--tYel);color:var(--ink);font-weight:500;font-size:1rem;text-align:left;overflow-wrap:anywhere}.brNotes svg{width:14px;height:14px;flex:none;color:var(--muted)}
 .ring{position:relative;width:min(280px,78vw);aspect-ratio:1;margin:0 auto}
@@ -909,7 +909,7 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
 
     <!-- RECORD -->
     <section id="vRec" class="rec" hidden>
-      <div class="brHead" id="recHead"><button class="brBack" id="recBack" data-ia="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 data-i="chalT"></h2></div>
+      <div class="brHead" id="recHead"><h2 data-i="chalT"></h2></div>
       <div class="hero recCard" id="recCard"></div>
       <div class="card recBox">
       <div class="recKeys" id="recKeys" hidden></div>
@@ -924,6 +924,7 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
       <div class="levels" id="levels" aria-hidden="true"></div>
       <p class="status" id="recStatus" aria-live="polite"></p>
       <div class="actions">
+        <button class="brBack" id="recBack" data-ia="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
         <button class="btn primary" id="recGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="recShort"></span></button>
         <button class="btn primary" id="stopBtn" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span data-i="finish"></span></button>
         <button class="btn ghost" id="cancelBtn" data-i="cancel"></button>
