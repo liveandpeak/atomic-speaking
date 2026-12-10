@@ -820,13 +820,13 @@ body.locked .nav button{opacity:.4}
 /* The challenge, one screen without scrolling: no header or menu, and the sizes follow the height of the phone */
 body.chalOn .top,body.chalOn .nav{display:none}
 body.chalOn .app{padding-bottom:0;min-height:0}
-body.chalOn main{padding:calc(10px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom))}body.chalOn.kbOn main{padding-bottom:8px}
-#vChal:not([hidden]),#vRec:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom))}body.chalOn.kbOn main{padding-top:24px;padding-bottom:8px}
+#vChal:not([hidden]),#vRec:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 #vChal .brHead,#recHead{margin-bottom:10px;gap:10px}#vChal .brHead h2,#recHead h2{flex:1;font-size:1.25rem;white-space:nowrap}@media (max-width:389px){#vChal .brHead h2{font-size:1.0625rem}}
 #vChal .rules{margin:0;display:flex;gap:6px;flex-wrap:nowrap}#vChal .rules .chip{padding:4px 8px;font-size:.75rem;white-space:nowrap}
-#vChal .chalBox{flex:1;display:flex;flex-direction:column}
+
 #vChal .chalBox .hero.recCard{padding:16px 18px 18px}#vChal .chalBox .hero.recCard h1,#vRec .hero.recCard h1{font-size:clamp(1.375rem,3.6vh,2rem)}
-#vChal .chalIn{padding:14px 18px 16px;flex:1}#vChal .qs{margin:4px 0 0}#vChal .qs li{margin:0;padding-top:0;padding-bottom:0;line-height:1.6}
+#vChal .chalIn{padding:14px 18px 20px}#vChal .qs{margin:4px 0 0}#vChal .qs li{margin:0;padding-top:0;padding-bottom:0;line-height:1.6}
 .chalBr{margin-top:14px;padding-top:14px}.chalBr .dictForm{margin-top:8px}.chalBr .brHint{margin:6px 0 0}.chalBr .brNotes,.recKeys ul{gap:6px}.chalBr .brNotes{margin-top:8px}
 .chalBr .brNotes button{min-height:36px;padding:0 10px;font-size:.875rem;gap:5px}.chalBr .brNotes button svg{width:12px;height:12px}.chalBr:has(#brForm[hidden])>.note:not(.brHint){display:none}.recKeys li{padding:4px 12px;font-size:.9375rem}
 #vChal #todayActs{margin-top:12px}
@@ -834,8 +834,8 @@ body.chalOn main{padding:calc(10px + env(safe-area-inset-top)) 18px calc(44px + 
 #vRec .recBox{flex:1;margin:0;display:flex;flex-direction:column;align-items:stretch}#vRec .recKeys{margin:0 0 8px}
 #vRec .ring,#vRec .recKeys:not([hidden])~.ring{width:min(200px,24vh);margin:auto}#vRec .recKeys:not([hidden])~.ring{width:min(170px,20vh)}
 #vRec .ring .t b,#vRec .recKeys:not([hidden])~.ring .t b{font-size:clamp(1.75rem,5vh,2.75rem)}#vRec .levels{height:30px;margin:6px 0 0}#vRec .status{margin:6px 0 0}#vRec .actions{margin-top:10px}
-body.kbOn #vChal:not([hidden]){min-height:calc(100dvh - 32px)}
-@media (max-height:680px){body.chalOn main{padding-bottom:20px}#vChal:not([hidden]),#vRec:not([hidden]){min-height:calc(100dvh - 30px)}}
+body.kbOn #vChal:not([hidden]){min-height:0}
+@media (max-height:680px){body.chalOn main{padding-top:14px;padding-bottom:20px}#vChal:not([hidden]),#vRec:not([hidden]){min-height:calc(100dvh - 34px)}}
 /* typing a key word on a phone: the keyboard takes half the screen, so only what helps stays */
 body.kbOn #vChal .brHead,body.kbOn #vChal .serif,body.kbOn #vChal .chalIn>h2,body.kbOn .chalBr>.note:not(.brHint){display:none}
 body.kbOn #vChal .chalBox .hero.recCard{padding:10px 16px}body.kbOn #vChal .chalBox .hero.recCard h1{font-size:1.125rem;margin:0}body.kbOn #vChal .chalIn{padding:8px 16px 10px}body.kbOn .chalBr{margin-top:8px;padding-top:8px}body.kbOn #vChal .qs li{font-size:.9375rem;line-height:1.45}
