@@ -328,8 +328,8 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .ovRows button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:12px 8px;margin:0 -8px;width:calc(100% + 16px);border-top:1px solid var(--line);border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s}
 .ovRows button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}.ovRows button[aria-pressed=true]{background:color-mix(in srgb,var(--sc) 14%,var(--card));border-radius:14px;border-top-color:transparent}.ovRows button[aria-pressed=true]+button{border-top-color:transparent}
 .ovRows button{transition:background-color .2s,opacity .2s}.ovRows:has([aria-pressed=true]) button:not([aria-pressed=true]){opacity:.45}.ovRows button[aria-pressed=true] strong{color:color-mix(in srgb,var(--sc) 70%,var(--ink))}
-.swStage{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}.swStage *{animation:none!important;transition:none!important}
-.swUnder,.swTop{position:absolute;inset:0;background:var(--bg);will-change:transform}.swDim{position:absolute;inset:0;background:rgba(0,0,0,.12);will-change:opacity}
+.swStage{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}.swStage *{animation:none!important;transition:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.swStage.prep{opacity:.001}.swStage .top,.swStage .nav,body.swiping .top,body.swiping .nav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.swUnder,.swTop{position:absolute;inset:0;background:var(--bg);will-change:transform;overflow:hidden;contain:layout style paint}.swDim{position:absolute;inset:0;background:rgba(0,0,0,.12);will-change:opacity}
 .swTop{box-shadow:-10px 0 30px rgba(0,0,0,.12)}body.swiping .nav{z-index:6}
 .wrCard textarea{min-height:96px}.wrFb{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-weight:600;line-height:1.45}.wrFb p{margin:0}.wrIss{list-style:none;margin:8px 0 0;padding:0;color:var(--ink);font-weight:500}.wrIss li{padding:6px 0;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}.wrIss s{color:var(--red)}.wrIss b{color:var(--green)}.wrIss small{display:block;color:var(--muted);font-size:0.875rem}.wrBetter{margin:8px 0 0!important;color:var(--ink);font-weight:500}.wrBetter span{display:block;font-size:0.8125rem;font-weight:700;color:var(--muted)}.wrFb.g{background:var(--tGreen);color:var(--green)}.wrFb.o{background:var(--tOr);color:var(--orange)}.wrFb.b{background:var(--tRed);color:var(--red)}
 .wrList{list-style:none;margin:8px 0 0;padding:0}.wrList li{padding:10px 0;border-top:1px solid var(--line);line-height:1.45}.wrList li:first-child{border-top:0}
@@ -2892,20 +2892,31 @@ document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{newPerDay=
       h.style.cssText=`display:flex;position:absolute;top:0;left:${A.left}px;width:${A.width}px`;n.style.cssText="display:flex;position:absolute";un.append(h,n)}
     const dim=document.createElement("div");dim.className="swDim";dim.style.zIndex=9;un.appendChild(dim);
     const tp=document.createElement("div");tp.className="swTop";const c2=strip(s.V.cloneNode(true)),typed=[...s.V.querySelectorAll("input,textarea")];c2.querySelectorAll("input,textarea").forEach((e,i)=>{e.value=typed[i].value;e.removeAttribute("name")});c2.style.cssText=`position:absolute;left:${r.left}px;width:${r.width}px;top:${r.top}px`;tp.appendChild(c2);
-    st.append(un,tp);document.body.appendChild(st);document.body.classList.add("swiping");s.V.style.visibility="hidden";
+    st.append(un,tp);st.classList.add("prep");document.body.appendChild(st);
     s.st=st;s.un=un;s.dim=dim;s.tp=tp};
   const paint=(s,x)=>{const w=innerWidth,p=Math.min(1,Math.max(0,x/w));s.tp.style.transform=`translate3d(${x}px,0,0)`;
     s.un.style.transform=calm?"":`translate3d(${-0.3*w*(1-p)}px,0,0)`;s.dim.style.opacity=String(1-p);if(s.bar)s.bar.style.transform=`translate3d(${x}px,0,0)`};
-  const teardown=s=>{s.st.remove();document.body.classList.remove("swiping");s.V.style.visibility="";if(s.bar)s.bar.style.transform=""};
-  /* critically damped spring (damping 1, response .35 s) from the current position, starting at the finger's velocity */
-  const spring=(s,from,to,v0,done)=>{const w=2*Math.PI/0.35,A=from-to,B=v0+w*A,t0=performance.now();
-    const f=now=>{const t=(now-t0)/1000,e=Math.exp(-w*t),x=to+(A+B*t)*e,v=(B-w*(A+B*t))*e;paint(s,x);if(Math.abs(x-to)<0.5&&Math.abs(v)<10){paint(s,to);done();return}requestAnimationFrame(f)};requestAnimationFrame(f)};
-  addEventListener("touchstart",e=>{g=null;if(busy||e.touches.length!==1)return;const p=e.touches[0];if(p.clientX>EDGE||e.target.closest("#flash"))return;const tg=target();if(!tg)return;
-    g={...tg,x0:p.clientX,y0:p.clientY,dx:0,on:false,off:false,pts:[[performance.now(),p.clientX]]}},{passive:true});
+  /* the copies are made when the finger touches the edge, out of sight, so the first movement is already smooth */
+  const reveal=s=>{s.st.classList.remove("prep");document.body.classList.add("swiping")};
+  const teardown=s=>{cancelAnimationFrame(s.raf);s.st.remove();document.body.classList.remove("swiping");if(s.bar){(s.an||[]).forEach(a=>a.cancel());s.bar.style.transform=""}};
+  const drop=()=>{if(g&&g.st)teardown(g);g=null};
+  /* at most one update per frame, however fast the finger moves */
+  const follow=s=>{if(!s.raf)s.raf=requestAnimationFrame(()=>{s.raf=0;paint(s,s.dx)})};
+  /* critically damped spring (damping 1, response .35 s) from the current position, starting at the finger's velocity.
+     Worked out in advance and handed to the graphics chip, so it stays smooth even if the app is busy */
+  const spring=(s,from,to,v0,done)=>{const w=2*Math.PI/0.35,A=from-to,B=v0+w*A,W=innerWidth,xs=[];
+    for(let t=0;t<1.2;t+=1/120){const e=Math.exp(-w*t),x=to+(A+B*t)*e,v=(B-w*(A+B*t))*e;xs.push(Math.max(0,x));if(t>0.05&&Math.abs(x-to)<0.5&&Math.abs(v)<20)break}
+    xs.push(to);const P=x=>Math.min(1,x/W),o={duration:(xs.length-1)*1000/120,easing:"linear",fill:"both"};
+    if(!s.tp.animate){paint(s,to);done();return}
+    const mv=f=>xs.map(x=>({transform:`translate3d(${f(x)}px,0,0)`})),main=s.tp.animate(mv(x=>x),o);
+    s.an=[main,s.dim.animate(xs.map(x=>({opacity:1-P(x)})),o)];if(!calm)s.an.push(s.un.animate(mv(x=>-0.3*W*(1-P(x))),o));if(s.bar)s.an.push(s.bar.animate(mv(x=>x),o));
+    let over=false;const fin=()=>{if(!over){over=true;done()}};main.onfinish=fin;setTimeout(fin,o.duration+150)};
+  addEventListener("touchstart",e=>{drop();if(busy||e.touches.length!==1)return;const p=e.touches[0];if(p.clientX>EDGE||e.target.closest("#flash"))return;const tg=target();if(!tg)return;
+    g={...tg,x0:p.clientX,y0:p.clientY,dx:0,on:false,off:false,pts:[[performance.now(),p.clientX]]};build(g);paint(g,0)},{passive:true});
   addEventListener("touchmove",e=>{if(!g||g.off)return;const p=e.touches[0],dx=p.clientX-g.x0,dy=p.clientY-g.y0;
-    if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){g.off=true;return}if(dx<10)return;g.on=true;g.x0=p.clientX-0.001;build(g)}
-    e.preventDefault();g.dx=Math.max(0,p.clientX-g.x0);g.pts.push([performance.now(),p.clientX]);if(g.pts.length>6)g.pts.shift();paint(g,g.dx)},{passive:false});
-  const end=()=>{if(!g)return;const s=g;g=null;if(!s.on)return;busy=true;
+    if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){drop();return}if(dx<10)return;g.on=true;g.x0=p.clientX-0.001;reveal(g)}
+    e.preventDefault();g.dx=Math.max(0,p.clientX-g.x0);g.pts.push([performance.now(),p.clientX]);if(g.pts.length>6)g.pts.shift();follow(g)},{passive:false});
+  const end=()=>{if(!g)return;const s=g;g=null;if(!s.on){teardown(s);return}busy=true;cancelAnimationFrame(s.raf);paint(s,s.dx);
     const a=s.pts[0],b=s.pts[s.pts.length-1],v=b[0]>a[0]?(b[1]-a[1])/((b[0]-a[0])/1000):0,w=innerWidth;
     const projected=s.dx+(v/1000)*0.998/(1-0.998);const go=projected>w/2;
     spring(s,s.dx,go?w:0,v,()=>{teardown(s);busy=false;if(go){noSlide=true;try{s.b.click()}finally{noSlide=false}
