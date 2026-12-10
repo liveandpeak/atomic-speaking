@@ -820,7 +820,7 @@ body.locked .nav button{opacity:.4}
 /* The challenge, one screen without scrolling: no header or menu, and the sizes follow the height of the phone */
 body.chalOn .top,body.chalOn .nav{display:none}
 body.chalOn .app{padding-bottom:0;min-height:0}
-body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom))}body.chalOn.kbOn main{padding-top:24px;padding-bottom:8px}
+body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom))}
 #vChal:not([hidden]),#vRec:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 78px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 #vChal .brHead,#recHead{margin-bottom:10px;gap:10px}#vChal .brHead h2,#recHead h2{flex:1;font-size:1.25rem;white-space:nowrap}@media (max-width:389px){#vChal .brHead h2{font-size:1.0625rem}}
 #vChal .rules{margin:0;display:flex;gap:6px;flex-wrap:nowrap}#vChal .rules .chip{padding:4px 8px;font-size:.75rem;white-space:nowrap}
@@ -834,11 +834,7 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
 #vRec .recBox{flex:1;margin:0;display:flex;flex-direction:column;align-items:stretch}#vRec .recKeys{margin:0 0 8px}
 #vRec .ring,#vRec .recKeys:not([hidden])~.ring{width:min(200px,24vh);margin:auto}#vRec .recKeys:not([hidden])~.ring{width:min(170px,20vh)}
 #vRec .ring .t b,#vRec .recKeys:not([hidden])~.ring .t b{font-size:clamp(1.75rem,5vh,2.75rem)}#vRec .levels{height:30px;margin:6px 0 0}#vRec .status{margin:6px 0 0}#vRec .actions{margin-top:10px}
-body.kbOn #vChal:not([hidden]){min-height:0}
 @media (max-height:680px){body.chalOn main{padding-top:14px;padding-bottom:20px}#vChal:not([hidden]),#vRec:not([hidden]){min-height:calc(100dvh - 34px)}}
-/* typing a key word on a phone: the keyboard takes half the screen, so only what helps stays */
-body.kbOn #vChal .brHead,body.kbOn #vChal .serif,body.kbOn #vChal .chalIn>h2,body.kbOn .chalBr>.note:not(.brHint){display:none}
-body.kbOn #vChal .chalBox .hero.recCard{padding:10px 16px}body.kbOn #vChal .chalBox .hero.recCard h1{font-size:1.125rem;margin:0}body.kbOn #vChal .chalIn{padding:8px 16px 10px}body.kbOn .chalBr{margin-top:8px;padding-top:8px}body.kbOn #vChal .qs li{font-size:.9375rem;line-height:1.45}
 @media (max-height:720px){.chalBr .brNotes button{min-height:34px;font-size:.8125rem}#vChal .brHead{margin-bottom:8px}#vChal .qs li{font-size:.9375rem;line-height:1.5}.chalBr{margin-top:10px;padding-top:10px}.chalBr>.note:not(.brHint){font-size:.8125rem;line-height:1.35}.brBack{width:40px;height:40px}#vRec .recAsk{font-size:.875rem;margin-top:4px}#vRec .recBox{padding:12px}#vRec .recKeys li{font-size:.875rem;padding:2px 10px}}
 </style>
 </head>
@@ -1418,7 +1414,7 @@ $("stopBtn").onclick=()=>rec&&rec.state==="recording"&&rec.stop();
 /* brainstorm: a few key words per question, kept for today only. Short notes on purpose, so nobody writes out a script to read */
 const BR_WORDS=3,BR_MAX=6;
 function brainNotes(){if(brain.d!==todayKey||!brain.m)brain={d:todayKey,m:{}};return brain.m[topicIdx]||[]}
-function saveNotes(a){brainNotes();brain.m[topicIdx]=a;store.set("asc.brain",brain);applyLang()}
+function saveNotes(a){brainNotes();brain.m[topicIdx]=a;store.set("asc.brain",brain);if(view==="chal")renderBrain();else applyLang()}
 function topicCard(id,help){const c=$(id),n=brainNotes();c.className="hero recCard cat-"+topic[0];
   c.innerHTML=`<h1>${esc(topic[1])}</h1><div class="serif">${esc(t("cats")[topic[0]])}</div>`+(!help?"":`<ul class="recAsk">${topic[2].map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`);
   if(help){const k=$("recKeys");k.hidden=!n.length;k.innerHTML=n.length?`<ul aria-label="${esc(t("brT"))}">${n.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}}
@@ -1432,8 +1428,6 @@ function addNote(){const i=$("brIn"),w=brWords(i.value),n=brainNotes();if(!w.len
   const x=w.slice(0,BR_WORDS).join(" ");i.value="";if(!n.some(y=>y.toLowerCase()===x.toLowerCase()))saveNotes([...n,x]);return true}
 $("brForm").onsubmit=e=>{e.preventDefault();if(!addNote())return;const i=$("brIn");if($("brForm").hidden)i.blur();else i.focus()};
 $("brNotes").onclick=e=>{const b=e.target.closest("button");if(b)saveNotes(brainNotes().filter((_,i)=>i!==+b.dataset.i))};
-$("brIn").addEventListener("focus",()=>{if(!matchMedia("(pointer:coarse)").matches)return;clearTimeout($("brIn")._t);document.body.classList.add("kbOn");setTimeout(()=>window.scrollTo(0,0),300)});
-$("brIn").addEventListener("blur",()=>{clearTimeout($("brIn")._t);$("brIn")._t=setTimeout(()=>document.body.classList.remove("kbOn"),250)});
 $("chalGo").onclick=()=>{const V=$("vToday");snaps.vChal=[{node:V.cloneNode(true),y:scrollY,top:V.getBoundingClientRect().top+scrollY}];$("brIn").value="";show("chal")};
 $("chalBack").onclick=()=>{const y=(snaps.vChal||[]).at(-1);show("today");if(y)scrollTo(0,y.y)};
 $("cancelBtn").onclick=()=>{if(rec&&rec.state==="recording"){rec._cancel=true;rec.stop()}show(takeDur!=null?"take":"ready")};
@@ -2839,7 +2833,16 @@ $("spinBtn").onclick=()=>{
   spinSt.n++;spinSt.seen.push(topicIdx);spinSt.pos=spinSt.seen.length-1;store.set("asc.spin",spinSt);
   swapTopic();
 };
-function swapTopic(){const h=$("topicTitle");h.classList.remove("swap");void h.offsetWidth;h.classList.add("swap");$("todayErr").innerHTML="";applyLang()}
+let heroAnims=[];
+/* a longer or shorter question changes the height of the card: it grows or shrinks smoothly, and what's below moves with it */
+function swapTopic(){const h=$("topicTitle"),H=document.querySelector("#vToday .hero"),below=[$("topicCat"),H.querySelector(".topicNav"),$("chalGo")];
+  const h0=H.getBoundingClientRect().height,y0=below.map(e=>e.getBoundingClientRect().top-H.getBoundingClientRect().top);
+  heroAnims.forEach(a=>a.cancel());heroAnims=[];
+  h.classList.remove("swap");void h.offsetWidth;h.classList.add("swap");$("todayErr").innerHTML="";applyLang();
+  const R=H.getBoundingClientRect();if(calm||!H.animate||!h0||Math.abs(R.height-h0)<1)return;
+  const o={duration:420,easing:"cubic-bezier(.25,.8,.25,1)"};
+  heroAnims=below.map((e,i)=>e.animate([{transform:`translateY(${y0[i]-(e.getBoundingClientRect().top-R.top)}px)`},{transform:"none"}],o));
+  heroAnims.push(H.animate([{height:h0+"px"},{height:R.height+"px"}],o))}
 function goTopic(d){const p=spinSt.pos+d;if(p<0||p>=spinSt.seen.length)return;spinSt.pos=p;topicIdx=spinSt.seen[p];topic=TOPICS[topicIdx];store.set("asc.spin",spinSt);swapTopic()}
 $("prevBtn").onclick=()=>goTopic(-1);
 $("lgEs").onclick=()=>{lang="es";store.set("asc.lang",lang);applyLang()};
