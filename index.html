@@ -832,6 +832,10 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
 .chalBr{margin-top:14px;padding-top:14px}.chalBr .dictForm{margin-top:8px}.chalBr .brHint{margin:6px 0 0}.chalBr .brNotes,.recKeys ul{gap:6px}.chalBr .brNotes{margin-top:8px}
 .chalBr .brNotes button{min-height:36px;padding:0 10px;font-size:.875rem;gap:5px}.chalBr .brNotes button svg{width:12px;height:12px}.chalBr:has(#brForm[hidden])>.note:not(.brHint){display:none}.recKeys li{padding:4px 12px;font-size:.9375rem}
 #vChal #todayActs{margin-top:12px}
+/* the box is drawn by .brBox. The input inside is taller than it looks (--up, above the text, out of sight and not
+   tappable): iPhone centres the input above the keyboard, so its height decides how far the page scrolls (fitKb) */
+#brForm .brBox{position:relative;flex:1;min-height:48px;border:1.5px solid var(--lineCtl);border-radius:12px;background:var(--card)}#brForm .brBox:focus-within{outline:3px solid var(--blue);outline-offset:1px;border-color:transparent}
+#brIn#brIn{position:absolute;left:0;right:0;bottom:0;width:100%;min-height:0;height:calc(100% + var(--up,0px));margin:0;padding:var(--up,0px) 12px 0;border:0;border-radius:0;outline:0;background:none;-webkit-appearance:none;appearance:none;clip-path:inset(var(--up,0px) 0 0 0)}
 #vChal .topicNav{margin-top:16px}.chalIn{position:relative}
 .chalBox.run{background:none}.chalBox.run .chalPg{background:var(--card);border-radius:22px 22px 0 0;overflow:hidden}.chalBox.run .chalIn{background:var(--card);z-index:3}.chalBox.run,.chalBox.run .chalPg,.chalBox.run .chalIn{will-change:transform}
 #vRec .recCard{margin:0 0 10px;padding:16px 18px}#vRec .recAsk{margin-top:8px}
@@ -889,7 +893,7 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
         <div class="chalBr">
         <h2 class="sm"><span data-i="brain"></span> <span class="optTag" data-i="optional"></span></h2>
         <p class="note" data-i="brD" style="margin:4px 0 0"></p>
-        <form class="dictForm" id="brForm"><input id="brIn" maxlength="40" autocomplete="off" enterkeyhint="done" data-ph="brPh"><button class="btn primary" type="submit" data-i="add"></button></form>
+        <form class="dictForm" id="brForm"><span class="brBox"><input id="brIn" maxlength="40" autocomplete="off" enterkeyhint="done" data-ph="brPh"></span><button class="btn primary" type="submit" data-i="add"></button></form>
         <p class="note brHint" id="brHint" role="status"></p>
         <ul class="brNotes" id="brNotes"></ul>
         </div>
@@ -1437,7 +1441,15 @@ function topicCard(id,help){const c=$(id),n=brainNotes();c.className="hero recCa
 function brHint(k){const h=$("brHint");h.textContent=k?t(k).replace("{n}",k==="brW"?BR_WORDS:BR_MAX):"";h.classList.toggle("warn",k==="brW")}
 function renderBrain(){topicCard("chalCard");const n=brainNotes(),full=n.length>=BR_MAX;
   $("brNotes").innerHTML=n.map((x,i)=>`<li><button data-i="${i}" aria-label="${esc(t("brDel")+": "+x)}">${esc(x)}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join("");
-  $("brForm").hidden=full;brHint(full?"brFull":"")}
+  $("brForm").hidden=full;brHint(full?"brFull":"");requestAnimationFrame(()=>{if(document.activeElement!==$("brIn"))fitKb()})}
+/* With the keyboard open, "Ready" should end up just above it. iPhone puts the middle of the input in the middle of
+   the space above the keyboard; making the input taller upwards makes the page scroll less. Nothing scrolls by itself here */
+function fitKb(){if(view!=="chal"||!matchMedia("(pointer:coarse)").matches)return;
+  const i=$("brIn"),space=innerHeight*store.get("asc.kb",.52),m=i.parentNode.getBoundingClientRect(),d=$("startBtn").getBoundingClientRect().bottom+12-(m.top+m.height/2);
+  i.style.setProperty("--up",Math.round(Math.max(0,Math.min(space-110,space-2*d)))+"px")}
+$("brForm").addEventListener("touchstart",()=>{if(document.activeElement!==$("brIn"))fitKb()},{passive:true});
+/* the size of this phone's keyboard, for the next time */
+if(window.visualViewport)visualViewport.addEventListener("resize",()=>{const k=visualViewport.height/innerHeight;if(view==="chal"&&document.activeElement===$("brIn")&&k>.3&&k<.8)store.set("asc.kb",k)});
 const brWords=v=>v.trim().split(/\s+/).filter(Boolean);
 $("brIn").oninput=()=>{const i=$("brIn"),w=brWords(i.value);if(w.length>BR_WORDS){i.value=w.slice(0,BR_WORDS).join(" ");brHint("brW")}else if(!(w.length===BR_WORDS&&$("brHint").textContent))brHint("")};
 function addNote(){const i=$("brIn"),w=brWords(i.value),n=brainNotes();if(!w.length||n.length>=BR_MAX)return false;
