@@ -243,6 +243,11 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .spent #todayActs{display:none}
 #todayActs{margin-top:18px}
 .tdCards{margin-top:14px}
+.chalGo{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:14px;background:#FFD206;color:#111}.chalGo svg{width:20px;height:20px}
+.spent .chalGo,.spent #vToday .topicNav{display:none}body:not(.spent) #vToday .hero:before{display:none}
+.hero .meta{align-items:center;min-height:28px}.hero .tkLeft{background:#fff;color:#111}.hero .tkLeft.last{background:#fff;color:#BC1823}.hero .tkLeft svg{color:#E04E00}
+.chalBox{border-radius:22px;overflow:hidden;background:var(--card)}.chalBox .hero.recCard{border-radius:0;margin:0;padding:22px 20px 24px}.chalBox .hero.recCard h1{font-size:2.125rem}.chalIn{padding:20px}
+.chalIn .actions{grid-template-columns:auto minmax(0,1fr)}.chalIn .actions .btn{padding:0 10px;font-size:0.9375rem;gap:7px}
 .tcTop{display:flex;align-items:center;gap:14px}
 .tcIco{flex:none;width:52px;height:52px;border-radius:16px;background:var(--tBlue);color:var(--blue);display:grid;place-items:center}
 .tcIco svg{width:26px;height:26px}
@@ -821,32 +826,40 @@ body.locked .nav button{opacity:.4}
     <!-- TODAY -->
     <section id="vToday">
       <div class="week weekToday" id="weekToday" aria-label="Semana"></div>
-      <h2 class="tkH" id="tasksT" data-i="tasksT"></h2>
-      <div class="card chk chkC" id="tasks" aria-labelledby="tasksT"></div>
       <div class="hero">
-        <div class="meta"><span data-i="todayChallenge"></span><span id="dateLbl"></span></div>
+        <div class="meta"><span data-i="todayChallenge"></span><span id="dateLbl"></span><span class="tkLeft" id="tkLeft" hidden></span></div>
         <h1 id="topicTitle"></h1>
         <div class="serif" id="topicCat"></div>
         <div class="topicNav">
         <button class="navBtn" id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
         <button class="spinBtn" id="spinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg><span id="spinTxt"></span></button>
         </div>
+        <button class="btn chalGo" id="chalGo"><span data-i="chalGo"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
-      <div class="card">
+      <div id="doneBox"></div>
+      <div class="card tdCards" id="tdCards"></div>
+      <div id="todayErr"></div>
+      <p class="note" data-i="demoNote"></p>
+    </section>
+
+    <!-- DAILY CHALLENGE: the question, the ideas, then brainstorm or record -->
+    <section id="vChal" hidden>
+      <div class="brHead"><button class="brBack" id="chalBack" data-ia="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 data-i="chalT"></h2></div>
+      <div class="chalBox">
+        <div class="hero recCard" id="chalCard"></div>
+        <div class="chalIn">
         <h2 class="sm" data-i="ideas"></h2>
         <ul class="qs" id="topicQs"></ul>
         <div class="rules">
           <span class="chip c-r" id="ruleMax"></span><span class="chip c-y" data-i="ruleOne"></span>
         </div>
         <div class="actions" id="todayActs">
-          <button class="btn primary" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="record"></span></button>
           <button class="btn vio" id="brainBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.6c.6.5.8 1 .8 1.7h6c0-.7.2-1.2.8-1.7A6 6 0 0 0 12 3Z"/></svg><span id="brainTxt"></span></button>
+          <button class="btn primary" id="startBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span data-i="recShort"></span></button>
+        </div>
+        </div>
       </div>
-      </div>
-      <div id="doneBox"></div>
-      <div class="card tdCards" id="tdCards"></div>
-      <div id="todayErr"></div>
-      <p class="note" data-i="demoNote"></p>
+      <div id="chalErr"></div>
     </section>
 
     <!-- BRAINSTORM: key words only, never the whole answer -->
@@ -985,7 +998,7 @@ body.locked .nav button{opacity:.4}
 {
 /* ---------- copy ---------- */
 const T={
-es:{missed:"Día perdido",setDark:"Modo oscuro",setDarkD:"Auto sigue el ajuste de tu móvil.",thAuto:"Auto",thOn:"Sí",thOff:"No",todayChallenge:"Reto del día",tasksT:"Tareas de hoy",tasksAll:"¡Todo hecho por hoy!",tasksN:"{d} de {n} hechas",tkSpeak:"Reto de speaking",tkLeft:"Quedan {t}",tkSpeakS:"{m} min · aquí abajo",tkSpeakD:"Hecho · nota {s}",tkCards:"Repasa tus tarjetas",tkCardsS:"{n} tarjetas · unos {m} min",tkCardsNone:"No tienes tarjetas para repasar",tkRec:"Grabar",tcBtn:"Repasar tarjetas",aboutT:"Cómo funciona",aboutD:"Por qué funcionan el reto diario y las tarjetas, y la ciencia que hay detrás.",aboutBtn:"Sobre esta app",tcDone:"Has repasado todo por hoy",tcAgain:"Repasar otra vez",tkDone:"Hecho",ideas:"Ideas para tu respuesta",ruleMax:"Máx. {m} min",setMax:"Duración máxima",setMaxD:"Cuánto puede durar cada respuesta del reto de speaking.",minU:"{m} min",ruleOne:"3 intentos",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Tu puntuación",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Ya has hecho el reto de hoy. Vuelve mañana con un tema nuevo.",takeT:"¿La analizamos?",takeN:"Grabación {n} de 3",takeNote:"Escúchala primero. Solo analizamos una grabación al día, así que elige una que te guste.",takeGo:"Analizar esta",takeAgain:"Grabar otra vez ({n} restantes)",againN:"Otro intento ({n} restantes)",
+es:{missed:"Día perdido",setDark:"Modo oscuro",setDarkD:"Auto sigue el ajuste de tu móvil.",thAuto:"Auto",thOn:"Sí",thOff:"No",todayChallenge:"Reto del día",chalGo:"Empezar el reto diario",chalT:"Reto diario",recShort:"Grabar",tasksT:"Tareas de hoy",tasksAll:"¡Todo hecho por hoy!",tasksN:"{d} de {n} hechas",tkSpeak:"Reto de speaking",tkLeft:"Quedan {t}",tkSpeakS:"{m} min · aquí abajo",tkSpeakD:"Hecho · nota {s}",tkCards:"Repasa tus tarjetas",tkCardsS:"{n} tarjetas · unos {m} min",tkCardsNone:"No tienes tarjetas para repasar",tkRec:"Grabar",tcBtn:"Repasar tarjetas",aboutT:"Cómo funciona",aboutD:"Por qué funcionan el reto diario y las tarjetas, y la ciencia que hay detrás.",aboutBtn:"Sobre esta app",tcDone:"Has repasado todo por hoy",tcAgain:"Repasar otra vez",tkDone:"Hecho",ideas:"Ideas para tu respuesta",ruleMax:"Máx. {m} min",setMax:"Duración máxima",setMaxD:"Cuánto puede durar cada respuesta del reto de speaking.",minU:"{m} min",ruleOne:"3 intentos",spin:"Otro tema · {n} restantes",spin1:"Otro tema · 1 restante",spin0:"Sin cambios de tema hoy",prevT:"Tema anterior",attempt:"Intento {n} de 3",bestToday:"Tu puntuación",leftN:"Te quedan {n} intentos.",left1:"Te queda 1 intento.",bestCounts:"Cuenta tu mejor score.",noLeft:"Ya has hecho el reto de hoy. Vuelve mañana con un tema nuevo.",takeT:"¿La analizamos?",takeN:"Grabación {n} de 3",takeNote:"Escúchala primero. Solo analizamos una grabación al día, así que elige una que te guste.",takeGo:"Analizar esta",takeAgain:"Grabar otra vez ({n} restantes)",againN:"Otro intento ({n} restantes)",
 brain:"Lluvia de ideas",brainN:"Lluvia de ideas · {n}",brT:"Tus palabras clave",brD:"Apunta solo palabras clave, no lo que vas a decir. Las verás mientras grabas.",brPh:"Por ejemplo: París",brW:"Máximo {n} palabras por nota. Solo la idea, no la frase.",brFull:"Con {n} notas basta. Ahora, ¡a hablar!",brDel:"Borrar nota",record:"Grabar mi respuesta",fromVideo:"Audio extraído de tu vídeo",demoNote:"Prototipo: la grabación es real, el análisis es un ejemplo simulado.",
 speakNow:"Habla ahora",of3:"te queda",finish:"Terminar y analizar",cancel:"Cancelar",keepGoing:"Habla al menos 30 segundos",canFinish:"Ya puedes terminar cuando quieras",lastSec:"Últimos segundos",
 analysing:"Analizando tu audio",s1:"Transcribiendo lo que dijiste",s2:"Buscando errores y palabras clave",s3:"Midiendo fluidez y muletillas",s4:"Preparando tu foco para mañana",
@@ -1019,7 +1032,7 @@ tooShort:"Tu audio dura {d}. Necesitas al menos 0:30. ¡Vuelve a intentarlo!",to
 progT:"Tu progreso",streak:"Racha",best:"Mejor score",avg:"Media",thisWeek:"Esta semana",calN:"{n} retos este mes",calOne:"1 reto este mes",calPrev:"Mes anterior",calNext:"Mes siguiente",last:"Últimos retos",seeHist:"Ver historial ({n})",backS:"Volver",sayIt:"Dilo",sayT:"Dilo en voz alta",sayLead:"Di esta frase",sayTap:"Toca el micro y dilo",sayListening:"Escuchando... toca para parar",sayCheck:"Revisando tu pronunciación...",sayDemo:"Demo: aquí no hay micrófono, así que es una nota de ejemplo.",sayNote:"Nota de ejemplo: en la app real se puntúa sonido a sonido.",sayQuiet:"No te he oído. Prueba otra vez un poco más cerca.",sayGreat:"¡Genial, suena natural!",sayAlmost:"Casi, repite la palabra marcada",sayAgainV:"Vamos a repetirlo",sayWatch:"Ojo con",sayYou:"Tu intento",sayRetry:"Otra vez",sayGotIt:"Entendido",sayMicL:"Grabar",sayStopL:"Parar",sayBest:"Mejor: {b} · {n} intentos",sayBest1:"Mejor: {b} · 1 intento",sayPract:"Practicado: mejor {b}",sayFirst:"Dilo en voz alta para pasar a la siguiente",pracT:"Práctica de pronunciación",pracAna:"Tu análisis",pracSounds:"Sonidos",pracStress:"Acento",pracStressOk:"La sílaba fuerte está en su sitio: {s}.",pracStressBad:"Has hecho fuerte {w}. Haz {s} más fuerte y más larga.",pracSound:"El sonido {p}",pracLike:"como en \"{e}\"",pracTry:"Intento {n}",pracDone:"Listo",pracS1:"Dilo",pracS2:"Úsalo",pracNext:"Siguiente: úsalo",fbG:"¡Muy bien!",fbO:"Casi",fbB:"Practica este sonido",fbBw:"Practica esta palabra",pxTap:"Toca el micro y di la palabra",pxTap2:"Toca el micro y di la frase",pxClose:"Cerrar",pxIn:"Úsala en esta frase",pracLead1:"Paso 1: di solo la palabra",pracLead2:"Paso 2: dila dentro de una frase",pracFromYou:"Es la frase que usaste en tu reto.",pracWordIn:"\"{w}\" dentro de la frase",pracWords:"Palabras",lgS:"Español",spanT:"Dicho en español",saidEs:"Lo dijiste en español",inEn:"En inglés",patT:"Tus patrones",patIntro:"Los errores que se repiten en tus retos. Ataca uno por semana.",patSee:"Ver todos los patrones ({n})",patNone:"Cuando un error aparezca en 2 retos o más, lo verás aquí.",patCount:"{n} veces en {c} retos",patLast:"Última vez: {d}",patWhat:"Qué está pasando",patWhere:"Dónde lo dijiste",patHow:"Cómo mejorarlo",patStudy:"Estudia",patPractise:"Practica",tries:"{n} intentos",try1:"1 intento",noRec:"La grabación de este reto no está guardada en este dispositivo.",sampleRec:"Reto de ejemplo: no tiene grabación.",openDay:"Ver análisis",histT:"Historial",
 days:["L","M","X","J","V","S","D"],sampleHist:"Historial de ejemplo para el prototipo.",reset:"Empezar de cero",restart:"Reiniciar demo (como el primer día)",restartNow:"Reiniciar ahora",empty:"Aún no hay retos. ¡Haz el de hoy!",
 fillerTop:"más usada"},
-en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",tasksT:"Today's tasks",tasksAll:"All done for today",tasksN:"{d} of {n} done",tkSpeak:"Speaking challenge",tkLeft:"{t} left",tkSpeakS:"{m} min · below",tkSpeakD:"Done · score {s}",tkCards:"Review your flashcards",tkCardsS:"{n} cards · about {m} min",tkCardsNone:"No cards to review",tkRec:"Record",tcBtn:"Review cards",aboutT:"How it works",aboutD:"Why the daily challenge and the flashcards work, and the science behind them.",aboutBtn:"About this app",tcDone:"You've reviewed everything for today",tcAgain:"Review again",tkDone:"Done",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each speaking challenge answer can be.",minU:"{m} min",ruleOne:"3 attempts",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Your score",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've done today's challenge. Come back tomorrow for a new topic.",takeT:"Happy with it?",takeN:"Recording {n} of 3",takeNote:"Listen to it first. We analyse one recording a day, so choose one you're happy with.",takeGo:"Analyse this one",takeAgain:"Try again ({n} left)",againN:"Try again ({n} left)",
+en:{missed:"Missed day",setDark:"Dark mode",setDarkD:"Auto follows your phone's setting.",thAuto:"Auto",thOn:"On",thOff:"Off",todayChallenge:"Today's challenge",chalGo:"Start the daily challenge",chalT:"Daily challenge",recShort:"Record",tasksT:"Today's tasks",tasksAll:"All done for today",tasksN:"{d} of {n} done",tkSpeak:"Speaking challenge",tkLeft:"{t} left",tkSpeakS:"{m} min · below",tkSpeakD:"Done · score {s}",tkCards:"Review your flashcards",tkCardsS:"{n} cards · about {m} min",tkCardsNone:"No cards to review",tkRec:"Record",tcBtn:"Review cards",aboutT:"How it works",aboutD:"Why the daily challenge and the flashcards work, and the science behind them.",aboutBtn:"About this app",tcDone:"You've reviewed everything for today",tcAgain:"Review again",tkDone:"Done",ideas:"Ideas for your answer",ruleMax:"Max {m} min",setMax:"Maximum length",setMaxD:"How long each speaking challenge answer can be.",minU:"{m} min",ruleOne:"3 attempts",spin:"Another topic · {n} left",spin1:"Another topic · 1 left",spin0:"No topic changes left today",prevT:"Previous topic",attempt:"Attempt {n} of 3",bestToday:"Your score",leftN:"{n} attempts left.",left1:"1 attempt left.",bestCounts:"Your best score counts.",noLeft:"You've done today's challenge. Come back tomorrow for a new topic.",takeT:"Happy with it?",takeN:"Recording {n} of 3",takeNote:"Listen to it first. We analyse one recording a day, so choose one you're happy with.",takeGo:"Analyse this one",takeAgain:"Try again ({n} left)",againN:"Try again ({n} left)",
 brain:"Brainstorm",brainN:"Brainstorm · {n}",brT:"Your key words",brD:"Write key words only, not what you're going to say. You'll see them while you record.",brPh:"For example: Paris",brW:"{n} words per note at most. Just the idea, not the sentence.",brFull:"{n} notes is enough. Now, speak!",brDel:"Delete note",record:"Record my answer",fromVideo:"Audio extracted from your video",demoNote:"Prototype: recording is real, the analysis is a simulated sample.",
 speakNow:"Speak now",of3:"left",finish:"Finish and analyse",cancel:"Cancel",keepGoing:"Speak for at least 30 seconds",canFinish:"You can finish whenever you like",lastSec:"Last few seconds",
 analysing:"Analysing your audio",s1:"Transcribing what you said",s2:"Finding mistakes and focus words",s3:"Measuring fluency and fillers",s4:"Preparing tomorrow's focus",
@@ -1189,7 +1202,7 @@ function applyLang(){
   syncMax();
   $("lgEs").setAttribute("aria-pressed",lang==="es");$("lgEn").setAttribute("aria-pressed",lang==="en");
   $("dateLbl").textContent=today.toLocaleDateString(lang==="es"?"es-ES":"en-GB",{weekday:"short",day:"numeric",month:"short"});
-  $("topicTitle").textContent=topic[1];$("brainTxt").textContent=brainNotes().length?t("brainN").replace("{n}",brainNotes().length):t("brain");if(view==="rec")topicCard("recCard",true);if(view==="brain")renderBrain();document.querySelectorAll("[data-ph]").forEach(el=>{el.placeholder=t(el.dataset.ph);el.setAttribute("aria-label",t("brT"))});
+  $("topicTitle").textContent=topic[1];$("brainTxt").textContent=brainNotes().length?t("brainN").replace("{n}",brainNotes().length):t("brain");if(view==="rec")topicCard("recCard",true);if(view==="chal")topicCard("chalCard");if(view==="brain")renderBrain();document.querySelectorAll("[data-ph]").forEach(el=>{el.placeholder=t(el.dataset.ph);el.setAttribute("aria-label",t("brT"))});
   $("topicCat").textContent=t("cats")[topic[0]];document.querySelector("#vToday .hero").className="hero cat-"+topic[0];
   $("topicQs").innerHTML=topic[2].map(q=>"<li>"+esc(q)+"</li>").join("");
   const sl=SPINS-spinSt.n,atEnd=spinSt.pos>=spinSt.seen.length-1;
@@ -1210,10 +1223,10 @@ function applyLang(){
 function selBarOut(){const b=$("selBar");if(!b||b._out)return;b._out=true;b.id="";const p=b.firstElementChild;
   if(calm||!p||!p.animate){b.remove();return}p.style.animation="none";p.animate([{transform:"none",opacity:1},{transform:"translateY(24px)",opacity:0}],{duration:200,easing:"cubic-bezier(.3,.6,.4,1)",fill:"forwards"}).onfinish=()=>b.remove();setTimeout(()=>b.remove(),320)}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&selMode&&view==="cards"){const d=$("selDone");d&&d.click()}});
-function show(v){if(sayS&&sayS.page){sayAbort();pracId=null}view=v;if(v!=="cards")selBarOut();document.body.classList.add("onToday");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vBrain","brain"],["vRec","rec"],["vTake","take"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"],["vInfo","info"]])$(id).hidden=k!==v;
+function show(v){if(sayS&&sayS.page){sayAbort();pracId=null}view=v;if(v!=="cards")selBarOut();document.body.classList.add("onToday");document.body.classList.toggle("locked",v==="rec"||v==="ana");document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-disabled",v==="rec"||v==="ana"));for(const[id,k]of[["vToday","today"],["vChal","chal"],["vBrain","brain"],["vRec","rec"],["vTake","take"],["vAna","ana"],["vRes","res"],["vProg","prog"],["vCards","cards"],["vFriends","friends"],["vSet","set"],["vInfo","info"]])$(id).hidden=k!==v;
   const tabOf={prog:"nProg",cards:"nCards",friends:"nFriends",set:"nSet"},cur=tabOf[v]||"nToday";
   for(const n of["nToday","nCards","nProg","nFriends","nSet"])$(n).setAttribute("aria-current",n===cur?"page":"false");
-  if(v==="prog"){calOff=0;calSel=null;pStack=[];snaps.vProg.length=0;dropRec();renderProg()}if(v==="cards")renderCards();if(v==="rec")topicCard("recCard",true);if(v==="brain")renderBrain();if(v==="take")renderTake();else $("takeAudio").innerHTML="";if(v==="friends")renderFriends();window.scrollTo(0,0)}
+  if(v==="prog"){calOff=0;calSel=null;pStack=[];snaps.vProg.length=0;dropRec();renderProg()}if(v==="cards")renderCards();if(v==="rec")topicCard("recCard",true);if(v==="chal"){$("chalErr").innerHTML="";topicCard("chalCard")}if(v==="brain")renderBrain();if(v==="take")renderTake();else $("takeAudio").innerHTML="";if(v==="friends")renderFriends();window.scrollTo(0,0)}
 const MAX=1,TAKES=3,todayItem=()=>hist.items.find(x=>x.d===todayKey),leftToday=()=>unlimited?1:MAX-((todayItem()||{}).n||0);
 let unlimited=false;/* testers in the real app: no daily limit */
 const leftTxt=n=>n===1?t("left1"):t("leftN").replace("{n}",n);
@@ -1228,28 +1241,18 @@ function weekHTML(){
 }
 /* the last 4 hours of the day (from 8 pm): how long is left to do today's challenge; red in the last hour */
 function tkTimer(){const el=$("tkLeft");if(!el)return;
-  const n=new Date(),end=new Date(n);end.setHours(24,0,0,0);const m=Math.ceil((end-n)/6e4),on=ymd(n)===todayKey&&n.getHours()>=20;
-  el.hidden=!on;if(!on)return;
+  const n=new Date(),end=new Date(n);end.setHours(24,0,0,0);const m=Math.ceil((end-n)/6e4),on=ymd(n)===todayKey&&n.getHours()>=20&&!todayItem();
+  el.hidden=!on;$("dateLbl").hidden=on;if(!on)return;
   const h=Math.floor(m/60),r=m%60,x=h?`${h}h${r?` ${r}m`:""}`:`${r} min`;
   el.classList.toggle("last",m<=60);
   const v=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span aria-hidden="true">${x}</span><span class="vh">${esc(t("tkLeft").replace("{t}",x))}</span>`;
   if(el.dataset.v!==v){el.dataset.v=v;el.innerHTML=v}}
 setInterval(tkTimer,10000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tkTimer()});
 function renderTasks(){
-  const box=$("tasks");if(!box)return;
-  const it=todayItem(),q=queue().length,sp=!!it,cd=q===0,d=(sp?1:0)+(cd?1:0);
-  const tick='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
-  const chev='<svg class="tkChev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-  const row=(ok,name,sub,btn,id,cls)=>`<li class="${ok?"ok":""}"><button class="tkRow" id="${id}"><span class="tkRing">${ok?tick:""}</span><span class="tkTx"><strong>${esc(name)}</strong><small>${esc(sub)}</small></span>${cls&&!ok?`<span class="tkLeft" id="tkLeft" hidden></span>`:""}${chev}</button></li>`;
-  const h=`<ul>`+
-    row(sp,t("tkSpeak"),sp?t("tkSpeakD").replace("{s}",it.s):t("tkSpeakS").replace("{m}",maxMin),t("tkRec"),"tkRecBtn","r")+
-    row(cd,t("tkCards"),cd?(deck.length?t("fcDone"):t("tkCardsNone")):t("tkCardsS").replace("{n}",q).replace("{m}",Math.max(1,Math.round(q*20/60))),t("fcGo"),"tkRevBtn","")+`</ul>`;
+  const q=queue().length,cd=q===0;tkTimer();
   const tc=$("tdCards");if(tc){const m=Math.max(1,Math.round(q*20/60));
     const th=`<div class="tcTop"><span class="tcIco"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="3" width="14" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></svg></span><span class="tkTx"><strong>${esc(t("tkCards"))}</strong><small>${esc(cd?(deck.length?t("tcDone"):t("tkCardsNone")):t("tkCardsS").replace("{n}",q).replace("{m}",m))}</small></span></div>${deck.length?`<button class="btn ${cd?"secondary":"tcGo"}" id="tcBtn">${esc(cd?t("tcAgain"):t("tcBtn"))}</button>`:""}`;
     if(tc.dataset.h!==th){tc.dataset.h=th;tc.innerHTML=th;const b=$("tcBtn");if(b)b.onclick=()=>{show("cards");if(cd)openRv();else startStudy()}}}
-  if(box.dataset.h===h){tkTimer();return}box.dataset.h=h;box.innerHTML=h;tkTimer();
-  $("tkRecBtn").onclick=()=>tkJump(sp?$("doneBox"):document.querySelector("#vToday .hero"));
-  $("tkRevBtn").onclick=()=>tkJump($("tdCards"));
 }
 function scrollUnder(el){if(!el)return;
   const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,hd=document.querySelector(".top"),top=el.getBoundingClientRect().top+scrollY-(hd?hd.getBoundingClientRect().height:0)-12,
@@ -1330,7 +1333,7 @@ settleObs.observe(document.querySelector("main"),{childList:true,subtree:true});
 /* ---------- recorder ---------- */
 let rec=null,stream=null,actx=null,an=null,raf=0,t0=0,chunks=[],tick=0;
 const LV=28;$("levels").innerHTML="<i></i>".repeat(LV);
-function err(msg){const h=`<div class="err" role="alert">${esc(msg)}</div>`;if(view==="take")$("takeErr").innerHTML=h;else if(view==="brain")$("brainErr").innerHTML=h;else $("todayErr").innerHTML=h}
+function err(msg){const h=`<div class="err" role="alert">${esc(msg)}</div>`;if(view==="take")$("takeErr").innerHTML=h;else if(view==="brain")$("brainErr").innerHTML=h;else if(view==="chal")$("chalErr").innerHTML=h;else $("todayErr").innerHTML=h}
 /* one result a day, but up to 3 recordings: after each one the student listens back, then analyses it or records again (the new one replaces it) */
 let takeDur=null,takeN=0,takeTopic=null;
 function review(dur){takeDur=dur;takeN++;takeTopic=topicIdx;show("take")}
@@ -1342,7 +1345,7 @@ function renderTake(){$("takeErr").innerHTML="";$("takeTopic").textContent=TOPIC
 $("takeGo").onclick=()=>{if(takeDur!=null)analyse(takeDur)};
 $("takeAgain").onclick=()=>{if(takeN<TAKES)startRec()};
 async function startRec(){
-  $("todayErr").innerHTML=$("brainErr").innerHTML="";if(leftToday()<=0){err(t("noLeft"));return}
+  $("todayErr").innerHTML=$("brainErr").innerHTML=$("chalErr").innerHTML="";if(leftToday()<=0){err(t("noLeft"));return}
   if(!navigator.mediaDevices||!window.MediaRecorder){err(t("noMic").replace("{m}",maxMin));return}
   try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){err(t("noMic").replace("{m}",maxMin));return}
   chunks=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
@@ -1383,10 +1386,12 @@ $("brIn").oninput=()=>{const i=$("brIn"),w=brWords(i.value);if(w.length>BR_WORDS
 $("brForm").onsubmit=e=>{e.preventDefault();const i=$("brIn"),w=brWords(i.value),n=brainNotes();if(!w.length||n.length>=BR_MAX)return;
   const x=w.slice(0,BR_WORDS).join(" ");i.value="";if(!n.some(y=>y.toLowerCase()===x.toLowerCase()))saveNotes([...n,x]);if($("brForm").hidden)i.blur();else i.focus()};
 $("brNotes").onclick=e=>{const b=e.target.closest("button");if(b)saveNotes(brainNotes().filter((_,i)=>i!==+b.dataset.i))};
-$("brainBtn").onclick=()=>{const V=$("vToday");snaps.vBrain=[{node:V.cloneNode(true),y:scrollY,top:V.getBoundingClientRect().top+scrollY}];$("brIn").value="";$("brainErr").innerHTML="";show("brain")};
-$("brainBack").onclick=()=>{const y=(snaps.vBrain||[]).at(-1);show("today");if(y)scrollTo(0,y.y)};
+$("brainBtn").onclick=()=>{const V=$("vChal");snaps.vBrain=[{node:V.cloneNode(true),y:scrollY,top:V.getBoundingClientRect().top+scrollY}];$("brIn").value="";$("brainErr").innerHTML="";show("brain")};
+$("chalGo").onclick=()=>{const V=$("vToday");snaps.vChal=[{node:V.cloneNode(true),y:scrollY,top:V.getBoundingClientRect().top+scrollY}];show("chal")};
+$("chalBack").onclick=()=>{const y=(snaps.vChal||[]).at(-1);show("today");if(y)scrollTo(0,y.y)};
+$("brainBack").onclick=()=>{const y=(snaps.vBrain||[]).at(-1);show("chal");if(y)scrollTo(0,y.y)};
 $("brRec").onclick=()=>$("startBtn").onclick();
-$("cancelBtn").onclick=()=>{if(rec&&rec.state==="recording"){rec._cancel=true;rec.stop()}show(takeDur!=null?"take":"today")};
+$("cancelBtn").onclick=()=>{if(rec&&rec.state==="recording"){rec._cancel=true;rec.stop()}show(takeDur!=null?"take":"chal")};
 
 let audioExt="webm";
 function setAudio(u,fromVid,ext,blob){if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=u;audioBlob=blob||null;audioFromVideo=!!fromVid;audioExt=ext||(fromVid?"wav":"webm")}
@@ -2807,7 +2812,7 @@ $("sampleBtn").onclick=()=>{const have=new Set(hist.items.map(x=>x.d));hist.item
 document.querySelectorAll("#newSeg button").forEach(b=>b.onclick=()=>{newPerDay=+b.dataset.n;store.set("asc.newper",newPerDay);applyLang()});
 /* swipe right from the left edge to go back, like iPhone: the page follows the finger 1:1 with the previous page
    underneath (shifted left and dimmed), then a critically damped spring carries the release velocity to the end */
-(()=>{const EDGE=24,BACKS="#pracBack,#wrBack,#cdBack,#pastBack,#pBack,#fcQuit,#infoBack,#brainBack";let g=null,busy=false;
+(()=>{const EDGE=24,BACKS="#pracBack,#wrBack,#cdBack,#pastBack,#pBack,#fcQuit,#infoBack,#brainBack,#chalBack";let g=null,busy=false;
   const target=()=>{if(busy||[...document.querySelectorAll(".sheet")].some(s=>!s.hidden))return null;const V=[...document.querySelectorAll("main>section")].find(x=>!x.hidden);if(!V)return null;const b=V.querySelector(BACKS);return b&&!b.disabled?{V,b}:null};
   const strip=n=>{n.removeAttribute("id");n.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));n.hidden=false;return n};
   const build=s=>{const r=s.V.getBoundingClientRect(),st=document.createElement("div");st.className="swStage";
