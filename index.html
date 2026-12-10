@@ -73,7 +73,7 @@ section[hidden]{display:none}
 .rec{text-align:center}
 .rec .ring{width:min(200px,52vw)}.rec .ring .t b{font-size:3rem}.rec .levels{margin:10px 0 2px;height:40px}.rec .actions{margin-top:12px;grid-template-columns:minmax(0,1fr) auto}
 .recCard{text-align:left;padding:18px 20px;margin:0 0 16px}.hero.recCard h1{font-size:1.75rem;margin:0 0 4px;line-height:1.12}.hero.recCard:before{width:70px;height:70px;right:-22px;bottom:-26px}
-.recKeys{padding:12px 14px;margin:-6px 0 14px;text-align:left}.recKeys:not([hidden])~.ring{width:min(150px,40vw)}.recKeys:not([hidden])~.ring .t b{font-size:2.25rem}.recKeys:not([hidden])~.levels{margin:6px 0 0;height:30px}.recKeys[hidden]{display:none}.recKeys ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.recKeys li{background:var(--tYel);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:1rem;font-weight:500;overflow-wrap:anywhere}
+.recBox{margin:-6px 0 0;padding:16px}.recBox .actions .btn{padding:0 10px;font-size:1rem;gap:7px}.recBox .actions .ghost{padding:0 16px}.recKeys{margin:0 0 14px;text-align:left}.recKeys:not([hidden])~.ring{width:min(150px,40vw)}.recKeys:not([hidden])~.ring .t b{font-size:2.25rem}.recKeys:not([hidden])~.levels{margin:6px 0 0;height:30px}.recKeys[hidden]{display:none}.recKeys ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.recKeys li{background:var(--tYel);color:var(--ink);border-radius:999px;padding:7px 14px;font-size:1rem;font-weight:500;overflow-wrap:anywhere}
 .recAsk{margin:10px 0 0;padding:0 30px 0 18px;font-size:.9375rem;font-weight:600}.recAsk li{margin:2px 0}
 .brHead{display:flex;align-items:center;gap:12px;margin-bottom:14px}.brBack{flex:none;width:44px;height:44px;border:0;border-radius:50%;padding:0;background:var(--card);color:var(--ink);display:grid;place-items:center;transition:transform .14s ease}.brBack svg{width:22px;height:22px}.brBack:active{transform:scale(.92)}.brHead h2{margin:0}
 #brForm .btn{min-height:48px;background:var(--violet);color:var(--onAcc)}.brHint{min-height:1.4em;margin:8px 0 0}.brHint.warn{color:var(--red);font-weight:700}
@@ -874,7 +874,8 @@ body.locked .nav button{opacity:.4}
     <!-- RECORD -->
     <section id="vRec" class="rec" hidden>
       <div class="hero recCard" id="recCard"></div>
-      <div class="card recKeys" id="recKeys" hidden></div>
+      <div class="card recBox">
+      <div class="recKeys" id="recKeys" hidden></div>
       <div class="ring">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/>
@@ -888,6 +889,7 @@ body.locked .nav button{opacity:.4}
       <div class="actions">
         <button class="btn primary" id="stopBtn" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><span data-i="finish"></span></button>
         <button class="btn ghost" id="cancelBtn" data-i="cancel"></button>
+      </div>
       </div>
     </section>
 
