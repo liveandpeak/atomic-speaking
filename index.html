@@ -14,14 +14,17 @@
    COLOUR and TYPE: beige #F5EEE9 ground, white cards, black titles, TFR blue #2D4FC4, crimson for recording and (X). Anton / Scholar / Montserrat.
    LAYOUT: one phone-width column, sticky top bar, two-tab bottom nav. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#15171f);--card:light-dark(#F5EEE9,#232733);--ink:light-dark(#111111,#f4efe9);
---muted:light-dark(#5d5750,#b4afa8);--line:light-dark(#e7ddd4,#3b4052);
---blue:light-dark(#2D4FC4,#92aaff);--blueBg:#2D4FC4;--red:light-dark(#BC1823,#ff8990);--green:light-dark(#2D6A4F,#72d1a2);
---aPro:light-dark(#FF7A00,#ffb27a);--yellow:#FFD206;--orange:light-dark(#E04E00,#ffb27a);--gold:light-dark(#8a6a00,#ffd84d);
---tBlue:light-dark(#e6ebfa,color-mix(in srgb,#92aaff 20%,#232733));--tRed:light-dark(#fbe3e4,color-mix(in srgb,#ff8990 20%,#232733));--tOr:light-dark(#ffecda,color-mix(in srgb,#ffb27a 20%,#232733));--tGreen:light-dark(#dcefe5,color-mix(in srgb,#72d1a2 20%,#232733));--tYel:light-dark(#fff4bf,color-mix(in srgb,#ffd84d 20%,#232733));--violet:light-dark(#6141AC,#c4a8ff);--tVio:light-dark(#efe8fa,color-mix(in srgb,#c4a8ff 20%,#232733));--soft:light-dark(#eef1fb,color-mix(in srgb,#92aaff 14%,#232733));--onAcc:light-dark(#fff,#111);--lineCtl:light-dark(#8c7d70,#6b7080)}
+--bg:light-dark(#ffffff,#000000);--card:light-dark(#F5EEE9,#1C1C1E);--ink:light-dark(#111111,#F5EEE9);
+--muted:light-dark(#5d5750,#ADADB2);--line:light-dark(#e7ddd4,#38383A);
+--blue:light-dark(#2D4FC4,#8AA3FF);--blueBg:#2D4FC4;--red:light-dark(#BC1823,#FF6B70);--green:light-dark(#2D6A4F,#5CC795);
+--aPro:light-dark(#FF7A00,#FF7A00);--yellow:#FFD206;--orange:light-dark(#E04E00,#FF7A00);--gold:light-dark(#8a6a00,#FFD206);
+--tBlue:light-dark(#e6ebfa,color-mix(in srgb,#5b7bf0 26%,#1C1C1E));--tRed:light-dark(#fbe3e4,color-mix(in srgb,#e0404a 24%,#1C1C1E));--tOr:light-dark(#ffecda,color-mix(in srgb,#FF7A00 20%,#1C1C1E));--tGreen:light-dark(#dcefe5,color-mix(in srgb,#3fa37a 24%,#1C1C1E));--tYel:light-dark(#fff4bf,color-mix(in srgb,#FFD206 20%,#1C1C1E));--violet:light-dark(#6141AC,#B08FFF);--tVio:light-dark(#efe8fa,color-mix(in srgb,#8b68e0 26%,#1C1C1E));--soft:light-dark(#eef1fb,color-mix(in srgb,#5b7bf0 14%,#1C1C1E));--onAcc:light-dark(#fff,#111);--lineCtl:light-dark(#8c7d70,#7c7c80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* the student's own choice in Settings wins over anything the host page sets */
 :root[data-asc=light],:root[data-asc=light] body{color-scheme:light!important}:root[data-asc=dark],:root[data-asc=dark] body{color-scheme:dark!important}
+/* Dark mode: --blue, --red... are lighter there so text can be read. Solid buttons, circles and tags keep the brand colours with white text (same values as light mode). */
+.primary,#brForm .btn,.seg button,.steps li i,.week i.y,.cal .y,.sayMic,.sayDone,.syl.st,.stp button[aria-current=step],.tcGo,.tkRing,.chkC .go,.badge,.ck,.fcAdded button,.wVerd i,.addBtn,.tx,.tp,.to,.tu,.tm,.dPos,.pillBtn.blue,.boardSeg button,.segDot,.hdWords button,#au .auBtn{--blue:#2D4FC4;--red:#BC1823;--green:#2D6A4F;--orange:#E04E00;--violet:#6141AC;--onAcc:#fff}
+.trend,.trLg,.dim,.bar{--blue:light-dark(#2D4FC4,#4C6FEA);--red:light-dark(#BC1823,#DB3540);--green:light-dark(#2D6A4F,#3C9A72);--violet:light-dark(#6141AC,#8A63DD)}
 @font-face{font-family:"ScholarLocal";src:local("Scholar"),local("Scholar-Regular"),local("Scholar Italic"),local("Scholar-Italic")}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
@@ -109,7 +112,7 @@ audio{width:100%;margin-top:12px}
 .stat span{font-size:0.8125rem;color:var(--muted);font-weight:600;line-height:1.2;display:block}
 .dims{display:grid;gap:12px}
 .dim .row{display:flex;justify-content:space-between;font-weight:700;font-size:0.9375rem}
-.bar{height:10px;border-radius:5px;background:light-dark(#e6dcd2,#2b2f3c);overflow:hidden;margin:5px 0 3px}
+.bar{height:10px;border-radius:5px;background:light-dark(#e6dcd2,#2c2c2e);overflow:hidden;margin:5px 0 3px}
 .bar i{display:block;height:100%;border-radius:5px;background:var(--blue);animation:grow .9s ease}
 @keyframes grow{from{width:0}}
 .dim p{margin:0;font-size:0.875rem;color:var(--muted)}
@@ -190,7 +193,7 @@ audio{width:100%;margin-top:12px}
 .syl{font-family:Montserrat,system-ui,sans-serif;font-weight:600;padding:6px 10px;border-radius:10px;background:var(--bg)}.syl.st{background:var(--blue);color:var(--onAcc)}.syl.wr{box-shadow:inset 0 0 0 2px var(--red);color:var(--red)}
 .stp{display:flex;gap:6px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px}.stp button{flex:1;border:0;background:none;border-radius:10px;padding:9px 6px;font:600 0.875rem Montserrat,system-ui,sans-serif;color:var(--muted)}
 .stp button[aria-current=step]{background:var(--blue);color:var(--onAcc)}.stp button:disabled{opacity:.45}.stp b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,currentColor 18%,transparent);margin-right:6px;font-size:0.75rem}
-body:has(.px){--bg:light-dark(#F5EEE9,#15171f);--card:light-dark(#ffffff,#232733)}html:has(.px){background:light-dark(#F5EEE9,#15171f)}
+body:has(.px){--bg:light-dark(#F5EEE9,#000000);--card:light-dark(#ffffff,#1C1C1E)}html:has(.px){background:light-dark(#F5EEE9,#000000)}
 .px{padding-bottom:96px}.pxTop{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}.pxTop .rbtn{margin-top:-4px}
 .pxSteps{flex:1;display:flex;gap:8px}.pxSteps button{flex:1;border:0;background:none;padding:0;font:600 0.875rem Montserrat,system-ui,sans-serif;color:var(--muted);text-align:center}
 .pxSteps button:before{content:"";display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);margin-bottom:8px;transition:background-color .25s}
@@ -205,7 +208,7 @@ body:has(.px){--bg:light-dark(#F5EEE9,#15171f);--card:light-dark(#ffffff,#232733
 .pxSeq{text-align:center;font:700 1.25rem/1.5 Montserrat,system-ui,sans-serif;margin:10px 0 14px;letter-spacing:.02em}.pxSeq i{font-style:normal;color:var(--muted);margin:0 6px;font-weight:400}
 .pxSeq .g,.pxRow .g{color:var(--green)}.pxSeq .o,.pxRow .o{color:var(--orange)}.pxSeq .b,.pxRow .b{color:var(--red)}
 .pxRows{list-style:none;margin:0;padding:0}.pxRow{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.pxRow:first-child{border-top:0}
-.pxTile{flex:none;min-width:58px;height:54px;padding:0 10px;border-radius:12px;background:light-dark(#f4f1ee,#2e3342);display:grid;place-content:center;text-align:center;font:700 1.125rem/1.1 Montserrat,system-ui,sans-serif;color:var(--ink)}.pxTile.ipa{font:600 1.25rem "Charis SIL","Doulos SIL","Lucida Grande","Segoe UI",system-ui,sans-serif}.pxTile small{display:block;font:500 0.75rem Montserrat,system-ui,sans-serif;color:var(--muted)}
+.pxTile{flex:none;min-width:58px;height:54px;padding:0 10px;border-radius:12px;background:light-dark(#f4f1ee,#2c2c2e);display:grid;place-content:center;text-align:center;font:700 1.125rem/1.1 Montserrat,system-ui,sans-serif;color:var(--ink)}.pxTile.ipa{font:600 1.25rem "Charis SIL","Doulos SIL","Lucida Grande","Segoe UI",system-ui,sans-serif}.pxTile small{display:block;font:500 0.75rem Montserrat,system-ui,sans-serif;color:var(--muted)}
 .pxPill{flex:none;border-radius:8px;padding:3px 9px;font-weight:700;font-size:0.875rem}.pxPill.g{background:var(--tGreen)}.pxPill.o{background:var(--tOr)}.pxPill.b{background:var(--tRed)}
 .pxRow>div{min-width:0;flex:1}.pxRow>.pxX{flex:1 0 100%;margin-top:-4px;padding-left:72px}.pxX .listenRow{justify-content:flex-start;margin-top:8px}.pxX .pxSeq{text-align:left;margin:0 0 4px}.pxRow .fb{font-weight:600}.pxMore{margin:6px 0 0;color:var(--ink);font-weight:500;font-size:0.9375rem;line-height:1.45}.pxMore .listenRow{justify-content:flex-start;margin-top:8px}
 .pxSec{border-top:1px solid var(--line);padding:14px 0 12px}.pxSec .lab{margin-top:0}
@@ -220,7 +223,7 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .pracSent span{border-bottom:3px solid transparent}.pracSent .g{color:var(--green);border-color:var(--green)}.pracSent .o{color:var(--orange);border-color:var(--orange)}.pracSent .b{color:var(--red);border-color:var(--red)}
 .pracTip p{margin:4px 0 10px;line-height:1.5}.pracTip .listenRow{justify-content:flex-start}
 .sayLink{min-height:32px;margin-top:6px;font-size:0.8125rem}.sayLink svg{width:15px;height:15px}
-.kTag{display:inline-flex;align-items:center;font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:99px;color:var(--c);background:light-dark(color-mix(in srgb,var(--c) 13%,#fff),color-mix(in srgb,var(--c) 20%,#232733))}
+.kTag{display:inline-flex;align-items:center;font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:99px;color:var(--c);background:light-dark(color-mix(in srgb,var(--c) 13%,#fff),color-mix(in srgb,var(--c) 20%,#1C1C1E))}
 .patDot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .patHead h3{font-family:Montserrat,system-ui,sans-serif;font-weight:700;font-size:1.25rem;line-height:1.25;margin:10px 0 4px}
 .patHead .ipa{display:block;color:var(--c);margin-bottom:4px}
@@ -339,7 +342,7 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .stg button b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.375rem;color:var(--ink);line-height:1}
 .stg button[aria-pressed=true]{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,var(--bg))}
 .stg button.pressed{scale:.95}
-.ring3{flex:none;display:block}.ring3 circle{fill:none;stroke-width:4}.ring3 .rb{stroke:light-dark(#e2d8cf,#3a3e4a)}
+.ring3{flex:none;display:block}.ring3 circle{fill:none;stroke-width:4}.ring3 .rb{stroke:light-dark(#e2d8cf,#3a3a3c)}
 .ring3 .rf{stroke:var(--sc);stroke-linecap:round}.ring3 .rt{fill:none;stroke:var(--sc);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 .ring3.s3 .rb{stroke:var(--sc)}
 .s0{--sc:light-dark(#857b72,#8a847d)}.s1{--sc:var(--orange)}.s2{--sc:var(--blue)}.s3{--sc:var(--green)}
@@ -352,7 +355,7 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 .fgTop{display:flex;align-items:center;gap:8px}.fgTop .sp{flex:1}
 .fgTop .ib{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--lineCtl);background:var(--card);color:var(--blue);display:grid;place-content:center;padding:0}
 .fgTop .ib svg{width:17px;height:17px}
-.stPill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 6px;font-size:0.75rem;font-weight:700;color:var(--sc);background:light-dark(color-mix(in srgb,var(--sc) 13%,#fff),color-mix(in srgb,var(--sc) 20%,#232733))}
+.stPill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px 4px 6px;font-size:0.75rem;font-weight:700;color:var(--sc);background:light-dark(color-mix(in srgb,var(--sc) 13%,#fff),color-mix(in srgb,var(--sc) 20%,#1C1C1E))}
 .stPill.s0{color:var(--muted)}
 .fgF{font-weight:700;font-size:1.0625rem;line-height:1.3;margin-top:12px}
 .fgB{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-weight:500;line-height:1.4;color:var(--ink)}
@@ -586,8 +589,8 @@ body.wTyping .wForm textarea{min-height:52px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:50}
 /* every screen: beige ground, white cards (swapped) */
 body{transition:background-color .3s ease}
-body.onToday{--bg:light-dark(#F5EEE9,#15171f);--card:light-dark(#ffffff,#232733)}
-html:has(body.onToday){background:light-dark(#F5EEE9,#15171f)}
+body.onToday{--bg:light-dark(#F5EEE9,#000000);--card:light-dark(#ffffff,#1C1C1E)}
+html:has(body.onToday){background:light-dark(#F5EEE9,#000000)}
 /* colour roles */
 .hero{transition:background-color .45s ease}.hero.cat-story{background:#2D6A4F}.hero.cat-life{background:#E04E00}
 .hero>*{position:relative;z-index:1}
