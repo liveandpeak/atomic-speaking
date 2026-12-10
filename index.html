@@ -103,19 +103,18 @@ section[hidden]{display:none}
 /* while it analyses: a useful expression or the week so far. The button keeps its place from the start, so nothing moves when it appears */
 #vAna .steps li{padding:9px 0}.waitC .waitLab{font-size:.8125rem;font-weight:700;color:var(--muted);margin:0 0 8px}.waitC .waitPh{font-family:Anton,Impact,sans-serif;font-size:1.75rem;line-height:1.1;text-wrap:balance}.waitC .waitEx{margin:8px 0 12px;font-style:italic;color:var(--muted)}
 .waitC .qzQ{font-weight:700;font-size:1.125rem;line-height:1.4;margin:0 0 12px}.qzOpts{display:grid;gap:8px}.qzOpts button{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:8px 16px;border:0;border-radius:14px;background:var(--bg);text-align:left;font-weight:600;transition:transform .14s ease,background-color .2s}.qzOpts button:active:not(:disabled){transform:scale(.97)}.qzOpts button:disabled{color:var(--muted);cursor:default}.qzOpts svg{flex:none;width:20px;height:20px}.qzOpts .ok:disabled{background:var(--tGreen);color:var(--green);font-weight:700}.qzOpts .no:disabled{background:var(--tRed);color:var(--red)}.qzWhy{margin:12px 0 0;font-size:.9375rem;line-height:1.45}.waitC .linkBtn{font-weight:700;min-height:44px}
-.waitC .waitDf{margin:8px 0 0;font-weight:600;line-height:1.45}.waitC .waitDf span{color:var(--blue)}.waitBtns{display:flex;flex-wrap:wrap;gap:8px}.waitBtns .listenBtn{min-height:44px;justify-content:center}.waitBtns .listenBtn:disabled{background:var(--tGreen);border-color:transparent;color:var(--green);cursor:default}.waitBtns .listenBtn:disabled svg{color:inherit}
-/* the expression is a purple card with slow moving light; it and the quiz pop in (spring with a small overshoot) */
-.waitC.vio{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#6141AC,#43298A);color:#fff;box-shadow:0 10px 28px -10px rgba(67,41,138,.55)}
-.waitC.vio::before,.waitC.vio::after{content:"";position:absolute;z-index:-1;width:260px;height:260px;border-radius:50%;will-change:transform}
-.waitC.vio::before{top:-120px;right:-80px;background:radial-gradient(closest-side,rgba(133,84,222,.95),rgba(133,84,222,0));animation:vioA 7s ease-in-out infinite alternate}
-.waitC.vio::after{bottom:-130px;left:-90px;background:radial-gradient(closest-side,rgba(62,76,205,.9),rgba(62,76,205,0));animation:vioB 9s ease-in-out infinite alternate}
-@keyframes vioA{to{transform:translate3d(-130px,70px,0) scale(1.25)}}@keyframes vioB{to{transform:translate3d(150px,-60px,0) scale(1.3)}}
-.waitC.vio .waitLab,.waitC.vio .waitEx{color:#EDE6FF}.waitC.vio .waitPh{font-size:2.125rem}.waitC.vio .waitDf span{color:#FFE27A}
-.waitC.vio .listenBtn{border-color:transparent;background:rgba(0,0,0,.24);color:#fff}.waitC.vio .listenBtn svg{color:inherit}.waitC.vio #waitAdd:not(:disabled){background:#fff;color:#4B2E97}.waitC.vio #waitAdd:disabled{background:#dcefe5;color:#1F5A40}
+.waitC .waitDf{margin:8px 0 0;font-weight:600;line-height:1.45}.waitC .waitDf span{color:var(--blue)}.waitBtns{display:flex;flex-wrap:wrap;gap:8px}
+/* the expression and the quiz look like the speaking challenge card, in purple; they pop in (small overshoot) */
+.hero.waitC{background:#6141AC;margin-top:14px;padding:18px 22px 22px}.hero.waitC:before{display:none}
+.waitC .waitLab{color:#fff;opacity:.9;font-size:.875rem;font-weight:600;margin:0 0 10px}.waitC .waitPh{font-size:2.125rem;letter-spacing:-.01em;margin:0 0 8px}
+.waitC .waitDf{margin:0}.waitC .waitDf span{color:#fff;font-family:"ScholarLocal","Playfair Display",Georgia,serif;font-style:italic;font-weight:400;font-size:1.125rem}.waitC .waitEx{color:#fff;opacity:.92;margin:6px 0 14px}
+#waitAdd{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#FFD206;color:#111;font-weight:700;font-size:.875rem}#waitAdd svg{width:18px;height:18px}#waitAdd:disabled{background:#dcefe5;color:#1F5A40;cursor:default}
+.waitC .qzQ{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.5rem;line-height:1.25;margin:0 0 14px;text-wrap:balance}.waitC .qzOpts button{background:#fff;color:#111}.waitC .qzOpts button:disabled{color:#5d5750}.waitC .qzOpts .ok:disabled{background:#CFEBDB;color:#1F5A40}.waitC .qzOpts .no:disabled{background:#fbe3e4;color:#A3141E}.waitC .qzWhy{margin-bottom:12px}
+#vAna #steps{padding:0}#vAna .steps li{padding:6px 0}#vAna .card:has(#steps){padding:12px 18px}
 .waitC.pop{animation:cardPop .6s .05s both;transform-origin:50% 60%}.waitC.pop.first{animation-delay:.35s}
 @keyframes cardPop{0%{opacity:0;transform:scale(.6);animation-timing-function:cubic-bezier(.2,.8,.3,1)}45%{opacity:1;transform:scale(1.06);animation-timing-function:ease-in-out}70%{transform:scale(.98);animation-timing-function:ease-in-out}100%{opacity:1;transform:none}}
 @keyframes cardFade{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.waitC.vio::before,.waitC.vio::after{animation:none}.waitC.pop{animation-name:cardFade;animation-duration:.25s}}
+@media (prefers-reduced-motion:reduce){.waitC.pop{animation-name:cardFade;animation-duration:.25s}}
 .actions.anaGo{position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));z-index:3;margin-top:14px;pointer-events:none}#anaGo{visibility:hidden}#anaGo.on{pointer-events:auto;visibility:visible;animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
 /* results */
 .scorehead{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
@@ -963,7 +962,7 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
     <section id="vAna" hidden>
       <h2 data-i="analysing" id="anaT" aria-live="polite"></h2>
       <div class="card"><ul class="steps" id="steps" style="margin:0"></ul></div>
-      <div class="card waitC" id="waitC"></div>
+      <div class="hero waitC" id="waitC"></div>
       <div class="actions anaGo"><button class="btn primary" id="anaGo" data-i="waitGo"></button></div>
     </section>
 
@@ -1559,13 +1558,13 @@ const QUIZ=[
 ["c","I need your help. Can I ___ you a favour?",["ask","make","tell"],"Ask someone a favour = pedirle un favor a alguien. Do a favour = hacerlo.","You ask someone a favour. They do you a favour."],
 ["g","I'm used to ___ up early.",["getting","get","got"],"Be used to + ing = estar acostumbrado/a a.","Be used to + ing = it's normal for you."]];
 let quizN=store.get("asc.quiz",0);
-function renderQuiz(C,first){popCard(C,"quiz",first);const q=QUIZ[quizN%QUIZ.length];quizN++;store.set("asc.quiz",quizN);
+function renderQuiz(C,first){popCard(C,first);const q=QUIZ[quizN%QUIZ.length];quizN++;store.set("asc.quiz",quizN);
   const o=q[2].map((x,i)=>({x,ok:i===0,r:Math.random()})).sort((a,b)=>a.r-b.r);
   C.innerHTML=`<p class="waitLab">${esc(t("qzT"))} · ${esc(t("qzC")[q[0]])}</p><p class="qzQ">${esc(q[1])}</p><div class="qzOpts">${o.map((a,i)=>`<button data-q="${i}"><span>${esc(a.x)}</span></button>`).join("")}</div><div id="qzFb" aria-live="polite"></div>`;
   const bs=[...C.querySelectorAll(".qzOpts button")];
   bs.forEach((b,i)=>b.onclick=()=>{bs.forEach((x,j)=>{x.disabled=true;if(o[j].ok||x===b){x.classList.add(o[j].ok?"ok":"no");
       x.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${W_ICO[o[j].ok?"ok":"no"]}</svg>`)}});
-    $("qzFb").innerHTML=`<p class="qzWhy"><b>${esc(t(o[i].ok?"qzOk":"qzNo"))}</b> ${esc(q[lang==="es"?3:4])}</p><button class="linkBtn" id="qzNext">${esc(t("qzNext"))}</button>`;
+    $("qzFb").innerHTML=`<p class="qzWhy"><b>${esc(t(o[i].ok?"qzOk":"qzNo"))}</b> ${esc(q[lang==="es"?3:4])}</p><button class="spinBtn" id="qzNext">${esc(t("qzNext"))}</button>`;
     $("qzNext").onclick=()=>renderQuiz(C);
     /* the explanation must not end up under the button or the menu */
     const over=$("qzFb").getBoundingClientRect().bottom-($("anaGo").getBoundingClientRect().top-12);if(over>0)scrollBy({top:over,behavior:calm?"auto":"smooth"})})}
@@ -1573,12 +1572,12 @@ function renderQuiz(C,first){popCard(C,"quiz",first);const q=QUIZ[quizN%QUIZ.len
 /* [expression, Spanish, definition, example] */
 const WAITPH=[["It slipped my mind","Se me olvidó","I forgot about it.","I meant to call you, but it slipped my mind."],["I can't be bothered","Me da pereza","I don't have the energy or interest to do it.","I can't be bothered to cook tonight."],["It's up to you","Tú decides","You can choose.","We can go out or stay in. It's up to you."],["It's not worth it","No vale la pena","The result isn't good enough for the time, money or effort.","Don't argue with him. It's not worth it."],["I'm looking forward to it","Tengo muchas ganas","I'm excited about something that's going to happen.","We're going to Rome in May. I'm really looking forward to it."],["I didn't mean to","Fue sin querer","I did it by accident.","Sorry, I didn't mean to wake you up."],["I'm running late","Voy con retraso","I'm going to arrive later than planned.","I'm running late. Start without me!"],["Let's play it by ear","Sobre la marcha","Let's decide as we go, without a fixed plan.","I don't know what time we'll finish. Let's play it by ear."],["I could do with a coffee","Me vendría bien un café","I'd really like a coffee. I need one.","I slept so badly. I could do with a coffee."],["I've had enough","Ya estoy harto/a","I'm fed up and I don't want any more of this.","I've had enough of this traffic."],["That makes sense","Tiene sentido","It's logical. I understand why.","You're tired because you work nights. That makes sense."],["It's on the tip of my tongue","Lo tengo en la punta de la lengua","I know the word, but I can't remember it right now.","What's her name? It's on the tip of my tongue."]];
 let waitN=store.get("asc.wait",0);
-function popCard(C,kind,first){C.className="card waitC "+kind;void C.offsetWidth;C.classList.add("pop");if(first)C.classList.add("first")}
+function popCard(C,first){C.className="hero waitC";void C.offsetWidth;C.classList.add("pop");if(first)C.classList.add("first")}
 function renderWait(){const C=$("waitC"),n=waitN++;store.set("asc.wait",waitN);
   if(n%2===1){renderQuiz(C,true);return}
-  popCard(C,"vio",true);
+  popCard(C,true);
   const w=WAITPH[(n/2)%WAITPH.length],id="w:"+w[0].toLowerCase();
-  C.innerHTML=`<p class="waitLab">${esc(t("waitPhL"))}</p><div class="waitPh">${esc(w[0])}</div><p class="waitDf">${esc(w[2])} <span lang="es">(${esc(w[1])})</span></p><p class="waitEx">${esc(w[3])}</p><div class="waitBtns"><button class="listenBtn" id="waitSay">${SPK_SVG}${esc(t("listen"))}</button><button class="listenBtn" id="waitAdd"></button></div>`;
+  C.innerHTML=`<p class="waitLab">${esc(t("waitPhL"))}</p><div class="waitPh">${esc(w[0])}</div><p class="waitDf">${esc(w[2])} <span lang="es">(${esc(w[1])})</span></p><p class="waitEx">${esc(w[3])}</p><div class="waitBtns"><button class="spinBtn" id="waitSay">${SPK_SVG}${esc(t("listen"))}</button><button id="waitAdd"></button></div>`;
   $("waitSay").onclick=()=>speak(w[0]);
   const b=$("waitAdd"),sync=()=>{const have=deck.some(c=>c.id===id);b.disabled=have;
     b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${have?"m5 12.5 4.5 4.5L19 7.5":"M12 5v14M5 12h14"}"/></svg>${esc(t(have?"waitAdded":"waitAdd"))}`};
