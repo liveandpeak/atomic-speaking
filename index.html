@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Live and Speak Daily</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -817,6 +817,8 @@ body.locked .nav button{opacity:.4}
 .in .ifSlot .rl{animation:ifSlot 8s cubic-bezier(.6,0,.2,1) infinite}
 @keyframes ifSlot{0%,18%{transform:translateY(0)}25%,43%{transform:translateY(-52px)}50%,68%{transform:translateY(-104px)}75%,93%{transform:translateY(-156px)}100%{transform:translateY(-208px)}}
 @media (prefers-reduced-motion:reduce){.draw{stroke-dashoffset:0;transition:none}.pop,.grow,.rise{opacity:1;transform:none;transition:none}.in .ifDot,.in .ifLoop .spin,.in .ifLoop .ln,.in .ifSlot .rl{animation:none}.if321 .fill{transform:none}.in .if321 .fill{animation:none}.if321 .trk b{color:var(--onAcc)!important;animation:none!important}}
+/* no zooming: not with two fingers, not with a double tap. :where() lets the parts that set their own touch-action keep it */
+:where(*){touch-action:pan-x pan-y}
 /* The challenge, one screen without scrolling: no header or menu, and the sizes follow the height of the phone */
 body.chalOn .top,body.chalOn .nav{display:none}
 body.chalOn .app{padding-bottom:0;min-height:0}
@@ -1321,6 +1323,10 @@ document.addEventListener("pointerdown",e=>{const el=e.target.closest&&e.target.
   if(el.classList.contains("flash"))pressT=setTimeout(()=>{if(pressedEl===el)el.classList.add("pressed")},90);else el.classList.add("pressed")},true);
 document.addEventListener("pointerup",unpress,true);document.addEventListener("pointercancel",unpress,true);
 document.addEventListener("pointermove",e=>{if(pressedEl&&(Math.hypot(e.clientX-px,e.clientY-py)>8||!pressedEl.contains(document.elementFromPoint(e.clientX,e.clientY))))unpress()},{passive:true});
+/* iPhone ignores user-scalable=no, so pinching is also stopped here */
+for(const n of["gesturestart","gesturechange","gestureend"])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+addEventListener("touchmove",e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+addEventListener("dblclick",e=>e.preventDefault());
 document.addEventListener("touchstart",()=>{},{passive:true});/* lets iPhone Safari show :active on the other buttons too */
 /* gesture physics (apple-design): velocity from the last 100ms, flick projection, rubber-band, critically damped spring */
 const vel=s=>{const n=s.length;if(n<2)return 0;const a=s[0],b=s[n-1];return b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0};
