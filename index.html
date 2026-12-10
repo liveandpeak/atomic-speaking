@@ -110,12 +110,13 @@ section[hidden]{display:none}
 .waitC .waitDf{margin:0}.waitC .waitDf span{color:#fff;font-family:"ScholarLocal","Playfair Display",Georgia,serif;font-style:italic;font-weight:400;font-size:1.125rem}.waitC .waitEx{color:#fff;opacity:.92;margin:6px 0 14px}
 #waitAdd{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#FFD206;color:#111;font-weight:700;font-size:.875rem}#waitAdd svg{width:18px;height:18px}#waitAdd:disabled{background:#dcefe5;color:#1F5A40;cursor:default}
 .waitC .qzQ{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.5rem;line-height:1.25;margin:0 0 14px;text-wrap:balance}.waitC .qzOpts button{background:#fff;color:#111}.waitC .qzOpts button:disabled{color:#5d5750}.waitC .qzOpts .ok:disabled{background:#CFEBDB;color:#1F5A40}.waitC .qzOpts .no:disabled{background:#fbe3e4;color:#A3141E}.waitC .qzWhy{margin-bottom:12px}
-#vAna #steps{padding:0}#vAna .steps li{padding:6px 0}#vAna .card:has(#steps){padding:12px 18px}
-.waitC.pop{animation:cardPop .5s .05s both;transform-origin:50% 60%}.waitC.pop.first{animation-delay:.35s}
-@keyframes cardPop{0%{opacity:0;transform:scale(.9) rotate(-2.5deg);animation-timing-function:ease-out}30%{opacity:1}55%{transform:scale(1.015) rotate(1deg);animation-timing-function:ease-in-out}100%{opacity:1;transform:none}}
+#vAna #steps{padding:0}.waitC #waitAdd:not(:disabled){background:#fff;color:#4B2E97}#vAna .steps li{padding:6px 0}#vAna .card:has(#steps){padding:12px 18px}
+.waitC.pop{animation:cardPop .24s ease-out both;transform-origin:50% 60%}.waitC.pop.first{animation-delay:.15s}
+@keyframes cardPop{0%{opacity:0;transform:scale(.97) rotate(-1.2deg)}50%{opacity:1;transform:scale(1.008) rotate(.7deg)}100%{opacity:1;transform:none}}
 @keyframes cardFade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.waitC.pop{animation-name:cardFade;animation-duration:.25s}}
-.actions.anaGo{position:sticky;bottom:calc(100px + env(safe-area-inset-bottom));z-index:3;margin-top:14px;pointer-events:none}#anaGo{visibility:hidden}#anaGo.on{pointer-events:auto;visibility:visible;animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
+/* the button sits under the checklist; its space is kept from the start so nothing jumps */
+.actions.anaGo{margin:10px 0 6px}#anaGo{display:flex;justify-content:center;align-items:center;gap:10px;background:#FFD206;color:#111}#anaGo svg{width:20px;height:20px}#anaGo{visibility:hidden}#anaGo.on{pointer-events:auto;visibility:visible;animation:rise .3s cubic-bezier(.2,.8,.2,1) both}
 /* results */
 .scorehead{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
 .dial{position:relative;width:132px;height:132px}
@@ -961,9 +962,8 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
     <!-- ANALYSING -->
     <section id="vAna" hidden>
       <h2 data-i="analysing" id="anaT" aria-live="polite"></h2>
-      <div class="card"><ul class="steps" id="steps" style="margin:0"></ul></div>
+      <div class="card"><ul class="steps" id="steps" style="margin:0"></ul><div class="actions anaGo"><button class="btn" id="anaGo"><span data-i="waitGo"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
       <div class="hero waitC" id="waitC"></div>
-      <div class="actions anaGo"><button class="btn primary" id="anaGo" data-i="waitGo"></button></div>
     </section>
 
     <!-- RESULT -->
@@ -1566,8 +1566,8 @@ function renderQuiz(C,first){popCard(C,first);const q=QUIZ[quizN%QUIZ.length];qu
       x.insertAdjacentHTML("beforeend",`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${W_ICO[o[j].ok?"ok":"no"]}</svg>`)}});
     $("qzFb").innerHTML=`<p class="qzWhy"><b>${esc(t(o[i].ok?"qzOk":"qzNo"))}</b> ${esc(q[lang==="es"?3:4])}</p><button class="spinBtn" id="qzNext">${esc(t("qzNext"))}</button>`;
     $("qzNext").onclick=()=>renderQuiz(C);
-    /* the explanation must not end up under the button or the menu */
-    const over=$("qzFb").getBoundingClientRect().bottom-($("anaGo").getBoundingClientRect().top-12);if(over>0)scrollBy({top:over,behavior:calm?"auto":"smooth"})})}
+    /* the explanation must not end up under the menu */
+    const over=$("qzFb").getBoundingClientRect().bottom-(document.querySelector(".nav").getBoundingClientRect().top-28);if(over>0)scrollBy({top:over,behavior:calm?"auto":"smooth"})})}
 /* the waiting box takes turns: an expression, then a pop quiz */
 /* [expression, Spanish, definition, example] */
 const WAITPH=[["It slipped my mind","Se me olvidó","I forgot about it.","I meant to call you, but it slipped my mind."],["I can't be bothered","Me da pereza","I don't have the energy or interest to do it.","I can't be bothered to cook tonight."],["It's up to you","Tú decides","You can choose.","We can go out or stay in. It's up to you."],["It's not worth it","No vale la pena","The result isn't good enough for the time, money or effort.","Don't argue with him. It's not worth it."],["I'm looking forward to it","Tengo muchas ganas","I'm excited about something that's going to happen.","We're going to Rome in May. I'm really looking forward to it."],["I didn't mean to","Fue sin querer","I did it by accident.","Sorry, I didn't mean to wake you up."],["I'm running late","Voy con retraso","I'm going to arrive later than planned.","I'm running late. Start without me!"],["Let's play it by ear","Sobre la marcha","Let's decide as we go, without a fixed plan.","I don't know what time we'll finish. Let's play it by ear."],["I could do with a coffee","Me vendría bien un café","I'd really like a coffee. I need one.","I slept so badly. I could do with a coffee."],["I've had enough","Ya estoy harto/a","I'm fed up and I don't want any more of this.","I've had enough of this traffic."],["That makes sense","Tiene sentido","It's logical. I understand why.","You're tired because you work nights. That makes sense."],["It's on the tip of my tongue","Lo tengo en la punta de la lengua","I know the word, but I can't remember it right now.","What's her name? It's on the tip of my tongue."]];
