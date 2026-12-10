@@ -249,7 +249,7 @@ body:not(:has(#vCards:not([hidden]) .px)) #pxBar{display:none}.pxBar{position:fi
 #todayActs{margin-top:18px}
 .tdCards{margin-top:14px}
 .chalGo{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;margin-top:14px;background:#FFD206;color:#111}.chalGo svg{width:20px;height:20px}
-.spent .chalGo,.spent #vToday .topicNav{display:none}body:not(.spent) #vToday .hero:before{display:none}
+.spent .chalGo,.spent .topicNav{display:none}body:not(.spent) #vToday .hero:before{display:none}
 .hero .meta{align-items:center;min-height:28px}.hero .tkLeft{background:#fff;color:#111}.hero .tkLeft.last{background:#fff;color:#BC1823}.hero .tkLeft svg{color:#E04E00}
 .chalBox{border-radius:22px;overflow:hidden;background:var(--card)}.chalBox .hero.recCard{border-radius:0;margin:0;padding:22px 20px 24px}.chalBox .hero.recCard h1{font-size:2.125rem}.chalIn{padding:20px}
 .tcTop{display:flex;align-items:center;gap:14px}
@@ -832,12 +832,14 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
 .chalBr{margin-top:14px;padding-top:14px}.chalBr .dictForm{margin-top:8px}.chalBr .brHint{margin:6px 0 0}.chalBr .brNotes,.recKeys ul{gap:6px}.chalBr .brNotes{margin-top:8px}
 .chalBr .brNotes button{min-height:36px;padding:0 10px;font-size:.875rem;gap:5px}.chalBr .brNotes button svg{width:12px;height:12px}.chalBr:has(#brForm[hidden])>.note:not(.brHint){display:none}.recKeys li{padding:4px 12px;font-size:.9375rem}
 #vChal #todayActs{margin-top:12px}
+#vChal .topicNav{margin-top:12px}.chalIn{position:relative}
+.chalBox.run{background:none}.chalBox.run .chalPg{background:var(--card);border-radius:22px 22px 0 0;overflow:hidden}.chalBox.run .chalIn{background:var(--card);z-index:3}.chalBox.run,.chalBox.run .chalPg,.chalBox.run .chalIn{will-change:transform}
 #vRec .recCard{margin:0 0 10px;padding:16px 18px}#vRec .recAsk{margin-top:8px}
 #vRec .recBox{flex:1;margin:0;display:flex;flex-direction:column;align-items:stretch}#vRec .recKeys{margin:0 0 8px}
 #vRec .ring,#vRec .recKeys:not([hidden])~.ring{width:min(200px,24vh);margin:auto}#vRec .recKeys:not([hidden])~.ring{width:min(170px,20vh)}
 #vRec .ring .t b,#vRec .recKeys:not([hidden])~.ring .t b{font-size:clamp(1.75rem,5vh,2.75rem)}#vRec .levels{height:30px;margin:6px 0 0}#vRec .status{margin:6px 0 0}#vRec .actions{margin-top:10px}
-@media (max-height:680px){body.chalOn main{padding-top:14px;padding-bottom:20px}#vChal:not([hidden]),#vRec:not([hidden]){min-height:calc(100dvh - 34px)}}
-@media (max-height:720px){.chalBr .brNotes button{min-height:34px;font-size:.8125rem}#vChal .brHead{margin-bottom:8px}#vChal .qs li{font-size:.9375rem;line-height:1.5}.chalBr{margin-top:10px;padding-top:10px}.chalBr>.note:not(.brHint){font-size:.8125rem;line-height:1.35}.brBack{width:40px;height:40px}#vRec .recAsk{font-size:.875rem;margin-top:4px}#vRec .recBox{padding:12px}#vRec .recKeys li{font-size:.875rem;padding:2px 10px}}
+@media (max-height:680px){#chalAsk .serif{display:none}#vChal .chalBox .hero.recCard{padding:12px 18px 14px}body.chalOn main{padding-top:14px;padding-bottom:20px}#vChal:not([hidden]),#vRec:not([hidden]){min-height:calc(100dvh - 34px)}}
+@media (max-height:720px){#vChal .topicNav{margin-top:8px}#vChal .spinBtn{min-height:40px}#vChal .navBtn{width:40px;height:40px}.chalBr .brNotes button{min-height:34px;font-size:.8125rem}#vChal .brHead{margin-bottom:8px}#vChal .qs li{font-size:.9375rem;line-height:1.5}.chalBr{margin-top:10px;padding-top:10px}.chalBr>.note:not(.brHint){font-size:.8125rem;line-height:1.35}.brBack{width:40px;height:40px}#vRec .recAsk{font-size:.875rem;margin-top:4px}#vRec .recBox{padding:12px}#vRec .recKeys li{font-size:.875rem;padding:2px 10px}}
 </style>
 </head>
 <body class="onToday">
@@ -874,8 +876,13 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
     <!-- DAILY CHALLENGE: the question, the ideas and an optional brainstorm, then Ready -->
     <section id="vChal" hidden>
       <div class="brHead"><button class="brBack" id="chalBack" data-ia="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h2 data-i="chalT"></h2><div class="rules"><span class="chip c-r" id="ruleMax"></span><span class="chip c-y" data-i="ruleOne"></span></div></div>
-      <div class="chalBox">
-        <div class="hero recCard" id="chalCard"></div>
+      <div class="chalBox" id="chalBox"><div class="chalPg" id="chalPg">
+        <div class="hero recCard" id="chalCard"><div id="chalAsk"></div>
+        <div class="topicNav">
+        <button class="navBtn" id="prevBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button class="spinBtn" id="spinBtn2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg><span id="spinTxt2"></span></button>
+        </div>
+        </div>
         <div class="chalIn">
         <h2 class="sm" data-i="ideas"></h2>
         <ul class="qs" id="topicQs"></ul>
@@ -887,7 +894,7 @@ body.chalOn main{padding:calc(34px + env(safe-area-inset-top)) 18px calc(44px + 
         <ul class="brNotes" id="brNotes"></ul>
         </div>
         </div>
-      </div>
+      </div></div>
       <div class="actions" id="todayActs"><button class="btn tcGo" id="startBtn"><span data-i="ready"></span></button></div>
       <div id="chalErr"></div>
     </section>
@@ -1239,9 +1246,10 @@ function applyLang(){
   $("topicCat").textContent=t("cats")[topic[0]];document.querySelector("#vToday .hero").className="hero cat-"+topic[0];
   $("topicQs").innerHTML=topic[2].map(q=>"<li>"+esc(q)+"</li>").join("");
   const sl=SPINS-spinSt.n,atEnd=spinSt.pos>=spinSt.seen.length-1;
-  $("spinBtn").disabled=sl<=0&&atEnd;
-  $("prevBtn").hidden=spinSt.pos<=0;$("prevBtn").setAttribute("aria-label",t("prevT"));
-  $("spinTxt").textContent=sl<=0?t("spin0"):sl===1?t("spin1"):t("spin").replace("{n}",sl);
+  for(const k of["","2"]){/* on Today and on the challenge page */
+    $("spinBtn"+k).disabled=sl<=0&&atEnd;
+    $("prevBtn"+k).hidden=spinSt.pos<=0;$("prevBtn"+k).setAttribute("aria-label",t("prevT"));
+    $("spinTxt"+k).textContent=sl<=0?t("spin0"):sl===1?t("spin1"):t("spin").replace("{n}",sl)}
   $("streakN").textContent=streak();
   renderDone();
   if(view==="res"&&lastResult)renderResult(lastResult);
@@ -1424,7 +1432,7 @@ const BR_WORDS=3,BR_MAX=6;
 function brainNotes(){if(brain.d!==todayKey||!brain.m)brain={d:todayKey,m:{}};return brain.m[topicIdx]||[]}
 function saveNotes(a){brainNotes();brain.m[topicIdx]=a;store.set("asc.brain",brain);if(view==="chal")renderBrain();else applyLang()}
 function topicCard(id,help){const c=$(id),n=brainNotes();c.className="hero recCard cat-"+topic[0];
-  c.innerHTML=`<h1>${esc(topic[1])}</h1><div class="serif">${esc(t("cats")[topic[0]])}</div>`+(!help?"":`<ul class="recAsk">${topic[2].map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`);
+  (id==="chalCard"?$("chalAsk"):c).innerHTML=`<h1>${esc(topic[1])}</h1><div class="serif">${esc(t("cats")[topic[0]])}</div>`+(!help?"":`<ul class="recAsk">${topic[2].map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`);
   if(help){const k=$("recKeys");k.hidden=!n.length;k.innerHTML=n.length?`<ul aria-label="${esc(t("brT"))}">${n.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}}
 function brHint(k){const h=$("brHint");h.textContent=k?t(k).replace("{n}",k==="brW"?BR_WORDS:BR_MAX):"";h.classList.toggle("warn",k==="brW")}
 function renderBrain(){topicCard("chalCard");const n=brainNotes(),full=n.length>=BR_MAX;
@@ -2831,13 +2839,16 @@ function openFeedback(){
 }
 function syncPriv(){document.querySelectorAll("#privSeg button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="1")===!!soc.share))}
 /* ---------- wire up ---------- */
-$("spinBtn").onclick=()=>{
+/* changing the topic from the challenge page: a word still being typed is kept with the question it was for */
+function leaveTopic(){if(view!=="chal")return;addNote();$("brIn").value="";$("brIn").blur()}
+$("spinBtn").onclick=$("spinBtn2").onclick=()=>{
   if(spinSt.pos<spinSt.seen.length-1){goTopic(1);return}
   if(spinSt.n>=SPINS)return;
+  leaveTopic();
   let pool=TOPICS.map((_,i)=>i).filter(i=>!spinSt.seen.includes(i));
   if(!pool.length)pool=TOPICS.map((_,i)=>i).filter(i=>i!==topicIdx);
   topicIdx=pool[Math.floor(Math.random()*pool.length)];topic=TOPICS[topicIdx];
-  const sb=$("spinBtn");sb.classList.remove("spinning");void sb.offsetWidth;sb.classList.add("spinning");
+  const sb=$(view==="chal"?"spinBtn2":"spinBtn");sb.classList.remove("spinning");void sb.offsetWidth;sb.classList.add("spinning");
   spinSt.n++;spinSt.seen.push(topicIdx);spinSt.pos=spinSt.seen.length-1;store.set("asc.spin",spinSt);
   swapTopic();
 };
@@ -2845,7 +2856,7 @@ $("spinBtn").onclick=()=>{
    transforms and fades, which the phone's graphics chip draws. The card is laid out once at the taller of the two
    heights; a clip around it slides while the card slides the opposite way, so just the bottom edge travels. */
 let heroRun=null;
-function swapTopic(){const h=$("topicTitle"),H=document.querySelector("#vToday .hero"),C=$("heroClip"),V=$("vToday"),cat=$("topicCat");
+function swapTopic(){if(view==="chal")return swapChal();const h=$("topicTitle"),H=document.querySelector("#vToday .hero"),C=$("heroClip"),V=$("vToday"),cat=$("topicCat");
   const top=e=>e.getBoundingClientRect().top,ins=[cat,H.querySelector(".topicNav"),$("chalGo")].filter(e=>e.getClientRects().length),outs=[];
   for(let e=C.nextElementSibling;e;e=e.nextElementSibling)if(e.getClientRects().length)outs.push(e);
   /* where everything is now, even halfway through the last change */
@@ -2869,8 +2880,30 @@ function swapTopic(){const h=$("topicTitle"),H=document.querySelector("#vToday .
   slide(V,H0-H1);/* at the bottom of the page a shorter card makes the phone scroll */
   const run=heroRun=()=>{if(heroRun!==run)return;heroRun=null;A.forEach(x=>x.cancel());ghost.remove();H.style.minHeight="";C.classList.remove("run");C.style.height=C.style.marginBottom=""};
   Promise.all(A.map(x=>x.finished)).then(run,()=>{})}
-function goTopic(d){const p=spinSt.pos+d;if(p<0||p>=spinSt.seen.length)return;spinSt.pos=p;topicIdx=spinSt.seen[p];topic=TOPICS[topicIdx];store.set("asc.spin",spinSt);swapTopic()}
-$("prevBtn").onclick=()=>goTopic(-1);
+/* the same on the challenge page. Here the card has two parts: the white one slides over the coloured one */
+function swapChal(){const V=$("vChal"),B=$("chalBox"),P=$("chalPg"),H=$("chalCard"),W=V.querySelector(".chalIn"),br=V.querySelector(".chalBr"),q=$("topicQs"),nav=H.querySelector(".topicNav");
+  const top=e=>e.getBoundingClientRect().top,ask=()=>$("chalAsk").querySelector("h1"),cat=()=>$("chalAsk").querySelector(".serif");
+  const outs=[];for(let e=B.nextElementSibling;e;e=e.nextElementSibling)if(e.getClientRects().length)outs.push(e);
+  const at=()=>{const y=top(H);return{y,cat:top(cat())-y,nav:top(nav)-y,w:top(W)-y,br:top(br)-top(W),end:B.getBoundingClientRect().bottom-y,outs:outs.map(e=>top(e)-y)}};
+  const ghost=e=>{const g=e.cloneNode(true);g.removeAttribute("id");g.setAttribute("aria-hidden","true");g.style.cssText=`position:absolute;margin:0;left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;pointer-events:none`;return g};
+  const o=at(),g1=ghost(ask()),g2=ghost(q),cat0=cat().textContent,notes0=$("brNotes").textContent;
+  if(heroRun)heroRun();
+  applyLang();
+  /* Today, which shows underneath when swiping back, gets the new topic too */
+  const sn=(snaps.vChal||[]).at(-1),old=sn&&sn.node.querySelector("#heroClip");if(old)old.replaceWith($("heroClip").cloneNode(true));
+  if(calm||!H.animate)return;
+  const n=at(),hm=Math.max(o.w,n.w),max=Math.max(o.end,n.end),A=[],ty=y=>`translate3d(0,${y}px,0)`;
+  const slide=(e,from,to=0,x={})=>{if(Math.abs(from-to)>.5)A.push(e.animate([{transform:ty(from)},{transform:ty(to)}],{duration:560,easing:"cubic-bezier(.32,.72,0,1)",fill:"both",...x}))};
+  const show=e=>A.push(e.animate([{opacity:0},{opacity:1}],{duration:340,delay:110,easing:"ease-out",fill:"both"})),hide=e=>A.push(e.animate([{opacity:1},{opacity:0}],{duration:180,easing:"ease-out",fill:"both"}));
+  $("chalAsk").appendChild(g1);W.appendChild(g2);hide(g1);hide(g2);show(ask());show(q);
+  if(cat().textContent!==cat0)show(cat());if($("brNotes").textContent!==notes0)show($("brNotes"));
+  B.classList.add("run");B.style.height=P.style.minHeight=max+"px";B.style.marginBottom=n.end-max+"px";H.style.minHeight=hm+"px";W.style.marginTop=n.w-hm+"px";
+  slide(B,o.end-max,n.end-max);slide(P,max-o.end,max-n.end);slide(W,o.w-n.w);slide(H,o.w-hm,n.w-hm,{pseudoElement:"::before"});
+  slide(cat(),o.cat-n.cat);slide(nav,o.nav-n.nav);slide(br,o.br-n.br);outs.forEach((e,i)=>slide(e,o.outs[i]-n.outs[i]));slide(V,o.y-n.y);
+  const run=heroRun=()=>{if(heroRun!==run)return;heroRun=null;A.forEach(x=>x.cancel());g1.remove();g2.remove();B.classList.remove("run");for(const e of[B,P,H,W])e.style.height=e.style.minHeight=e.style.marginBottom=e.style.marginTop=""};
+  Promise.all(A.map(x=>x.finished)).then(run,()=>{})}
+function goTopic(d){const p=spinSt.pos+d;if(p<0||p>=spinSt.seen.length)return;leaveTopic();spinSt.pos=p;topicIdx=spinSt.seen[p];topic=TOPICS[topicIdx];store.set("asc.spin",spinSt);swapTopic()}
+$("prevBtn").onclick=$("prevBtn2").onclick=()=>goTopic(-1);
 $("lgEs").onclick=()=>{lang="es";store.set("asc.lang",lang);applyLang()};
 $("lgEn").onclick=()=>{lang="en";store.set("asc.lang",lang);applyLang()};
 const navTo=v=>()=>{if(view==="rec"||view==="ana"){toast(t(view==="rec"?"navRec":"navAna"));return}show(v)};
