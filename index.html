@@ -577,7 +577,7 @@ body.wTyping .wForm textarea{min-height:52px}
 .sheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}.sheet[hidden]{display:none}
 .sheetBg{position:absolute;inset:0;background:rgba(10,12,20,.45);animation:fadeIn .2s ease both}
 @keyframes fadeIn{from{opacity:0}}@keyframes sheetUp{from{transform:translateY(40px);opacity:0}}
-.panel{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:sheetUp .28s cubic-bezier(.2,.8,.2,1) both}
+.panel{position:relative;width:100%;max-width:560px;max-height:86vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 18px calc(44px + env(safe-area-inset-bottom));animation:sheetUp .28s cubic-bezier(.2,.8,.2,1) both}
 .panelHead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;padding-top:12px;touch-action:none}
 .panelHead:before{content:"";position:absolute;top:-8px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--line)}
 .dictForm{display:flex;gap:8px;margin-top:12px}.dictForm input{flex:1;min-height:48px;border:1.5px solid var(--lineCtl);border-radius:12px;padding:0 12px;font:1rem Montserrat,system-ui,sans-serif;background:var(--card);color:var(--ink)}
@@ -820,8 +820,8 @@ body.locked .nav button{opacity:.4}
 /* The challenge, one screen without scrolling: no header or menu, and the sizes follow the height of the phone */
 body.chalOn .top,body.chalOn .nav{display:none}
 body.chalOn .app{padding-bottom:0;min-height:0}
-body.chalOn main{padding:calc(10px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom))}
-#vChal:not([hidden]),#vRec:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+body.chalOn main{padding:calc(10px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom))}body.chalOn.kbOn main{padding-bottom:8px}
+#vChal:not([hidden]),#vRec:not([hidden]){display:flex;flex-direction:column;min-height:calc(100vh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:calc(100dvh - 54px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 #vChal .brHead,#recHead{margin-bottom:10px;gap:10px}#vChal .brHead h2,#recHead h2{flex:1;font-size:1.25rem;white-space:nowrap}@media (max-width:389px){#vChal .brHead h2{font-size:1.0625rem}}
 #vChal .rules{margin:0;display:flex;gap:6px;flex-wrap:nowrap}#vChal .rules .chip{padding:4px 8px;font-size:.75rem;white-space:nowrap}
 #vChal .chalBox{flex:1;display:flex;flex-direction:column}
@@ -834,6 +834,8 @@ body.chalOn main{padding:calc(10px + env(safe-area-inset-top)) 18px calc(14px + 
 #vRec .recBox{flex:1;margin:0;display:flex;flex-direction:column;align-items:stretch}#vRec .recKeys{margin:0 0 8px}
 #vRec .ring,#vRec .recKeys:not([hidden])~.ring{width:min(200px,24vh);margin:auto}#vRec .recKeys:not([hidden])~.ring{width:min(170px,20vh)}
 #vRec .ring .t b,#vRec .recKeys:not([hidden])~.ring .t b{font-size:clamp(1.75rem,5vh,2.75rem)}#vRec .levels{height:30px;margin:6px 0 0}#vRec .status{margin:6px 0 0}#vRec .actions{margin-top:10px}
+body.kbOn #vChal:not([hidden]){min-height:calc(100dvh - 32px)}
+@media (max-height:680px){body.chalOn main{padding-bottom:20px}#vChal:not([hidden]),#vRec:not([hidden]){min-height:calc(100dvh - 30px)}}
 /* typing a key word on a phone: the keyboard takes half the screen, so only what helps stays */
 body.kbOn #vChal .brHead,body.kbOn #vChal .serif,body.kbOn #vChal .chalIn>h2,body.kbOn .chalBr>.note:not(.brHint){display:none}
 body.kbOn #vChal .chalBox .hero.recCard{padding:10px 16px}body.kbOn #vChal .chalBox .hero.recCard h1{font-size:1.125rem;margin:0}body.kbOn #vChal .chalIn{padding:8px 16px 10px}body.kbOn .chalBr{margin-top:8px;padding-top:8px}body.kbOn #vChal .qs li{font-size:.9375rem;line-height:1.45}
