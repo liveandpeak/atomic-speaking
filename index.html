@@ -124,18 +124,18 @@ audio{width:100%;margin-top:12px}
 .transcript{font-size:1.0625rem;line-height:1.8}
 .transcript .x{background:var(--tRed);border-bottom:2px solid var(--red);border-radius:3px;padding:0 2px}
 .transcript .p{border-bottom:2px dashed var(--aPro)}
-.transcript .ok{background:var(--tBlue);border-radius:3px;padding:0 2px}
+.transcript .ok{background:var(--tGreen);border-radius:3px;padding:0 2px}
 .transcript .f{color:var(--muted);font-style:italic}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:0.8125rem;color:var(--muted);margin-bottom:12px;font-weight:600}
 .legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.lx:before{background:var(--red)}.lp:before{background:var(--aPro)}.lo:before{background:var(--blue)}
+.lx:before{background:var(--red)}.lp:before{background:var(--aPro)}.lo:before{background:var(--green)}
 .item{background:var(--card);border-radius:14px;padding:14px;margin-top:10px}
 .item .lab{font-size:0.8125rem;font-weight:700;color:var(--muted)}
 .item .said{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
 .item .fix{font-weight:700;font-size:1.0625rem}
 .item .why{margin:6px 0 0;font-size:0.9375rem}
 .tag{display:inline-block;font-weight:700;font-size:0.8125rem;border-radius:6px;padding:1px 7px;margin-right:6px;color:var(--onAcc)}
-.tx{background:var(--red)}.tp{background:#B84200}.to{background:var(--blue)}.tn{background:#2D6A4F}
+.tx{background:var(--red)}.tp{background:#B84200}.to{background:var(--green)}.tu{background:var(--blue)}.tn{background:#2D6A4F}
 .ipa{display:inline-block;max-width:100%}div.ipa{display:block}
 .ipa{font-family:ui-monospace,Menlo,monospace;font-size:0.9375rem}
 .next{background:var(--blueBg);color:#fff;border-radius:18px;padding:18px;margin-top:18px}
@@ -553,8 +553,8 @@ body.wTyping .wForm textarea{min-height:52px}
 .item .listenBtn{min-height:36px;margin-left:8px;vertical-align:middle;padding:0 10px}
 .keepRow{display:flex;gap:12px;align-items:center;margin-top:10px}.keepRow .note{margin:0;font-size:0.8125rem;line-height:1.4}.keepRow .listenBtn{flex:none;text-decoration:none;color:inherit}
 .mk{cursor:pointer;border-radius:4px}.mk:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.transcript .u{background:var(--tGreen);border-bottom:2px dotted var(--green);border-radius:3px;padding:0 2px}
-.lu:before{background:var(--green)}.ls:before{background:var(--gold)}.lm:before{background:var(--muted)}
+.transcript .u{background:var(--tBlue);border-bottom:2px dotted var(--blue);border-radius:3px;padding:0 2px}
+.lu:before{background:var(--blue)}.ls:before{background:var(--gold)}.lm:before{background:var(--muted)}
 .transcript .m{background:color-mix(in srgb,var(--muted) 16%,var(--card));border-bottom:2px dotted var(--muted);border-radius:3px;padding:0 2px}
 .transcript .m.done{border-bottom-style:solid}.transcript .m.done:after{content:" \2713";color:var(--ink);font-weight:700}
 .tm{background:#5d5750}
@@ -2287,7 +2287,7 @@ function openFix(S,k,i){sayAbort();
   const lis=(w,sy)=>`<div class="listenRow" style="justify-content:flex-start"><button class="listenBtn" data-say="${esc(w)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>${esc(t("listen"))}</button>${sy?sayBtnHTML(w):""}</div>`;
   const why=w=>w?`<span class="lab">${esc(t("why"))}</span><p class="fxWhy">${esc(w)}</p>`:"";
   let h="",tag="";
-  if(k==="x"||k==="u"){tag=k==="x"?`<span class="tag tx">X</span>`:`<span class="tag tn">+</span>`;
+  if(k==="x"||k==="u"){tag=k==="x"?`<span class="tag tx">X</span>`:`<span class="tag tu">+</span>`;
     h=`<span class="lab">${esc(t("said"))}</span><div class="fxSaid">${esc(r[0])}</div><span class="lab">${esc(t("natural"))}</span><div class="fxFix">${esc(r[1])}</div>${lis(r[1])}${why(r[2+L])}`}
   else if(k==="s"){tag=`<span class="tag tes">ES</span>`;
     h=`<span class="lab">${esc(t("saidEs"))}</span><div class="fxSaid">${esc(r[0])}</div><span class="lab">${esc(t("inEn"))}</span><div class="fxFix">${esc(r[1])}</div>${lis(r[1])}${why(r[2+L])}`}
