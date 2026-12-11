@@ -1644,7 +1644,12 @@ function renderResult(R,root,past){root=root||$("vRes");const V=root,q=id=>V.que
     <div class="dial"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="60" cy="60" r="52" fill="none" stroke="${band(R.score)}" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" class="arc" data-to="${326.7*(1-R.score/100)}"/></svg><b data-count="${R.score}">0</b><small>/ 100</small></div>
     <div><div class="note" style="margin:0;font-weight:700">${esc(t("score"))}</div><div class="lvl">${esc(lv)}</div>${past?`<div class="pastMeta">${esc(past.n===1?t("try1"):t("tries").replace("{n}",past.n))}</div>`:`${R.pb?`<span class="pb">${esc(t("pb"))}</span>`:""}`}<div class="serif" style="margin-top:4px">${esc(TOPICS[R.ti!=null?R.ti:topicIdx][1])}</div></div>
   </div>
-  <div class="next"><h2 class="sm">${esc(t("nextT"))}</h2><p>${esc(S.next[L])}</p></div>
+  <div class="stats stag">
+    <div class="stat"><b>${fmt(R.dur)}</b><span>${esc(t("st")[0])}</span></div>
+    <div class="stat"><b data-count="${S.wpm}">0</b><span>${esc(t("st")[1])}</span></div>
+    <div class="stat"><b data-count="${S.fillers}">0</b><span>${esc(t("st")[2])} · "${esc(S.ftop)}"</span></div>
+    <div class="stat"><b data-count="${S.pauses}">0</b><span>${esc(t("st")[3])}</span></div>
+  </div>
   <div class="tabs" role="tablist">${t("tabs").map((n,i)=>`<button role="tab" aria-selected="${i===tab}" data-tab="${i}">${esc(n)}${i?` · ${counts[i-1]}`:""}</button>`).join("")}</div>
   <div id="tabBody" class="stag" style="margin-top:12px">${tabBody(S)}</div>
   ${R.added&&!past?`<div class="fcAdded"><span>${esc(t("fcAdded").replace("{n}",R.added))}</span><button id="goCards">${esc(t("fcGo"))}</button></div>`:""}
@@ -1653,12 +1658,7 @@ function renderResult(R,root,past){root=root||$("vRes");const V=root,q=id=>V.que
   <div class="card"><h2 class="sm" style="margin-bottom:12px">${esc(t("dimsT"))}</h2><div class="dims stag">
     ${Object.keys(R.dims).map(k=>`<div class="dim" style="--c:${DCOL[k]}"><div class="row"><span>${esc(t("dims")[k])}</span><span>${R.dims[k]}</span></div><div class="bar"><i style="width:${R.dims[k]}%;background:${DCOL[k]}"></i></div><p>${esc(DIMNOTE[k][L])}</p></div>`).join("")}
   </div></div>
-  <div class="stats stag">
-    <div class="stat"><b>${fmt(R.dur)}</b><span>${esc(t("st")[0])}</span></div>
-    <div class="stat"><b data-count="${S.wpm}">0</b><span>${esc(t("st")[1])}</span></div>
-    <div class="stat"><b data-count="${S.fillers}">0</b><span>${esc(t("st")[2])} · "${esc(S.ftop)}"</span></div>
-    <div class="stat"><b data-count="${S.pauses}">0</b><span>${esc(t("st")[3])}</span></div>
-  </div>
+  <div class="next"><h2 class="sm">${esc(t("nextT"))}</h2><p>${esc(S.next[L])}</p></div>
   ${past?"":`<div class="actions">${leftToday()>0?`<button class="btn primary" id="againBtn">${esc(t("againN").replace("{n}",leftToday()))}</button>`:`<p class="note" style="text-align:center;font-weight:700">${esc(t("noLeft"))}</p>`}<button class="btn ghost" id="backBtn">${esc(t("back"))}</button></div>`}`;
   V.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=+b.dataset.tab;V.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));const tb=q("tabBody");tb.innerHTML=tabBody(S);tb.classList.remove("stag");void tb.offsetWidth;tb.classList.add("stag");prefetchSounds(S)});
   prefetchSounds(S);
